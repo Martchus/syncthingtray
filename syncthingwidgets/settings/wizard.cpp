@@ -24,11 +24,13 @@
 #include <QFileDialog>
 #include <QFileInfo>
 #include <QFrame>
+#include <QGroupBox>
 #include <QHBoxLayout>
 #include <QLabel>
 #include <QMessageBox>
 #include <QProgressBar>
 #include <QPushButton>
+#include <QRadioButton>
 #include <QStringList>
 #include <QStyle>
 #include <QTextEdit>
@@ -88,6 +90,8 @@ Wizard::Wizard(QWidget *parent, Qt::WindowFlags flags)
     auto *const welcomePage = new WelcomeWizardPage(this);
     auto *const detectionPage = new DetectionWizardPage(this);
     auto *const mainConfigPage = new MainConfigWizardPage(this);
+    auto *const uiPreferencesPage = new UiPreferencesWizardPage(this);
+    m_uiPreferencesPage = uiPreferencesPage;
     auto *const applyPage = new ApplyWizardPage(this);
     auto *const finalPage = new FinalWizardPage(this);
     connect(mainConfigPage, &MainConfigWizardPage::retry, detectionPage, &DetectionWizardPage::showCheckAgainButton);
@@ -104,6 +108,7 @@ Wizard::Wizard(QWidget *parent, Qt::WindowFlags flags)
         addPage(autostartPage);
     }
 #endif
+    addPage(uiPreferencesPage);
     addPage(applyPage);
     addPage(finalPage);
 
@@ -199,11 +204,17 @@ bool Wizard::changeSettings()
     }
 #endif
 
+    // apply UI preferences
+    if (m_uiPreferencesPage) {
+        m_uiPreferencesPage->apply();
+    }
+
     // invoke next step
     switch (mainConfig()) {
     case MainConfiguration::None:
         // just conclude the wizard immediately
         handleConfigurationApplied();
+        emit settingsChanged();
         return true;
     case MainConfiguration::CurrentlyRunning:
         // let the tray widget / plasmoid apply the settings immediately
@@ -958,6 +969,69 @@ bool AutostartWizardPage::validatePage()
     return true;
 }
 
+UiPreferencesWizardPage::UiPreferencesWizardPage(QWidget *parent)
+    : QWizardPage(parent)
+    , m_webViewOptionPage(std::make_unique<GeneralWebViewOptionPage>(this))
+{
+    setTitle(tr("UI preferences"));
+    setSubTitle(tr("Select user interface preferences."));
+
+    auto *const layout = new QVBoxLayout(this);
+    m_styleGroupBox = new QGroupBox(tr("User interface"), this);
+    m_styleGroupBox->setObjectName(QStringLiteral("styleGroupBox"));
+    auto *const styleLayout = new QVBoxLayout(m_styleGroupBox);
+    m_traditionalUiRadioButton = new QRadioButton(tr("Traditional UI"), m_styleGroupBox);
+    m_traditionalUiRadioButton->setObjectName(QStringLiteral("traditionalUiRadioButton"));
+    m_modernUiRadioButton = new QRadioButton(tr("Modern UI"), m_styleGroupBox);
+    m_modernUiRadioButton->setObjectName(QStringLiteral("modernUiRadioButton"));
+    styleLayout->addWidget(m_traditionalUiRadioButton);
+    styleLayout->addWidget(m_modernUiRadioButton);
+    layout->addWidget(m_styleGroupBox);
+
+    auto *const webViewWidget = m_webViewOptionPage->widget();
+    if (auto *const webViewLayout = webViewWidget->layout()) {
+        webViewLayout->setContentsMargins(0, 0, 0, 0);
+    }
+    layout->addWidget(webViewWidget);
+    layout->addStretch();
+}
+
+UiPreferencesWizardPage::~UiPreferencesWizardPage()
+{
+    m_webViewOptionPage.reset();
+}
+
+void UiPreferencesWizardPage::initializePage()
+{
+    const auto &settings = Settings::values();
+#if defined(GUI_QTQUICK) && defined(SYNCTHINGWIDGETS_GUI_QTQUICK_MODE_DESKTOP)
+    m_styleGroupBox->setVisible(!settings.isPlasmoid);
+    if (settings.appearance.style == 1) {
+        m_modernUiRadioButton->setChecked(true);
+    } else {
+        m_traditionalUiRadioButton->setChecked(true);
+    }
+#else
+    m_styleGroupBox->setVisible(false);
+#endif
+    m_webViewOptionPage->reset();
+}
+
+void UiPreferencesWizardPage::apply()
+{
+#if defined(GUI_QTQUICK) && defined(SYNCTHINGWIDGETS_GUI_QTQUICK_MODE_DESKTOP)
+    if (!Settings::values().isPlasmoid) {
+        Settings::values().appearance.style = m_modernUiRadioButton->isChecked() ? 1 : 0;
+    }
+#endif
+    m_webViewOptionPage->apply();
+}
+
+bool UiPreferencesWizardPage::isModernUiSelected() const
+{
+    return m_modernUiRadioButton && m_modernUiRadioButton->isChecked();
+}
+
 ApplyWizardPage::ApplyWizardPage(QWidget *parent)
     : QWizardPage(parent)
     , m_ui(new Ui::ApplyWizardPage)
@@ -1058,6 +1132,11 @@ void ApplyWizardPage::initializePage()
             }
             logFeature(tr("autostart of Syncthing Tray"), wizard->autoStart(), detection.autostartEnabled, remark);
         }
+    }
+#endif
+#if defined(GUI_QTQUICK) && defined(SYNCTHINGWIDGETS_GUI_QTQUICK_MODE_DESKTOP)
+    if (!currentSettings.isPlasmoid && wizard->uiPreferencesPage()) {
+        logFeature(tr("modern UI"), wizard->uiPreferencesPage()->isModernUiSelected(), currentSettings.appearance.style == 1);
     }
 #endif
     html.append(QStringLiteral("</ul><p><b>%1</b></p><ul><li>%2</li><li>%3</li><li>%4</li></ul>")

@@ -9,8 +9,10 @@
 
 #include <memory>
 
+QT_FORWARD_DECLARE_CLASS(QGroupBox)
 QT_FORWARD_DECLARE_CLASS(QLabel)
 QT_FORWARD_DECLARE_CLASS(QProgressBar)
+QT_FORWARD_DECLARE_CLASS(QRadioButton)
 QT_FORWARD_DECLARE_CLASS(QVBoxLayout)
 
 namespace Data {
@@ -22,6 +24,8 @@ class WizardTests;
 namespace QtGui {
 
 class SetupDetection;
+class GeneralWebViewOptionPage;
+class UiPreferencesWizardPage;
 
 namespace Ui {
 class MainConfigWizardPage;
@@ -47,6 +51,7 @@ public:
     inline bool isConfigApplied() const;
     inline const QString &configError() const;
     inline Data::SyncthingConnection *appliedConnection();
+    inline UiPreferencesWizardPage *uiPreferencesPage() const;
 
 public Q_SLOTS:
     bool changeSettings();
@@ -78,6 +83,7 @@ private:
     QString m_configError;
     Data::SyncthingConnection *m_appliedConnection = nullptr;
     int m_elapsedPollTime;
+    UiPreferencesWizardPage *m_uiPreferencesPage = nullptr;
 };
 
 inline bool Wizard::hasInstance()
@@ -118,6 +124,11 @@ inline const QString &Wizard::configError() const
 inline Data::SyncthingConnection *Wizard::appliedConnection()
 {
     return m_appliedConnection;
+}
+
+inline UiPreferencesWizardPage *Wizard::uiPreferencesPage() const
+{
+    return m_uiPreferencesPage;
 }
 
 class SYNCTHINGWIDGETS_EXPORT WelcomeWizardPage final : public QWizardPage {
@@ -201,6 +212,28 @@ Q_SIGNALS:
 private:
     std::unique_ptr<Ui::AutostartWizardPage> m_ui;
     bool m_configSelected;
+};
+
+/*!
+ * \brief The UiPreferencesWizardPage class allows configuring user interface preferences
+ * such as the UI style and web view options.
+ */
+class SYNCTHINGWIDGETS_EXPORT UiPreferencesWizardPage final : public QWizardPage {
+    Q_OBJECT
+
+public:
+    explicit UiPreferencesWizardPage(QWidget *parent = nullptr);
+    ~UiPreferencesWizardPage() override;
+
+    void initializePage() override;
+    void apply();
+    bool isModernUiSelected() const;
+
+private:
+    QGroupBox *m_styleGroupBox = nullptr;
+    QRadioButton *m_traditionalUiRadioButton = nullptr;
+    QRadioButton *m_modernUiRadioButton = nullptr;
+    std::unique_ptr<GeneralWebViewOptionPage> m_webViewOptionPage;
 };
 
 class SYNCTHINGWIDGETS_EXPORT ApplyWizardPage final : public QWizardPage {

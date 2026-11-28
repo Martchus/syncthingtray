@@ -18,6 +18,7 @@
 #include <QCommandLinkButton>
 #include <QDebug>
 #include <QEventLoop>
+#include <QGroupBox>
 #include <QLabel>
 #include <QMessageBox>
 #include <QProgressBar>
@@ -38,6 +39,7 @@ private Q_SLOTS:
     void testShowingSettings();
     void testConfiguringLauncher();
     void testConfiguringCurrentlyRunningSyncthing();
+    void testUiPreferences();
 
 private:
     bool confirmMessageBox();
@@ -216,6 +218,12 @@ void WizardTests::testConfiguringLauncher()
     QVERIFY(keepExistingCheckBox != nullptr);
     QVERIFY(keepExistingCheckBox->isVisible());
     keepExistingCheckBox->setChecked(true);
+    wizardDlg.next();
+
+    // UI preferences
+    auto *const uiPreferencesPage = qobject_cast<UiPreferencesWizardPage *>(wizardDlg.currentPage());
+    QVERIFY(uiPreferencesPage != nullptr);
+    QVERIFY(uiPreferencesPage->isComplete());
     wizardDlg.next();
 
     // apply settings
@@ -435,6 +443,12 @@ void WizardTests::testConfiguringCurrentlyRunningSyncthing()
     wizardDlg.next();
     configureSyncthingArgs(setupDetection);
 
+    // UI preferences
+    auto *const uiPreferencesPage = qobject_cast<UiPreferencesWizardPage *>(wizardDlg.currentPage());
+    QVERIFY(uiPreferencesPage != nullptr);
+    QVERIFY(uiPreferencesPage->isComplete());
+    wizardDlg.next();
+
     // apply settings
     auto *const applyPage = qobject_cast<ApplyWizardPage *>(wizardDlg.currentPage());
     QVERIFY(applyPage != nullptr);
@@ -487,6 +501,147 @@ void WizardTests::testConfiguringCurrentlyRunningSyncthing()
     QCOMPARE(settings.connection.secondary.size(), 1);
     QCOMPARE(settings.connection.secondary[0].label, QStringLiteral("Backup of testconfig (created by wizard)"));
     QCOMPARE(qEnvironmentVariable(PROJECT_VARNAME_UPPER "_AUTOSTART_PATH_MOCK"), setupDetection.autostartSupposedPath);
+}
+
+/*!
+ * \brief Tests configuring UI preferences via the setup wizard.
+ */
+void WizardTests::testUiPreferences()
+{
+    auto &settings = Settings::values();
+    settings.appearance.style = 0;
+    settings.webView.mode = Settings::WebView::Mode::Builtin;
+
+    auto wizardDlg = Wizard();
+    wizardDlg.show();
+
+    // begin guided setup
+    auto *const welcomePage = qobject_cast<WelcomeWizardPage *>(wizardDlg.currentPage());
+    QVERIFY(welcomePage != nullptr);
+    auto *const startWizardButton = welcomePage->findChild<QCommandLinkButton *>(QStringLiteral("startWizardCommand"));
+    QVERIFY(startWizardButton != nullptr);
+    startWizardButton->click();
+
+    // wait for detection to finish and main config page to show
+    auto confirmMsgBox = std::function<void(void)>();
+    confirmMsgBox = [&] {
+        if (qobject_cast<MainConfigWizardPage *>(wizardDlg.currentPage())) {
+            m_eventLoop.quit();
+        } else {
+            confirmMessageBox();
+            QTimer::singleShot(0, this, confirmMsgBox);
+        }
+    };
+    QTimer::singleShot(0, this, confirmMsgBox);
+    m_eventLoop.exec();
+
+    // keep connection and launcher configuration as-is
+    auto *const mainConfigPage = qobject_cast<MainConfigWizardPage *>(wizardDlg.currentPage());
+    QVERIFY(mainConfigPage != nullptr);
+    auto *const cfgNoneRadioButton = mainConfigPage->findChild<QRadioButton *>(QStringLiteral("cfgNoneRadioButton"));
+    QVERIFY(cfgNoneRadioButton != nullptr);
+    cfgNoneRadioButton->setChecked(true);
+    wizardDlg.next();
+
+    // skip autostart page without changing anything
+    auto *const autostartPage = qobject_cast<AutostartWizardPage *>(wizardDlg.currentPage());
+    QVERIFY(autostartPage != nullptr);
+    wizardDlg.next();
+
+    // check UI preferences page
+    auto *const uiPreferencesPage = qobject_cast<UiPreferencesWizardPage *>(wizardDlg.currentPage());
+    QVERIFY(uiPreferencesPage != nullptr);
+    QVERIFY(uiPreferencesPage->isComplete());
+
+    auto *const styleGroupBox = uiPreferencesPage->findChild<QGroupBox *>(QStringLiteral("styleGroupBox"));
+    QVERIFY(styleGroupBox != nullptr);
+    QVERIFY(!styleGroupBox->isHidden());
+
+    auto *const traditionalUiRadioButton = uiPreferencesPage->findChild<QRadioButton *>(QStringLiteral("traditionalUiRadioButton"));
+    auto *const modernUiRadioButton = uiPreferencesPage->findChild<QRadioButton *>(QStringLiteral("modernUiRadioButton"));
+    QVERIFY(traditionalUiRadioButton != nullptr);
+    QVERIFY(modernUiRadioButton != nullptr);
+
+    // verify initial state reflects current configuration
+    QVERIFY(traditionalUiRadioButton->isChecked());
+    QVERIFY(!modernUiRadioButton->isChecked());
+
+    auto *const browserRadioButton = uiPreferencesPage->findChild<QRadioButton *>(QStringLiteral("browserRadioButton"));
+    QVERIFY(browserRadioButton != nullptr);
+
+    // select modern UI and default browser
+    modernUiRadioButton->setChecked(true);
+    browserRadioButton->setChecked(true);
+
+    // review summary on apply page
+    wizardDlg.next();
+    auto *const applyPage = qobject_cast<ApplyWizardPage *>(wizardDlg.currentPage());
+    QVERIFY(applyPage != nullptr);
+
+    auto *const summaryTextBrowser = applyPage->findChild<QTextBrowser *>(QStringLiteral("summaryTextBrowser"));
+    QVERIFY(summaryTextBrowser != nullptr);
+    QVERIFY(summaryTextBrowser->toPlainText().contains(QStringLiteral("Enable modern UI")));
+
+    // apply changes and advance to final page
+    wizardDlg.next();
+    auto *finalPage = qobject_cast<FinalWizardPage *>(wizardDlg.currentPage());
+    QVERIFY(finalPage != nullptr);
+
+    // verify settings have been applied
+    QCOMPARE(settings.appearance.style, 1);
+    QCOMPARE(settings.webView.mode, Settings::WebView::Mode::Browser);
+
+    // open wizard a second time to verify current config is pre-selected and immediately complete
+    auto wizardDlg2 = Wizard();
+    wizardDlg2.show();
+    auto *const welcomePage2 = qobject_cast<WelcomeWizardPage *>(wizardDlg2.currentPage());
+    QVERIFY(welcomePage2 != nullptr);
+    auto *const startWizardButton2 = welcomePage2->findChild<QCommandLinkButton *>(QStringLiteral("startWizardCommand"));
+    QVERIFY(startWizardButton2 != nullptr);
+    startWizardButton2->click();
+
+    auto confirmMsgBox2 = std::function<void(void)>();
+    confirmMsgBox2 = [&] {
+        if (qobject_cast<MainConfigWizardPage *>(wizardDlg2.currentPage())) {
+            m_eventLoop.quit();
+        } else {
+            confirmMessageBox();
+            QTimer::singleShot(0, this, confirmMsgBox2);
+        }
+    };
+    QTimer::singleShot(0, this, confirmMsgBox2);
+    m_eventLoop.exec();
+
+    auto *const mainConfigPage2 = qobject_cast<MainConfigWizardPage *>(wizardDlg2.currentPage());
+    QVERIFY(mainConfigPage2 != nullptr);
+    auto *const cfgNoneRadioButton2 = mainConfigPage2->findChild<QRadioButton *>(QStringLiteral("cfgNoneRadioButton"));
+    QVERIFY(cfgNoneRadioButton2 != nullptr);
+    cfgNoneRadioButton2->setChecked(true);
+    wizardDlg2.next();
+
+    auto *const autostartPage2 = qobject_cast<AutostartWizardPage *>(wizardDlg2.currentPage());
+    QVERIFY(autostartPage2 != nullptr);
+    wizardDlg2.next();
+
+    auto *const uiPreferencesPage2 = qobject_cast<UiPreferencesWizardPage *>(wizardDlg2.currentPage());
+    QVERIFY(uiPreferencesPage2 != nullptr);
+    QVERIFY(uiPreferencesPage2->isComplete());
+
+    auto *const modernUiRadioButton2 = uiPreferencesPage2->findChild<QRadioButton *>(QStringLiteral("modernUiRadioButton"));
+    QVERIFY(modernUiRadioButton2 != nullptr);
+    QVERIFY(modernUiRadioButton2->isChecked());
+
+    auto *const browserRadioButton2 = uiPreferencesPage2->findChild<QRadioButton *>(QStringLiteral("browserRadioButton"));
+    QVERIFY(browserRadioButton2 != nullptr);
+    QVERIFY(browserRadioButton2->isChecked());
+
+    // verify the selection between traditional and modern UI is hidden for the plasmoid
+    settings.isPlasmoid = true;
+    uiPreferencesPage2->initializePage();
+    auto *const styleGroupBox2 = uiPreferencesPage2->findChild<QGroupBox *>(QStringLiteral("styleGroupBox"));
+    QVERIFY(styleGroupBox2 != nullptr);
+    QVERIFY(styleGroupBox2->isHidden());
+    settings.isPlasmoid = false;
 }
 
 bool WizardTests::confirmMessageBox()
