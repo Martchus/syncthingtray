@@ -185,6 +185,9 @@ private Q_SLOTS:
     void setTrafficPixmaps(bool recompute = false);
     void connectWithUpdateNotifier();
     void updateContentMargins();
+#if defined(GUI_QTQUICK) && defined(SYNCTHINGWIDGETS_GUI_QTQUICK_MODE_DESKTOP)
+    void setupQtQuickGui();
+#endif
 
 private:
     TrayMenu *m_menu;

@@ -291,14 +291,7 @@ TrayWidget::TrayWidget(TrayMenu *parent)
 
 #if defined(GUI_QTQUICK) && defined(SYNCTHINGWIDGETS_GUI_QTQUICK_MODE_DESKTOP)
     if (useQtQuick) {
-        auto &quickGui = this->quickGui();
-        m_quickWidget = new QQuickWidget(&quickGui.engine, this);
-        m_quickWidget->setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Expanding);
-        m_quickWidget->setContextMenuPolicy(Qt::NoContextMenu);
-        m_quickWidget->setFocusPolicy(Qt::StrongFocus);
-        m_quickWidget->loadFromModule("Main", "TrayView");
-        m_ui->tabWidget->hide();
-        m_ui->verticalLayout->addWidget(m_quickWidget);
+        setupQtQuickGui();
     }
 #endif
 }
@@ -1329,6 +1322,18 @@ void TrayWidget::updateContentMargins()
     }
 #endif
     m_ui->statisticsHorizontalLayout->setContentsMargins(QMargins(4, 0, 0, 0));
+}
+
+void TrayWidget::setupQtQuickGui()
+{
+    auto &quickGui = this->quickGui();
+    m_quickWidget = new QQuickWidget(&quickGui.engine, this);
+    m_quickWidget->setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Expanding);
+    m_quickWidget->setContextMenuPolicy(Qt::NoContextMenu);
+    m_quickWidget->setFocusPolicy(Qt::StrongFocus);
+    m_quickWidget->loadFromModule("Main", "TrayView");
+    m_ui->tabWidget->hide();
+    m_ui->verticalLayout->addWidget(m_quickWidget);
 }
 
 } // namespace QtGui
