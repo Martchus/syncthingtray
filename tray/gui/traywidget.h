@@ -185,11 +185,14 @@ private Q_SLOTS:
     void setTrafficPixmaps(bool recompute = false);
     void connectWithUpdateNotifier();
     void updateContentMargins();
-#if defined(GUI_QTQUICK) && defined(SYNCTHINGWIDGETS_GUI_QTQUICK_MODE_DESKTOP)
-    void setupQtQuickGui();
-#endif
 
 private:
+    void setupWidgetsGui();
+#if defined(GUI_QTQUICK) && defined(SYNCTHINGWIDGETS_GUI_QTQUICK_MODE_DESKTOP)
+    void setupQuickGui();
+    void switchGuiStyle(Settings::Settings &settings);
+#endif
+
     TrayMenu *m_menu;
     std::unique_ptr<Ui::TrayWidget> m_ui;
 #if defined(GUI_QTQUICK) && defined(SYNCTHINGWIDGETS_GUI_QTQUICK_MODE_DESKTOP)

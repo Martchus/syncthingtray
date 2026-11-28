@@ -625,8 +625,8 @@ QWidget *AppearanceOptionPage::setupWidget()
     auto *const restartHorizontalLayout = ui()->restartHorizontalLayout;
     auto *const restartLabel = ui()->requiresRestartLabel;
     auto *const restartButton = ui()->requiresRestartPushButton;
-#if defined(GUI_QTQUICK) && defined(SYNCTHINGWIDGETS_GUI_QTQUICK_MODE_DESKTOP)
     auto *const rhiBackendComboBox = ui()->rhiBackendComboBox;
+#if defined(GUI_QTQUICK) && defined(SYNCTHINGWIDGETS_GUI_QTQUICK_MODE_DESKTOP)
     rhiBackendComboBox->addItem(
         QCoreApplication::translate("QtGui::AppearanceOptionPage", "Automatic"), static_cast<int>(Settings::Appearance::RhiBackend::Automatic));
 #if QT_CONFIG(vulkan)
@@ -646,21 +646,13 @@ QWidget *AppearanceOptionPage::setupWidget()
 #endif
 #if !defined(GUI_QTQUICK) || !defined(SYNCTHINGWIDGETS_GUI_QTQUICK_MODE_DESKTOP)
     setFormRowVisible(formLayout, ui()->styleLabel, ui()->styleComboBox, false);
-    setFormRowVisible(formLayout, ui()->rhiBackendLabel, ui()->rhiBackendComboBox, false);
+    setFormRowVisible(formLayout, ui()->rhiBackendLabel, rhiBackendComboBox, false);
     ui()->syncthingIconsCheckBox->hide();
 #endif
     setFormRowVisible(formLayout, restartHorizontalLayout, restartLabel, restartButton, false);
 #if defined(GUI_QTQUICK) && defined(SYNCTHINGWIDGETS_GUI_QTQUICK_MODE_DESKTOP)
-    auto updateRequiresRestart = [this, formLayout, restartHorizontalLayout, restartLabel, restartButton] {
-        const auto &appearance = Settings::values().appearance;
-        const auto styleChanged = appearance.initialStyle != ui()->styleComboBox->currentIndex();
-        const auto rhiBackendChanged = static_cast<int>(appearance.initialRhiBackend) != ui()->rhiBackendComboBox->currentData().toInt();
-        setFormRowVisible(formLayout, restartHorizontalLayout, restartLabel, restartButton, styleChanged || rhiBackendChanged);
-    };
-    QObject::connect(ui()->styleComboBox, &QComboBox::currentIndexChanged, formLayout, [this, formLayout, updateRequiresRestart](int index) {
+    QObject::connect(ui()->styleComboBox, &QComboBox::currentIndexChanged, formLayout, [this](int index) {
         const auto traditionalStyleSelected = index == 0;
-        updateRequiresRestart();
-        setFormRowVisible(formLayout, ui()->rhiBackendLabel, ui()->rhiBackendComboBox, !traditionalStyleSelected);
         ui()->frameShapeComboBox->setEnabled(traditionalStyleSelected);
         ui()->frameShadowComboBox->setEnabled(traditionalStyleSelected);
         ui()->tabPosComboBox->setEnabled(traditionalStyleSelected);
@@ -670,7 +662,11 @@ QWidget *AppearanceOptionPage::setupWidget()
         ui()->syncthingIconsCheckBox->setEnabled(!traditionalStyleSelected);
         ui()->preferIconsFromThemeCheckBox->setEnabled(traditionalStyleSelected);
     });
-    QObject::connect(rhiBackendComboBox, &QComboBox::currentIndexChanged, formLayout, updateRequiresRestart);
+    QObject::connect(rhiBackendComboBox, &QComboBox::currentIndexChanged, formLayout, [this, formLayout, restartHorizontalLayout, restartLabel, restartButton, rhiBackendComboBox] {
+        const auto &appearance = Settings::values().appearance;
+        const auto rhiBackendChanged = static_cast<int>(appearance.initialRhiBackend) != rhiBackendComboBox->currentData().toInt();
+        setFormRowVisible(formLayout, restartHorizontalLayout, restartLabel, restartButton, rhiBackendChanged);
+    });
     QObject::connect(restartButton, &QPushButton::clicked, widget, [this] {
         apply();
         Settings::save();

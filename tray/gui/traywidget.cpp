@@ -168,9 +168,7 @@ TrayWidget::TrayWidget(TrayMenu *parent)
     m_ui->recentChangesTreeView->setContextMenuPolicy(Qt::CustomContextMenu);
     setBrightColorsOfModelsAccordingToPalette();
     if (!useQtQuick) {
-        m_ui->dirsTreeView->setModel(m_models.sortFilterDirModel());
-        m_ui->devsTreeView->setModel(m_models.sortFilterDevModel());
-        m_ui->downloadsTreeView->setModel(&m_dlModel);
+        setupWidgetsGui();
     }
 
     // setup sync-all button
@@ -291,7 +289,7 @@ TrayWidget::TrayWidget(TrayMenu *parent)
 
 #if defined(GUI_QTQUICK) && defined(SYNCTHINGWIDGETS_GUI_QTQUICK_MODE_DESKTOP)
     if (useQtQuick) {
-        setupQtQuickGui();
+        setupQuickGui();
     }
 #endif
 }
@@ -775,6 +773,7 @@ void TrayWidget::applySettings(const QString &connectionConfig)
         m_menu->setWindowType(settings.appearance.windowType);
     }
 #if defined(GUI_QTQUICK) && defined(SYNCTHINGWIDGETS_GUI_QTQUICK_MODE_DESKTOP)
+    switchGuiStyle(settings);
     if (m_quickUI.has_value()) {
         m_quickUI->ui.setSyncthingIconsVisible(settings.appearance.showStIcons);
     }
@@ -1324,7 +1323,22 @@ void TrayWidget::updateContentMargins()
     m_ui->statisticsHorizontalLayout->setContentsMargins(QMargins(4, 0, 0, 0));
 }
 
-void TrayWidget::setupQtQuickGui()
+/*!
+ * \brief Initializes parts of the Qt Widgets GUI that are only needed if the Quick GUI is disabled.
+ * \remarks Models are only assigned if we show the tab widget; otherwise the views would be needlessly updated.
+ */
+void TrayWidget::setupWidgetsGui()
+{
+    m_ui->dirsTreeView->setModel(m_models.sortFilterDirModel());
+    m_ui->devsTreeView->setModel(m_models.sortFilterDevModel());
+    m_ui->downloadsTreeView->setModel(&m_dlModel);
+}
+
+#if defined(GUI_QTQUICK) && defined(SYNCTHINGWIDGETS_GUI_QTQUICK_MODE_DESKTOP)
+/*!
+ * \brief Initializes the Qt Quick GUI.
+ */
+void TrayWidget::setupQuickGui()
 {
     auto &quickGui = this->quickGui();
     m_quickWidget = new QQuickWidget(&quickGui.engine, this);
@@ -1335,5 +1349,34 @@ void TrayWidget::setupQtQuickGui()
     m_ui->tabWidget->hide();
     m_ui->verticalLayout->addWidget(m_quickWidget);
 }
+
+/*!
+ * \brief Enables or disables the Qt Quick GUI according to the specified \a settings.
+ */
+void TrayWidget::switchGuiStyle(Settings::Settings &settings)
+{
+    switch (static_cast<Style>(settings.appearance.style)) {
+    case Style::Modern:
+        if (!m_quickWidget) {
+            m_ui->dirsTreeView->setModel(nullptr);
+            m_ui->devsTreeView->setModel(nullptr);
+            m_ui->downloadsTreeView->setModel(nullptr);
+            setupQuickGui();
+        }
+        break;
+    default:
+        if (m_quickWidget) {
+            m_ui->verticalLayout->removeWidget(m_quickWidget);
+            delete m_quickWidget;
+            m_quickWidget = nullptr;
+        }
+        if (m_quickUI.has_value() && settings.webView.mode != Settings::WebView::Mode::QuickUI) {
+            m_quickUI.reset();
+        }
+        setupWidgetsGui();
+        m_ui->tabWidget->setHidden(false);
+    }
+}
+#endif
 
 } // namespace QtGui

@@ -113,7 +113,7 @@
         </sizepolicy>
        </property>
        <property name="text">
-        <string>Style and graphics backend need a restart to apply.</string>
+        <string>Changing the graphics backend needs a restart to apply.</string>
        </property>
        <property name="wordWrap">
         <bool>true</bool>
