@@ -178,16 +178,16 @@ void Appearance::applyRhiBackend() const
             setRhiBackendEnv("vulkan", false);
             break;
         }
-        qWarning("Vulkan is not available on this system; falling back to OpenGL for Qt Quick GUI.");
 #endif
 #if QT_CONFIG(opengl)
         if (probeOpenGL()) {
+            qWarning("Vulkan is not available on this system; falling back to OpenGL for Qt Quick GUI.");
             setRhiBackendEnv("opengl", false);
             break;
         }
-        qWarning("Neither Vulkan nor OpenGL is available on this system; falling back to software rendering.");
-        qputenv("QT_QUICK_BACKEND", "software");
 #endif
+        qWarning("Neither Vulkan nor OpenGL is available; falling back to software rendering.");
+        qputenv("QT_QUICK_BACKEND", "software");
 #endif
         break;
     case RhiBackend::Vulkan:
