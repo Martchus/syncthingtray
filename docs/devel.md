@@ -39,7 +39,7 @@ well.
 The built-in web view and therefore the modules WebEngineWidgets/WebKitWidgets are optional (see
 section "[Select Qt module for web view and JavaScript](#select-qt-module-for-web-view-and-javascript)").
 
-The Qt Quick UI needs at least Qt 6.10 and also additional Qt modules found in the Qt Declarative repository.
+The Qt Quick UI needs at least Qt 6.10 and additional Qt modules found in the Qt Declarative repository. If Qt supports Vulkan, Vulkan headers are needed to probe Vulkan availability.
 If only building the Qt Quick UI, Qt Widgets is not required.
 
 When building for Android at least Qt 6.12 is required.

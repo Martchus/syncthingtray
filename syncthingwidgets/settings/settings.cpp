@@ -40,6 +40,9 @@
 #if QT_CONFIG(vulkan)
 #include <QVulkanFunctions>
 #include <QVulkanInstance>
+#if !__has_include(<vulkan/vulkan.h>)
+#error "Vulkan headers are needed to probe Vulkan availability."
+#endif
 #endif
 #endif
 
