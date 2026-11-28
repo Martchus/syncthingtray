@@ -3371,7 +3371,7 @@
         <translation>Es konnte nicht ermittelt werden, ob das System über Batterie läuft.</translation>
     </message>
     <message>
-        <location filename="../settings/settingsdialog.cpp" line="2237"/>
+        <location filename="../settings/settingsdialog.cpp" line="2233"/>
         <source>Unable to restart via &quot;%1&quot;: %2</source>
         <translation>Kann nicht mittels &quot;%1&quot; neustarten: %2</translation>
     </message>
@@ -4115,6 +4115,11 @@
         <translation>Kein Rahmen</translation>
     </message>
     <message>
+        <location filename="../settings/appearanceoptionpage.ui" line="116"/>
+        <source>Changing the graphics backend needs a restart to apply.</source>
+        <translation>Das Ändern des Grafik-Backends benötigt einen Neustart, um wirksam zu werden.</translation>
+    </message>
+    <message>
         <location filename="../settings/appearanceoptionpage.ui" line="126"/>
         <source>Apply and Restart</source>
         <translation>Übernehmen und neu starten</translation>
@@ -4271,9 +4276,8 @@
         <translation>Grafik-Backend</translation>
     </message>
     <message>
-        <location filename="../settings/appearanceoptionpage.ui" line="116"/>
         <source>Style and graphics backend need a restart to apply.</source>
-        <translation>Style und Grafik-Backend benötigen einen Neustart, um angewendet zu werden.</translation>
+        <translation type="vanished">Style und Grafik-Backend benötigen einen Neustart, um angewendet zu werden.</translation>
     </message>
     <message>
         <source>Requires restart to apply.</source>
@@ -4321,52 +4325,52 @@
         <translation>Allgemein</translation>
     </message>
     <message>
-        <location filename="../settings/wizard.cpp" line="965"/>
+        <location filename="../settings/wizard.cpp" line="1039"/>
         <source>Apply</source>
         <translation>Anwenden</translation>
     </message>
     <message>
-        <location filename="../settings/wizard.cpp" line="966"/>
+        <location filename="../settings/wizard.cpp" line="1040"/>
         <source>Apply selected configuration</source>
         <translation>Ausgewählte Konfiguration anwenden</translation>
     </message>
     <message>
-        <location filename="../settings/wizard.cpp" line="967"/>
+        <location filename="../settings/wizard.cpp" line="1041"/>
         <source>Review the summary of the configuration changes before applying them</source>
         <translation>Überprüfe die Zusammenfassung der Konfigurationsänderungen vor dem Anwenden</translation>
     </message>
     <message>
-        <location filename="../settings/wizard.cpp" line="991"/>
+        <location filename="../settings/wizard.cpp" line="1065"/>
         <source>Summary:</source>
         <translation>Zusammenfassung:</translation>
     </message>
     <message>
-        <location filename="../settings/wizard.cpp" line="1005"/>
+        <location filename="../settings/wizard.cpp" line="1079"/>
         <source>Keep %1 %2</source>
         <translation>Lasse %1 %2</translation>
     </message>
     <message>
-        <location filename="../settings/wizard.cpp" line="1005"/>
+        <location filename="../settings/wizard.cpp" line="1079"/>
         <source>enabled</source>
         <translation>aktiviert</translation>
     </message>
     <message>
-        <location filename="../settings/wizard.cpp" line="1005"/>
+        <location filename="../settings/wizard.cpp" line="1079"/>
         <source>disabled</source>
         <translation>deaktiviert</translation>
     </message>
     <message>
-        <location filename="../settings/wizard.cpp" line="1006"/>
+        <location filename="../settings/wizard.cpp" line="1080"/>
         <source>%1 %2</source>
         <translation>%1 %2</translation>
     </message>
     <message>
-        <location filename="../settings/wizard.cpp" line="1006"/>
+        <location filename="../settings/wizard.cpp" line="1080"/>
         <source>Enable</source>
         <translation>Aktiviere</translation>
     </message>
     <message>
-        <location filename="../settings/wizard.cpp" line="1006"/>
+        <location filename="../settings/wizard.cpp" line="1080"/>
         <source>Disable</source>
         <translation>Deaktiviere</translation>
     </message>
@@ -4375,97 +4379,102 @@
         <translation type="vanished">Behalte vorhandene Verbindungs- und Startereinstellungen</translation>
     </message>
     <message>
-        <location filename="../settings/wizard.cpp" line="1016"/>
+        <location filename="../settings/wizard.cpp" line="1090"/>
         <source>Keep connection and launcher configuration as-is</source>
         <translation>Lasse vorhandene Verbindungs- und Startereinstellungen wie sie sind</translation>
     </message>
     <message>
-        <location filename="../settings/wizard.cpp" line="1019"/>
+        <location filename="../settings/wizard.cpp" line="1093"/>
         <source>Configure Syncthing Tray to use the currently running Syncthing instance</source>
         <translation>Konfiguriere Syncthing Tray die aktuell laufende Syncthing-Instanz zu verwenden</translation>
     </message>
     <message>
-        <location filename="../settings/wizard.cpp" line="1020"/>
+        <location filename="../settings/wizard.cpp" line="1094"/>
         <source>Do &lt;i&gt;not&lt;/i&gt; change how Syncthing is launched</source>
         <translation>Verändere &lt;i&gt;nicht&lt;/i&gt; wie Syncthing gestartet wird</translation>
     </message>
     <message>
-        <location filename="../settings/wizard.cpp" line="1024"/>
+        <location filename="../settings/wizard.cpp" line="1098"/>
         <source>Start Syncthing via Syncthing Tray&apos;s launcher</source>
         <translation>Starte Syncthing mit Syncthing Tray&apos;s Starter</translation>
     </message>
     <message>
-        <location filename="../settings/wizard.cpp" line="1026"/>
+        <location filename="../settings/wizard.cpp" line="1100"/>
         <source>executable from PATH as separate process, &quot;%1&quot;</source>
         <translation>führe die Syncthing-Binary vom PATH als externen Prozess aus, &quot;%1&quot;</translation>
     </message>
     <message>
-        <location filename="../settings/wizard.cpp" line="1027"/>
+        <location filename="../settings/wizard.cpp" line="1101"/>
         <source>built-in Syncthing library, &quot;%1&quot;</source>
         <translation>verwende eingebaute Syncthing-Bibliothek, &quot;%1&quot;</translation>
     </message>
     <message>
-        <location filename="../settings/wizard.cpp" line="1032"/>
+        <location filename="../settings/wizard.cpp" line="1106"/>
         <source>Start Syncthing by enabling and starting its systemd unit</source>
         <translation>Starte Syncthing durch Aktivieren und Starten der systemd-Unit</translation>
     </message>
     <message>
-        <location filename="../settings/wizard.cpp" line="1034"/>
+        <location filename="../settings/wizard.cpp" line="1108"/>
         <source>Using user unit &quot;%1&quot;</source>
         <translation>Verwende Benutzer-Unit &quot;%1&quot;</translation>
     </message>
     <message>
-        <location filename="../settings/wizard.cpp" line="1035"/>
+        <location filename="../settings/wizard.cpp" line="1109"/>
         <source>Using system unit &quot;%1&quot;</source>
         <translation>Verwende System-Unit &quot;%1&quot;</translation>
     </message>
     <message>
-        <location filename="../settings/wizard.cpp" line="1044"/>
+        <location filename="../settings/wizard.cpp" line="1118"/>
         <source>systemd integration</source>
         <translation>systemd-Integration</translation>
     </message>
     <message>
-        <location filename="../settings/wizard.cpp" line="1050"/>
+        <location filename="../settings/wizard.cpp" line="1124"/>
         <source>Preserve existing autostart entry for &quot;%1&quot;</source>
         <translation>Lasse bestehenden Autostart-Eintrag für &quot;%1&quot; unverändert</translation>
     </message>
     <message>
-        <location filename="../settings/wizard.cpp" line="1056"/>
+        <location filename="../settings/wizard.cpp" line="1130"/>
         <source>Override</source>
         <translation>Überschreibe</translation>
     </message>
     <message>
-        <location filename="../settings/wizard.cpp" line="1056"/>
+        <location filename="../settings/wizard.cpp" line="1130"/>
         <source>Delete</source>
         <translation>Lösche</translation>
     </message>
     <message>
-        <location filename="../settings/wizard.cpp" line="1057"/>
+        <location filename="../settings/wizard.cpp" line="1131"/>
         <source>%1 existing autostart entry for &quot;%2&quot;</source>
         <translation>%1 existierenden Autostart-Eintrag für &quot;%2&quot;</translation>
     </message>
     <message>
-        <location filename="../settings/wizard.cpp" line="1059"/>
+        <location filename="../settings/wizard.cpp" line="1133"/>
         <source>autostart of Syncthing Tray</source>
         <translation>Autostart von Syncthing Tray</translation>
     </message>
     <message>
-        <location filename="../settings/wizard.cpp" line="1064"/>
+        <location filename="../settings/wizard.cpp" line="1139"/>
+        <source>modern UI</source>
+        <translation>moderne UI</translation>
+    </message>
+    <message>
+        <location filename="../settings/wizard.cpp" line="1143"/>
         <source>Further information:</source>
         <translation>Weitere Informationen:</translation>
     </message>
     <message>
-        <location filename="../settings/wizard.cpp" line="1064"/>
+        <location filename="../settings/wizard.cpp" line="1143"/>
         <source>Click on &quot;Show details from setup detection&quot; for further details.</source>
         <translation>Klicke auf &quot;Zeige Details der Einrichtungserkennung&quot; für weitere Details.</translation>
     </message>
     <message>
-        <location filename="../settings/wizard.cpp" line="1065"/>
+        <location filename="../settings/wizard.cpp" line="1144"/>
         <source>If you want to do amendments, you can head back one or more steps.</source>
         <translation>Wenn du Änderungen vornehmen willst, kannst du einen order mehrere Schritte zurück gehen.</translation>
     </message>
     <message>
-        <location filename="../settings/wizard.cpp" line="1065"/>
+        <location filename="../settings/wizard.cpp" line="1144"/>
         <source>If you abort now, nothing will be changed.</source>
         <translation>Wenn du jetzt abbrichst, werden keine Änderungen vorgenommen.</translation>
     </message>
@@ -4488,32 +4497,32 @@
         <translation>Lösche existierenden Eintrag</translation>
     </message>
     <message>
-        <location filename="../settings/settingsdialog.cpp" line="1035"/>
+        <location filename="../settings/settingsdialog.cpp" line="1031"/>
         <source>This is achieved by adding a *.desktop file under &lt;i&gt;~/.config/autostart&lt;/i&gt; so the setting only affects the current user.</source>
         <translation>Durch das Hinzufügen einer *.desktop-Datei unter &lt;i&gt;~/.config/autostart&lt;/i&gt; realisiert - betrifft also nur den aktuellen Benutzer.</translation>
     </message>
     <message>
-        <location filename="../settings/settingsdialog.cpp" line="1038"/>
+        <location filename="../settings/settingsdialog.cpp" line="1034"/>
         <source>This is achieved by adding a registry key under &lt;i&gt;HKEY_CURRENT_USER\SOFTWARE\Microsoft\Windows\CurrentVersion\Run&lt;/i&gt; so the setting only affects the current user. Note that the startup entry is invalidated when moving &lt;i&gt;syncthingtray.exe&lt;/i&gt;.</source>
         <translation>Durch das Hinzufügen eines Registry-Schlüssels unter &lt;i&gt;HKEY_CURRENT_USER\SOFTWARE\Microsoft\Windows\CurrentVersion\Run&lt;/i&gt; realisiert - betrifft also nur den aktuellen Benutzer.</translation>
     </message>
     <message>
-        <location filename="../settings/settingsdialog.cpp" line="1042"/>
+        <location filename="../settings/settingsdialog.cpp" line="1038"/>
         <source>This is achieved by adding a *.plist file under &lt;i&gt;~/Library/LaunchAgents&lt;/i&gt; so the setting only affects the current user.</source>
         <translation>Durch das Hinzufügen einer *.plist-Datei unter &lt;i&gt;~/Library/LaunchAgents&lt;/i&gt; realisiert - betrifft also nur den aktuellen Benutzer.</translation>
     </message>
     <message>
-        <location filename="../settings/settingsdialog.cpp" line="1046"/>
+        <location filename="../settings/settingsdialog.cpp" line="1042"/>
         <source>This feature has not been implemented for your platform (yet).</source>
         <translation>Diese Funktion wurde für die aktuelle Plattform nicht nicht implementiert.</translation>
     </message>
     <message>
-        <location filename="../settings/settingsdialog.cpp" line="1264"/>
+        <location filename="../settings/settingsdialog.cpp" line="1260"/>
         <source>unable to modify startup entry</source>
         <translation>Fehler beim aktualisieren des Auto-Start-Eintrags</translation>
     </message>
     <message>
-        <location filename="../settings/settingsdialog.cpp" line="1294"/>
+        <location filename="../settings/settingsdialog.cpp" line="1290"/>
         <source>There is already an autostart entry for &quot;%1&quot;. It will not be overridden when applying changes unless you delete it first.</source>
         <translation>Es gibt bereits einen Autostart-Eintrag für &quot;%1&quot;. Dieser Eintrag wird beim Anwenden der Einstellungen nicht verändert außer er wird zuvor gelöscht.</translation>
     </message>
@@ -4560,17 +4569,17 @@
         <translation>Diese Einstellung betrifft Syncthing Tray. Wenn Syncthing über Syncthing Tray gestartet wird, wirkt sie sich jedoch auch auf Syncthing selbst aus.</translation>
     </message>
     <message>
-        <location filename="../settings/wizard.cpp" line="889"/>
+        <location filename="../settings/wizard.cpp" line="900"/>
         <source>Configure autostart</source>
         <translation>Konfiguriere den Autostart</translation>
     </message>
     <message>
-        <location filename="../settings/wizard.cpp" line="890"/>
+        <location filename="../settings/wizard.cpp" line="901"/>
         <source>Select whether to start Syncthing Tray automatically</source>
         <translation>Wähle, ob Syncthing Tray automatisch gestartet werden soll</translation>
     </message>
     <message>
-        <location filename="../settings/wizard.cpp" line="944"/>
+        <location filename="../settings/wizard.cpp" line="955"/>
         <source>Do not modify the existing autostart entry for
 &quot;%1&quot;</source>
         <translation>Lasse bestehenden Autostart-Eintrag für
@@ -4624,7 +4633,7 @@ Die Weboberfläche wird stattdessen im Standardwebrowser geöffnet.</translation
     </message>
     <message>
         <location filename="../settings/builtinwebviewoptionpage.ui" line="12"/>
-        <location filename="../settings/settingsdialog.cpp" line="2182"/>
+        <location filename="../settings/settingsdialog.cpp" line="2178"/>
         <source>Built-in web view</source>
         <translation>Eingebaute Webanzeige</translation>
     </message>
@@ -4644,7 +4653,7 @@ Die Weboberfläche wird stattdessen im Standardwebrowser geöffnet.</translation
         <translation>Lasse Weboberfläche im Hintgergrund weiter offen, wenn Fenster nicht offen</translation>
     </message>
     <message>
-        <location filename="../settings/settingsdialog.cpp" line="2184"/>
+        <location filename="../settings/settingsdialog.cpp" line="2180"/>
         <source>Syncthing Tray has not been built with vieb view support utilizing either Qt WebKit or Qt WebEngine.</source>
         <translation>Syncthing Tray wurde nicht mit Unterstützung für die eingebaute Anzeige der Weboberfläche unter Verwendung von Qt WebKit oder Qt WebEngine gebaut.</translation>
     </message>
@@ -5029,7 +5038,7 @@ Die Weboberfläche wird stattdessen im Standardwebrowser geöffnet.</translation
 <context>
     <name>QtGui::DetectionWizardPage</name>
     <message>
-        <location filename="../settings/wizard.cpp" line="539"/>
+        <location filename="../settings/wizard.cpp" line="550"/>
         <source>Checking current Syncthing setup</source>
         <translation>Prüfe das aktuelle Syncthing-Setup</translation>
     </message>
@@ -5038,42 +5047,42 @@ Die Weboberfläche wird stattdessen im Standardwebrowser geöffnet.</translation
         <translation type="obsolete">Initialisierung …</translation>
     </message>
     <message>
-        <location filename="../settings/wizard.cpp" line="540"/>
+        <location filename="../settings/wizard.cpp" line="551"/>
         <source>Checking Syncthing configuration and whether Syncthing is already running or can be started …</source>
         <translation>Suche die Syncthing-Konfiguration und prüfe ob Syncthing bereits läuft oder gestartet werden kann …</translation>
     </message>
     <message>
-        <location filename="../settings/wizard.cpp" line="625"/>
+        <location filename="../settings/wizard.cpp" line="636"/>
         <source>It looks like Syncthing has not been running on this system before as its configuration cannot be found. Is that correct?</source>
         <translation>Es sieht so aus als würde Syncthing auf dem System noch nicht ausgeführt, da die Syncthing-Konfiguration nicht gefunden werden konnte. Ist das richtig?</translation>
     </message>
     <message>
-        <location filename="../settings/wizard.cpp" line="621"/>
+        <location filename="../settings/wizard.cpp" line="632"/>
         <source>Yes, continue configuration</source>
         <translation>Ja, mache weiter mit der Konfiguration</translation>
     </message>
     <message>
-        <location filename="../settings/wizard.cpp" line="546"/>
+        <location filename="../settings/wizard.cpp" line="557"/>
         <source>Check again</source>
         <translation>Syncthing-Setup nochmals prüfen</translation>
     </message>
     <message>
-        <location filename="../settings/wizard.cpp" line="598"/>
+        <location filename="../settings/wizard.cpp" line="609"/>
         <source>Re-visit setup detection</source>
         <translation>Das Syncthing-Setup erneut überprüfen</translation>
     </message>
     <message>
-        <location filename="../settings/wizard.cpp" line="599"/>
+        <location filename="../settings/wizard.cpp" line="610"/>
         <source>You might trigger checking the Syncthing setup again</source>
         <translation>Du kannst das aktuelle Syncthing-Setup erneut überprüfen</translation>
     </message>
     <message>
-        <location filename="../settings/wizard.cpp" line="622"/>
+        <location filename="../settings/wizard.cpp" line="633"/>
         <source>No, let me select Syncthing&apos;s configuration file manually</source>
         <translation>Nein, Pfad der Syncthing-Konfiguration manuell wählen</translation>
     </message>
     <message>
-        <location filename="../settings/wizard.cpp" line="631"/>
+        <location filename="../settings/wizard.cpp" line="642"/>
         <source>Select Syncthing&apos;s configuration file</source>
         <translation>Wähle die Syncthing-Konfigurationsdatei</translation>
     </message>
@@ -5121,32 +5130,32 @@ Die Weboberfläche wird stattdessen im Standardwebrowser geöffnet.</translation
 <context>
     <name>QtGui::FinalWizardPage</name>
     <message>
-        <location filename="../settings/wizard.cpp" line="1124"/>
+        <location filename="../settings/wizard.cpp" line="1203"/>
         <source>Waiting for configuration wizard completed</source>
         <translation>Warte bis die Konfiguration abgeschlossen wurde</translation>
     </message>
     <message>
-        <location filename="../settings/wizard.cpp" line="1125"/>
+        <location filename="../settings/wizard.cpp" line="1204"/>
         <source>Changes are being applied</source>
         <translation>Änderungen werden angewendet</translation>
     </message>
     <message>
-        <location filename="../settings/wizard.cpp" line="1131"/>
+        <location filename="../settings/wizard.cpp" line="1210"/>
         <source>Configuration wizard completed</source>
         <translation>Der Konfigurationsassistent wurde abgeschlossen</translation>
     </message>
     <message>
-        <location filename="../settings/wizard.cpp" line="1135"/>
+        <location filename="../settings/wizard.cpp" line="1214"/>
         <source>All changes have been applied</source>
         <translation>Alle Änderungen wurden angewendet</translation>
     </message>
     <message>
-        <location filename="../settings/wizard.cpp" line="1137"/>
+        <location filename="../settings/wizard.cpp" line="1216"/>
         <source>&lt;p&gt;The configuration has been changed successfully. The way Syncthing Tray connects to and starts Syncthing has not changed, though. You may configure this manually in the settings.&lt;/p&gt;</source>
         <translation>&lt;p&gt;Die Konfiguration wurde erfolgreich geändert. Wie sich Syncthing Tray mit Syncthing verbindet und wie Syncthing gestartet wird wurde jedoch nicht geändert. Du kannst das manuell in den Einstellungen konfigurieren.&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../settings/wizard.cpp" line="1140"/>
+        <location filename="../settings/wizard.cpp" line="1219"/>
         <source>&lt;p&gt;The configuration has been changed successfully. You can close the wizard and &lt;a href=&quot;openSyncthing&quot;&gt;open Syncthing&lt;/a&gt; to pair remote devices and add folders for sharing. If you need further help, read the &lt;a href=&quot;openDocs&quot;&gt;documentation to get started&lt;/a&gt;.&lt;/p&gt;&lt;p&gt;To initiate the pairing from another device, the device ID of this Syncthing device is displayed below.&lt;/p&gt;</source>
         <translation>&lt;p&gt;Die Konfiguration wurde erfolgreich geändert. Du kannst den Assistenten jetzt schließen und &lt;a href=&quot;openSyncthing&quot;&gt;Syncthing öffnen&lt;/a&gt;, um entfernte Geräte hinzuzufügen und Ordner zu teilen. Für weitere Hilfe, lese die &lt;a href=&quot;openDocs&quot;&gt;Dokumentation für die Einrichtung von Syncthing&lt;/a&gt;.&lt;/p&gt;&lt;p&gt;ID des aktuellen Geräts (um die Verbindung von einem anderen Gerät aus herzustellen):&lt;/p&gt;</translation>
     </message>
@@ -5155,12 +5164,12 @@ Die Weboberfläche wird stattdessen im Standardwebrowser geöffnet.</translation
         <translation type="vanished">Die Konfiguration wurde erfolgreich geändert. Du kannst den Assistenten jetzt schließen und &lt;a href=&quot;openSyncthing&quot;&gt;Syncthing öffnen&lt;/a&gt;, um entfernte Geräte hinzuzufügen und Ordner zu teilen. Für weitere Hilfe, lese die &lt;a href=&quot;openDocs&quot;&gt;Dokumentation für die Einrichtung von Syncthing&lt;/a&gt;.</translation>
     </message>
     <message>
-        <location filename="../settings/wizard.cpp" line="1149"/>
+        <location filename="../settings/wizard.cpp" line="1228"/>
         <source>Not all changes could be applied</source>
         <translation>Nicht alle Änderungen konnten angewendet werden</translation>
     </message>
     <message>
-        <location filename="../settings/wizard.cpp" line="1152"/>
+        <location filename="../settings/wizard.cpp" line="1231"/>
         <source>You may try to head back one or more steps and try again or finish the wizard and configure Syncthing Tray manually.</source>
         <translation>Du kannst einen oder mehrere Schritte zurück gehen, um es noch einmal zu versuchen. Alternativ kannst du den Assistenten auch schließen und Syncthing Tray manuell konfigurieren.</translation>
     </message>
@@ -5203,12 +5212,12 @@ Die Weboberfläche wird stattdessen im Standardwebrowser geöffnet.</translation
         <translation>...</translation>
     </message>
     <message>
-        <location filename="../settings/settingsdialog.cpp" line="2158"/>
+        <location filename="../settings/settingsdialog.cpp" line="2154"/>
         <source>Custom command to launch Syncthing&apos;s UI - </source>
         <translation>Befehl zum Starten der Syncthing-Oberfläche - </translation>
     </message>
     <message>
-        <location filename="../settings/settingsdialog.cpp" line="2159"/>
+        <location filename="../settings/settingsdialog.cpp" line="2155"/>
         <source>&lt;p&gt;Enter a custom command to launch Syncthing&apos;s UI. The expression &lt;code&gt;%SYNCTHING_URL%&lt;/code&gt; will be replaced with the Syncthing-URL.&lt;/p&gt;&lt;p&gt;Leave the command empty to use the auto-detection.&lt;/p&gt;</source>
         <translation>&lt;p&gt;Gib den Befehl ein, mit dem die Syncthing-Oberfläche gestartet werden soll. Der Ausdruck &lt;code&gt;%SYNCTHING_URL%&lt;/code&gt; wird durch die Syncthing-URL ersetzt.&lt;/p&gt;&lt;p&gt;Lasse den Befehl leer, um die automatische Erkennung zu verwenden.&lt;/p&gt;</translation>
     </message>
@@ -5293,7 +5302,7 @@ Die Weboberfläche wird stattdessen im Standardwebrowser geöffnet.</translation
 <context>
     <name>QtGui::IconsOptionPageBase</name>
     <message>
-        <location filename="../settings/settingsdialog.cpp" line="837"/>
+        <location filename="../settings/settingsdialog.cpp" line="833"/>
         <source>UI icons</source>
         <translation>UI-Icons</translation>
     </message>
@@ -5302,7 +5311,7 @@ Die Weboberfläche wird stattdessen im Standardwebrowser geöffnet.</translation
         <translation type="vanished">Diese Icon-Farben werden innerhalb der Oberfläche von Syncthing Tray verwendet.</translation>
     </message>
     <message>
-        <location filename="../settings/settingsdialog.cpp" line="843"/>
+        <location filename="../settings/settingsdialog.cpp" line="839"/>
         <source>System icons</source>
         <translation>System-Icons</translation>
     </message>
@@ -5315,47 +5324,47 @@ Die Weboberfläche wird stattdessen im Standardwebrowser geöffnet.</translation
         <translation type="vanished">Die selben Farben wie für UI-Icons verwenden</translation>
     </message>
     <message>
-        <location filename="../settings/settingsdialog.cpp" line="839"/>
+        <location filename="../settings/settingsdialog.cpp" line="835"/>
         <source>These icon settings are used within Syncthing Tray&apos;s UI.</source>
         <translation>Diese Icon-Einstellungen werden innerhalb der Oberfläche von Syncthing Tray verwendet.</translation>
     </message>
     <message>
-        <location filename="../settings/settingsdialog.cpp" line="844"/>
+        <location filename="../settings/settingsdialog.cpp" line="840"/>
         <source>These icon settings are used for the system tray icon and the notifications.</source>
         <translation>Diese Icon-Einstellungen werden für das System-Tray-Icon und Benachrichtigungen verwendet.</translation>
     </message>
     <message>
-        <location filename="../settings/settingsdialog.cpp" line="846"/>
+        <location filename="../settings/settingsdialog.cpp" line="842"/>
         <source>Use same settings as for UI icons</source>
         <translation>Die selben Einstellungen wie für UI-Icons verwenden</translation>
     </message>
     <message>
-        <location filename="../settings/settingsdialog.cpp" line="907"/>
+        <location filename="../settings/settingsdialog.cpp" line="903"/>
         <source>Colorful background with gradient (default)</source>
         <translation>Hintergrund mit Farbverlauf (Standard)</translation>
     </message>
     <message>
-        <location filename="../settings/settingsdialog.cpp" line="913"/>
+        <location filename="../settings/settingsdialog.cpp" line="909"/>
         <source>Transparent background and dark foreground (for bright themes)</source>
         <translation>Transparenter Hintergrund und dunkler Vordergrund (für helle Themes)</translation>
     </message>
     <message>
-        <location filename="../settings/settingsdialog.cpp" line="919"/>
+        <location filename="../settings/settingsdialog.cpp" line="915"/>
         <source>Transparent background and bright foreground (for dark themes)</source>
         <translation>Transparenter Hintergrund und heller Vordergrund (für dunkle Themes)</translation>
     </message>
     <message>
-        <location filename="../settings/settingsdialog.cpp" line="982"/>
+        <location filename="../settings/settingsdialog.cpp" line="978"/>
         <source>Select colors manually (no longer follow system palette)</source>
         <translation>Wähle Farben manuell (anstelle der System-Farbpalette zu folgen)</translation>
     </message>
     <message>
-        <location filename="../settings/settingsdialog.cpp" line="983"/>
+        <location filename="../settings/settingsdialog.cpp" line="979"/>
         <source>Transparent background and foreground depending on system palette</source>
         <translation>Transparenter Hintergrund und Vordergrund je nach System-Farbpalette</translation>
     </message>
     <message>
-        <location filename="../settings/settingsdialog.cpp" line="940"/>
+        <location filename="../settings/settingsdialog.cpp" line="936"/>
         <source>%1 px (scaled to %2 px)</source>
         <translation>%1 px (skaliert zu %2 px)</translation>
     </message>
@@ -5523,7 +5532,7 @@ Die Weboberfläche wird stattdessen im Standardwebrowser geöffnet.</translation
     </message>
     <message>
         <location filename="../settings/launcheroptionpage.ui" line="308"/>
-        <location filename="../settings/settingsdialog.cpp" line="1429"/>
+        <location filename="../settings/settingsdialog.cpp" line="1425"/>
         <source>Expand</source>
         <translation>Vergrößern</translation>
     </message>
@@ -5547,7 +5556,7 @@ Die Weboberfläche wird stattdessen im Standardwebrowser geöffnet.</translation
     </message>
     <message>
         <location filename="../settings/launcheroptionpage.ui" line="341"/>
-        <location filename="../settings/settingsdialog.cpp" line="1543"/>
+        <location filename="../settings/settingsdialog.cpp" line="1539"/>
         <source>Stop launched instance</source>
         <translation>Stoppen</translation>
     </message>
@@ -5562,12 +5571,12 @@ Die Weboberfläche wird stattdessen im Standardwebrowser geöffnet.</translation
         <translation>Log folgen</translation>
     </message>
     <message>
-        <location filename="../settings/settingsdialog.cpp" line="1369"/>
+        <location filename="../settings/settingsdialog.cpp" line="1365"/>
         <source>%1-launcher</source>
         <translation>%1-Starter</translation>
     </message>
     <message>
-        <location filename="../settings/settingsdialog.cpp" line="1370"/>
+        <location filename="../settings/settingsdialog.cpp" line="1366"/>
         <source>Launch %1 when starting the tray icon</source>
         <translation>Starte %1 beim Starten des Tray-Icons</translation>
     </message>
@@ -5576,42 +5585,42 @@ Die Weboberfläche wird stattdessen im Standardwebrowser geöffnet.</translation
         <translation type="obsolete">%1-Starter {1 ?}</translation>
     </message>
     <message>
-        <location filename="../settings/settingsdialog.cpp" line="1373"/>
+        <location filename="../settings/settingsdialog.cpp" line="1369"/>
         <source>%1 executable</source>
         <translation>Ausführbare Datei von %1</translation>
     </message>
     <message>
-        <location filename="../settings/settingsdialog.cpp" line="1374"/>
+        <location filename="../settings/settingsdialog.cpp" line="1370"/>
         <source>%1 log (interleaved stdout/stderr)</source>
         <translation>Log von %1 (stdout/stderr)</translation>
     </message>
     <message>
-        <location filename="../settings/settingsdialog.cpp" line="1386"/>
+        <location filename="../settings/settingsdialog.cpp" line="1382"/>
         <source>Leave empty for default path</source>
         <translation>Lasse den Pfad leer, um das Standardverzeichnis zu verwenden</translation>
     </message>
     <message>
-        <location filename="../settings/settingsdialog.cpp" line="1398"/>
+        <location filename="../settings/settingsdialog.cpp" line="1394"/>
         <source>Restore default</source>
         <translation>Auf Vorgabe zurücksetzen</translation>
     </message>
     <message>
-        <location filename="../settings/settingsdialog.cpp" line="1404"/>
+        <location filename="../settings/settingsdialog.cpp" line="1400"/>
         <source>Show Syncthing releases/downloads</source>
         <translation>Syncthing Releases/Downloads zeigen</translation>
     </message>
     <message>
-        <location filename="../settings/settingsdialog.cpp" line="1428"/>
+        <location filename="../settings/settingsdialog.cpp" line="1424"/>
         <source>Collapse</source>
         <translation>Verkleinern</translation>
     </message>
     <message>
-        <location filename="../settings/settingsdialog.cpp" line="1578"/>
+        <location filename="../settings/settingsdialog.cpp" line="1574"/>
         <source>%1 exited with exit code %2</source>
         <translation>%1 wurde mit dem Statuscode %2 beendet</translation>
     </message>
     <message>
-        <location filename="../settings/settingsdialog.cpp" line="1581"/>
+        <location filename="../settings/settingsdialog.cpp" line="1577"/>
         <source>%1 crashed with exit code %2</source>
         <translation>%1 ist mit dem Statuscode %2 abgestürzt</translation>
     </message>
@@ -5640,12 +5649,12 @@ Die Weboberfläche wird stattdessen im Standardwebrowser geöffnet.</translation
         <translation type="vanished">unbekannter Fehler</translation>
     </message>
     <message>
-        <location filename="../settings/settingsdialog.cpp" line="1614"/>
+        <location filename="../settings/settingsdialog.cpp" line="1610"/>
         <source>An error occurred when running %1: %2</source>
         <translation>Beim Ausführen von %1 ist ein Fehler aufgetreten: %2</translation>
     </message>
     <message>
-        <location filename="../settings/settingsdialog.cpp" line="1667"/>
+        <location filename="../settings/settingsdialog.cpp" line="1663"/>
         <source>Kill launched instance</source>
         <translation>Töten</translation>
     </message>
@@ -5653,43 +5662,43 @@ Die Weboberfläche wird stattdessen im Standardwebrowser geöffnet.</translation
 <context>
     <name>QtGui::MainConfigWizardPage</name>
     <message>
-        <location filename="../settings/wizard.cpp" line="652"/>
+        <location filename="../settings/wizard.cpp" line="663"/>
         <source>Select what configuration to apply</source>
         <translation>Wähle, welche Einstellungen angewendet werden sollen</translation>
     </message>
     <message>
-        <location filename="../settings/wizard.cpp" line="653"/>
+        <location filename="../settings/wizard.cpp" line="664"/>
         <source>Something when wrong when checking the Syncthing setup.</source>
         <translation>Etwas ist beim Erkennen des Syncthing-Setups schiefgelaufen.</translation>
     </message>
     <message>
-        <location filename="../settings/wizard.cpp" line="654"/>
+        <location filename="../settings/wizard.cpp" line="665"/>
         <source>Show details from setup detection</source>
         <translation>Zeige Details der Einrichtungserkennung</translation>
     </message>
     <message>
-        <location filename="../settings/wizard.cpp" line="755"/>
+        <location filename="../settings/wizard.cpp" line="766"/>
         <source>Systemd</source>
         <translation>Systemd</translation>
     </message>
     <message>
-        <location filename="../settings/wizard.cpp" line="806"/>
+        <location filename="../settings/wizard.cpp" line="817"/>
         <source>Warnings:</source>
         <translation>Warnungen:</translation>
     </message>
     <message>
-        <location filename="../settings/wizard.cpp" line="787"/>
+        <location filename="../settings/wizard.cpp" line="798"/>
         <source>&lt;b&gt;The Syncthing config could be located under &quot;%1&quot; but it seems invalid/incomplete.&lt;/b&gt; Hence Syncthing is assumed to be not running.</source>
         <translation>&lt;b&gt;Die Syncthing-Konfiguration konnte unter &quot;%1&quot; gefunden werden, aber scheint ungültig/unvollständig zu sein.&lt;/b&gt; Daher wird angenommen, dass Syncthing nicht läuft.</translation>
     </message>
     <message>
-        <location filename="../settings/wizard.cpp" line="779"/>
+        <location filename="../settings/wizard.cpp" line="790"/>
         <source>Looks like Syncthing is not running yet. You can launch it via %1.</source>
         <translation>Syncthing läuft noch nicht. Es kann mit %1 gestartet werden.</translation>
     </message>
     <message>
-        <location filename="../settings/wizard.cpp" line="750"/>
-        <location filename="../settings/wizard.cpp" line="779"/>
+        <location filename="../settings/wizard.cpp" line="761"/>
+        <location filename="../settings/wizard.cpp" line="790"/>
         <source> and </source>
         <translation> und </translation>
     </message>
@@ -5743,27 +5752,27 @@ Die Weboberfläche wird stattdessen im Standardwebrowser geöffnet.</translation
         <translation type="obsolete">nicht neu verbinden</translation>
     </message>
     <message>
-        <location filename="../settings/wizard.cpp" line="708"/>
+        <location filename="../settings/wizard.cpp" line="719"/>
         <source>Looks like Syncthing is already running and Syncthing Tray can be configured accordingly automatically.</source>
         <translation>Es sieht so aus, als würde Syncthing bereits laufen. Syncthing Tray kann automatisch konfiguriert werden, die laufende Syncthing-Instanz zu verwenden.</translation>
     </message>
     <message>
-        <location filename="../settings/wizard.cpp" line="747"/>
+        <location filename="../settings/wizard.cpp" line="758"/>
         <source>Syncthing has been started via the systemd %1 but the automatic setup detection was not able to connect via the REST-API. If you want Syncthing Tray to connect to this instance of Syncthing you will have to configure this manually. Otherwise you should probably stop this unit before proceeding with launching Syncthing in a different way.</source>
         <translation>Syncthing läuft mittels der Systemd-%1, aber die automatische Einrichtungserkennung konnte sich nicht über die REST-API verbinden. Falls sich Syncthing Tray mit dieser Syncthing-Instanz verbinden soll, musst du das manuell konfigurieren. Andernfalls solltest du vermutlich diese Systemd-Unit stoppen bevor du hier fortfährst und Syncthing auf eine andere Weise startest.</translation>
     </message>
     <message>
-        <location filename="../settings/wizard.cpp" line="797"/>
+        <location filename="../settings/wizard.cpp" line="808"/>
         <source>The systemd %1 and %2 have both be detected as enabled/running. This is probably a misconfiguration.</source>
         <translation>Die Systemd-%1 und %2 sind beide aktiviert/laufend. Das ist vermutlich eine ungewollte Konfiguration.</translation>
     </message>
     <message>
-        <location filename="../settings/wizard.cpp" line="762"/>
+        <location filename="../settings/wizard.cpp" line="773"/>
         <source>Syncthing Tray&apos;s launcher</source>
         <translation>Syncthing-Tray&apos;s Starter</translation>
     </message>
     <message>
-        <location filename="../settings/wizard.cpp" line="781"/>
+        <location filename="../settings/wizard.cpp" line="792"/>
         <source>Looks like Syncthing is not running yet and needs to be installed before Syncthing Tray can be configured.</source>
         <translation>Es sieht so aus, als würde Syncthing noch nicht laufen. Syncthing muss erst installiert werden, bevor Syncthing Tray konfiguriert werden kann.</translation>
     </message>
@@ -5989,12 +5998,12 @@ Die Weboberfläche wird stattdessen im Standardwebrowser geöffnet.</translation
 <context>
     <name>QtGui::QuickUI</name>
     <message>
-        <location filename="../quick/quickui.cpp" line="497"/>
+        <location filename="../quick/quickui.cpp" line="499"/>
         <source>Settings</source>
         <translation>Einstellungen</translation>
     </message>
     <message>
-        <location filename="../quick/quickui.cpp" line="582"/>
+        <location filename="../quick/quickui.cpp" line="584"/>
         <source>Failed to initialize graphics backend for the modern UI: %1
 
 You can try to select a different graphics backend in the appearance settings or switch back to showing the web-based UI.</source>
@@ -6003,12 +6012,12 @@ You can try to select a different graphics backend in the appearance settings or
 Du kannst versuchen, in den Darstellungseinstellungen ein anderes Grafik-Backend auszuwählen oder wieder die webbasierte Benutzeroberfläche anzuzeigen.</translation>
     </message>
     <message>
-        <location filename="../quick/quickui.cpp" line="585"/>
+        <location filename="../quick/quickui.cpp" line="587"/>
         <source>Appearance settings</source>
         <translation>Darstellungseinstellungen</translation>
     </message>
     <message>
-        <location filename="../quick/quickui.cpp" line="587"/>
+        <location filename="../quick/quickui.cpp" line="589"/>
         <source>Use web-based UI</source>
         <translation>Webbasierte Benutzeroberfläche verwenden</translation>
     </message>
@@ -6085,8 +6094,8 @@ Du kannst versuchen, in den Darstellungseinstellungen ein anderes Grafik-Backend
         <location filename="../settings/serviceoptionpage.ui" line="180"/>
         <location filename="../settings/serviceoptionpage.ui" line="267"/>
         <location filename="../settings/serviceoptionpage.ui" line="357"/>
-        <location filename="../settings/settingsdialog.cpp" line="1978"/>
-        <location filename="../settings/settingsdialog.cpp" line="2001"/>
+        <location filename="../settings/settingsdialog.cpp" line="1974"/>
+        <location filename="../settings/settingsdialog.cpp" line="1997"/>
         <source>unknown</source>
         <translation>unbekannt</translation>
     </message>
@@ -6097,7 +6106,7 @@ Du kannst versuchen, in den Darstellungseinstellungen ein anderes Grafik-Backend
     </message>
     <message>
         <location filename="../settings/serviceoptionpage.ui" line="209"/>
-        <location filename="../settings/settingsdialog.cpp" line="1712"/>
+        <location filename="../settings/settingsdialog.cpp" line="1708"/>
         <source>Open logs</source>
         <translation>Logs öffnen</translation>
     </message>
@@ -6132,117 +6141,117 @@ Du kannst versuchen, in den Darstellungseinstellungen ein anderes Grafik-Backend
         <translation>Deaktivieren</translation>
     </message>
     <message>
-        <location filename="../settings/settingsdialog.cpp" line="1708"/>
+        <location filename="../settings/settingsdialog.cpp" line="1704"/>
         <source>Reload all unit files</source>
         <translation>Alle Unit-Dateien neu laden</translation>
     </message>
     <message>
-        <location filename="../settings/settingsdialog.cpp" line="1718"/>
+        <location filename="../settings/settingsdialog.cpp" line="1714"/>
         <source>Open service logs in terminal via journalctl</source>
         <translation>Dienstprotokolle im Terminal mit &quot;journalctl&quot; öffnen</translation>
     </message>
     <message>
-        <location filename="../settings/settingsdialog.cpp" line="1721"/>
+        <location filename="../settings/settingsdialog.cpp" line="1717"/>
         <source>Open Windows Services console</source>
         <translation>Windows-Dienste-Konsole öffnen</translation>
     </message>
     <message>
-        <location filename="../settings/settingsdialog.cpp" line="1723"/>
+        <location filename="../settings/settingsdialog.cpp" line="1719"/>
         <source>Open the Windows Services management console</source>
         <translation>Windows-Dienste-Konsole öffnen</translation>
     </message>
     <message>
-        <location filename="../settings/settingsdialog.cpp" line="1726"/>
+        <location filename="../settings/settingsdialog.cpp" line="1722"/>
         <source>Install service</source>
         <translation>Dienst installieren</translation>
     </message>
     <message>
-        <location filename="../settings/settingsdialog.cpp" line="1729"/>
+        <location filename="../settings/settingsdialog.cpp" line="1725"/>
         <source>Install service, select home</source>
         <translation>Dienst installieren, Home auswählen</translation>
     </message>
     <message>
-        <location filename="../settings/settingsdialog.cpp" line="1733"/>
+        <location filename="../settings/settingsdialog.cpp" line="1729"/>
         <source>Uninstall service</source>
         <translation>Dienst deinstallieren</translation>
     </message>
     <message>
-        <location filename="../settings/settingsdialog.cpp" line="1755"/>
+        <location filename="../settings/settingsdialog.cpp" line="1751"/>
         <source>Systemd</source>
         <translation>Systemd</translation>
     </message>
     <message>
-        <location filename="../settings/settingsdialog.cpp" line="1758"/>
+        <location filename="../settings/settingsdialog.cpp" line="1754"/>
         <source>Windows service</source>
         <translation>Windows-Dienst</translation>
     </message>
     <message>
-        <location filename="../settings/settingsdialog.cpp" line="1759"/>
+        <location filename="../settings/settingsdialog.cpp" line="1755"/>
         <source>Syncthing service</source>
         <translation>Syncthing-Dienst</translation>
     </message>
     <message>
-        <location filename="../settings/settingsdialog.cpp" line="1760"/>
+        <location filename="../settings/settingsdialog.cpp" line="1756"/>
         <source>Startup type</source>
         <translation>Starttyp</translation>
     </message>
     <message>
-        <location filename="../settings/settingsdialog.cpp" line="1762"/>
+        <location filename="../settings/settingsdialog.cpp" line="1758"/>
         <source>Refresh service status</source>
         <translation>Dienststatus aktualisieren</translation>
     </message>
     <message>
-        <location filename="../settings/settingsdialog.cpp" line="1763"/>
+        <location filename="../settings/settingsdialog.cpp" line="1759"/>
         <source>Open the service log file</source>
         <translation>Dienstprotokolldatei öffnen</translation>
     </message>
     <message>
-        <location filename="../settings/settingsdialog.cpp" line="1766"/>
+        <location filename="../settings/settingsdialog.cpp" line="1762"/>
         <source>Windows service support is still experimental and mainly intended for experienced users.</source>
         <translation>Die Unterstützung für Windows-Dienste ist weiterhin experimentell und hauptsächlich für erfahrene Benutzer gedacht.</translation>
     </message>
     <message>
-        <location filename="../settings/settingsdialog.cpp" line="2045"/>
+        <location filename="../settings/settingsdialog.cpp" line="2041"/>
         <source>Do you really want to install the service as &quot;%1&quot;? This name does not contain &quot;syncthing&quot; so this might lead to confusion later on.</source>
         <translation>Soll der Dienst wirklich als &quot;%1&quot; installiert werden? Dieser Name enthält nicht &quot;syncthing&quot;, was später zu Verwirrung führen könnte.</translation>
     </message>
     <message>
-        <location filename="../settings/settingsdialog.cpp" line="2048"/>
+        <location filename="../settings/settingsdialog.cpp" line="2044"/>
         <source>Do you really want to uninstall the service &quot;%1&quot;? This name does not contain &quot;syncthing&quot; so you are probably about to delete the wrong service!</source>
         <translation>Soll der Dienst &quot;%1&quot; wirklich deinstalliert werden? Dieser Name enthält nicht &quot;syncthing&quot;, daher würde das wahrscheinlich einen falschen Dienst löschen!</translation>
     </message>
     <message>
-        <location filename="../settings/settingsdialog.cpp" line="2068"/>
+        <location filename="../settings/settingsdialog.cpp" line="2064"/>
         <source>Select home directory for Syncthing service</source>
         <translation>Home-Verzeichnis für den Syncthing-Dienst auswählen</translation>
     </message>
     <message>
-        <location filename="../settings/settingsdialog.cpp" line="1784"/>
+        <location filename="../settings/settingsdialog.cpp" line="1780"/>
         <source>Service installed</source>
         <translation>Dienst installiert</translation>
     </message>
     <message>
-        <location filename="../settings/settingsdialog.cpp" line="1785"/>
+        <location filename="../settings/settingsdialog.cpp" line="1781"/>
         <source>&lt;p&gt;The Syncthing service has been installed successfully.&lt;/p&gt;&lt;p&gt;&lt;b&gt;Security note:&lt;/b&gt; By default, the service runs under the Local System account to access user folders without requiring a password. Since Syncthing is exposed to the network, for enhanced security you can configure the service to run under a specific user account in the Windows Services management console (&lt;em&gt;Properties &amp;rarr; Log On&lt;/em&gt;).&lt;/p&gt;</source>
         <translation>&lt;p&gt;Der Syncthing-Dienst wurde erfolgreich installiert.&lt;/p&gt;&lt;p&gt;&lt;b&gt;Sicherheitshinweis:&lt;/b&gt; Standardmäßig läuft der Dienst unter dem Konto „Lokales System“, um auf Benutzerordner zuzugreifen, ohne dass ein Passwort erforderlich ist. Da Syncthing im Netzwerk verfügbar ist, ist es empfehlenswert, den Dienst aus Sicherheitsgründen in der Windows-Dienste-Verwaltung (&lt;em&gt;Eigenschaften &amp;rarr; Anmeldung&lt;/em&gt;) so zu konfigurieren, dass er unter einem bestimmten Benutzerkonto ausgeführt wird.&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../settings/settingsdialog.cpp" line="1896"/>
+        <location filename="../settings/settingsdialog.cpp" line="1892"/>
         <source>It is not possible to show the start/stop button for the systemd service and the internal launcher at the same time. The systemd service precedes.</source>
         <translation>Es ist nicht möglich, den Start-/Stop-Button für den Systemd-Dienst und den internen Starter gleichzeitig anzugeigen. Wenn verfügbar, wird der Button den Systemd-Dienst kontrollieren.</translation>
     </message>
     <message>
-        <location filename="../settings/settingsdialog.cpp" line="1902"/>
+        <location filename="../settings/settingsdialog.cpp" line="1898"/>
         <source>It is not possible to consider the systemd service and the internal launcher for reconnects at the same time. The systemd service precedes.</source>
         <translation>Es ist nicht möglich, den Status des Systemd-Dienstes und den des internen Starters gleichzeitig für Verbindungsveruche einzubeziehen. Wenn verfügbar, wird der Status des Systemd-Dienstes verwendet.</translation>
     </message>
     <message>
-        <location filename="../settings/settingsdialog.cpp" line="1951"/>
+        <location filename="../settings/settingsdialog.cpp" line="1947"/>
         <source>The specified service is unavailable or not installed</source>
         <translation>Der angegebene Dienst ist nicht verfügbar oder nicht installiert.</translation>
     </message>
     <message>
-        <location filename="../settings/settingsdialog.cpp" line="1973"/>
+        <location filename="../settings/settingsdialog.cpp" line="1969"/>
         <source>since </source>
         <translation>seit </translation>
     </message>
@@ -6250,12 +6259,12 @@ Du kannst versuchen, in den Darstellungseinstellungen ein anderes Grafik-Backend
 <context>
     <name>QtGui::SettingsDialog</name>
     <message>
-        <location filename="../settings/settingsdialog.cpp" line="2297"/>
+        <location filename="../settings/settingsdialog.cpp" line="2293"/>
         <source>Web view</source>
         <translation>Webanzeige</translation>
     </message>
     <message>
-        <location filename="../settings/settingsdialog.cpp" line="2304"/>
+        <location filename="../settings/settingsdialog.cpp" line="2300"/>
         <source>Startup</source>
         <translation>Starten</translation>
     </message>
@@ -6264,27 +6273,27 @@ Du kannst versuchen, in den Darstellungseinstellungen ein anderes Grafik-Backend
         <translation type="vanished">Zusatztool</translation>
     </message>
     <message>
-        <location filename="../settings/settingsdialog.cpp" line="2287"/>
+        <location filename="../settings/settingsdialog.cpp" line="2283"/>
         <source>Tray</source>
         <translation>Systemablage</translation>
     </message>
     <message>
-        <location filename="../settings/settingsdialog.cpp" line="2306"/>
+        <location filename="../settings/settingsdialog.cpp" line="2302"/>
         <source>Extra launcher</source>
         <translation>Extra-Starter</translation>
     </message>
     <message>
-        <location filename="../settings/settingsdialog.cpp" line="2306"/>
+        <location filename="../settings/settingsdialog.cpp" line="2302"/>
         <source>additional tool</source>
         <translation>Zusatztool</translation>
     </message>
     <message>
-        <location filename="../settings/settingsdialog.cpp" line="2347"/>
+        <location filename="../settings/settingsdialog.cpp" line="2343"/>
         <source>Settings</source>
         <translation>Einstellungen</translation>
     </message>
     <message>
-        <location filename="../settings/settingsdialog.cpp" line="2353"/>
+        <location filename="../settings/settingsdialog.cpp" line="2349"/>
         <source>Start wizard</source>
         <translation>Einrichtungsassistenten öffnen</translation>
     </message>
@@ -6636,6 +6645,34 @@ Dieser Dialog schließt sich automatisch, wenn der Prozess beendet wird.</transl
     </message>
 </context>
 <context>
+    <name>QtGui::UiPreferencesWizardPage</name>
+    <message>
+        <location filename="../settings/wizard.cpp" line="976"/>
+        <source>UI preferences</source>
+        <translation>UI-Einstellungen</translation>
+    </message>
+    <message>
+        <location filename="../settings/wizard.cpp" line="977"/>
+        <source>Select user interface preferences.</source>
+        <translation>Wählen Sie die Einstellungen für die Benutzeroberfläche aus.</translation>
+    </message>
+    <message>
+        <location filename="../settings/wizard.cpp" line="980"/>
+        <source>User interface</source>
+        <translation>Benutzeroberfläche</translation>
+    </message>
+    <message>
+        <location filename="../settings/wizard.cpp" line="983"/>
+        <source>Traditional UI</source>
+        <translation>Traditionelle Benutzeroberfläche</translation>
+    </message>
+    <message>
+        <location filename="../settings/wizard.cpp" line="985"/>
+        <source>Modern UI</source>
+        <translation>Moderne UI</translation>
+    </message>
+</context>
+<context>
     <name>QtGui::WebPage</name>
     <message>
         <source>Select path for Syncthing directory ...</source>
@@ -6712,12 +6749,12 @@ Dies kann durch eine Inkompatibilität des Grafiktreibers verursacht werden. Du 
         <translation type="vanished">Es sieht so aus, als würdes du %1 zum erstem Mal starten.</translation>
     </message>
     <message>
-        <location filename="../settings/wizard.cpp" line="461"/>
+        <location filename="../settings/wizard.cpp" line="472"/>
         <source>Welcome to Syncthing Tray</source>
         <translation>Willkommen zu Syncthing Tray</translation>
     </message>
     <message>
-        <location filename="../settings/wizard.cpp" line="462"/>
+        <location filename="../settings/wizard.cpp" line="473"/>
         <source>It looks like you&apos;re launching Syncthing Tray for the first time.</source>
         <translation>Es sieht so aus, als würdes du Syncthing Tray zum erstem Mal starten.</translation>
     </message>
@@ -6730,62 +6767,62 @@ Dies kann durch eine Inkompatibilität des Grafiktreibers verursacht werden. Du 
         <translation type="vanished">Vor der ersten Verwendung muss eingestellt werden, wie sich Syncthing Tray mit Syncthing verbinden soll und wie Syncthing gestartet werden soll (wenn gewünscht).</translation>
     </message>
     <message>
-        <location filename="../settings/wizard.cpp" line="452"/>
+        <location filename="../settings/wizard.cpp" line="463"/>
         <source>&lt;p&gt;&lt;strong&gt;You have started the standalone version of Syncthing Tray. It looks like you are on KDE Plasma, though. On KDE the preferred version of Syncthing Tray is the Plasmoid which is supposed to be used &lt;em&gt;instead&lt;/em&gt; of the standalone version.&lt;/strong&gt; Check out the documentation about &lt;a href=&quot;%1&quot;&gt;configuring the Plasmoid&lt;/a&gt; for the best way to use Syncthing Tray on KDE. After adding Syncthing Tray as Plasmoid, you can reopen this wizard from the Plasmoid via its settings dialog.&lt;/p&gt;</source>
         <translation>&lt;p&gt;&lt;strong&gt;Du hast die eigenständige Version von Syncthing Tray gestartet. Es sieht allerdings so aus, also würdest du KDE Plasma verwenden. Unter KDE ist die bevorzugte Version von Syncthing Tray das Plasmoid, welches &lt;em&gt;anstelle&lt;/em&gt; der eigenständigen Version konfiguriert werden kann&lt;/strong&gt; (siehe hierfür die &lt;a href=&quot;%1&quot;&gt;Dokumentation&lt;/a&gt;). Nachdem du Syncthing Tray als Plasmoid hinzugefügt hast, kannst du diesen Assistenten erneut über die Einstellungen des Plasmoids öffnen.&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../settings/wizard.cpp" line="463"/>
+        <location filename="../settings/wizard.cpp" line="474"/>
         <source>&lt;p&gt;You must configure how to connect to Syncthing and how to launch Syncthing (if that&apos;s wanted) when using Syncthing Tray the first time.&lt;/p&gt;&lt;p&gt;You can always reopen this wizard from the settings dialog.&lt;/p&gt;</source>
         <translation>&lt;p&gt;Vor der ersten Verwendung muss eingestellt werden, wie sich Syncthing Tray mit Syncthing verbinden soll und wie Syncthing gestartet werden soll (wenn gewünscht).&lt;/p&gt;&lt;p&gt;Du kannst diesen Assistenten jederzeit über die Einstellungen erneut öffnen.&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../settings/wizard.cpp" line="467"/>
+        <location filename="../settings/wizard.cpp" line="478"/>
         <source>Wizard&apos;s start page</source>
         <translation>Startseite des Assistenten</translation>
     </message>
     <message>
-        <location filename="../settings/wizard.cpp" line="468"/>
+        <location filename="../settings/wizard.cpp" line="479"/>
         <source>This wizard will help you configuring Syncthing Tray.</source>
         <translation>Dieser Assistent kann helfen Syncthing Tray zu konfigurieren.</translation>
     </message>
     <message>
-        <location filename="../settings/wizard.cpp" line="477"/>
+        <location filename="../settings/wizard.cpp" line="488"/>
         <source>Start guided setup</source>
         <translation>Starte geführte Einrichtung</translation>
     </message>
     <message>
-        <location filename="../settings/wizard.cpp" line="479"/>
+        <location filename="../settings/wizard.cpp" line="490"/>
         <source>Allows to configure Syncthing Tray automatically for the local Syncthing instance and helps you starting Syncthing if wanted.</source>
         <translation>Ermöglicht es, Syncthing Tray automatisch für die lokale Syncthing-Instanz zu konfigurieren und Syncthing zu starten (wenn gewünscht).</translation>
     </message>
     <message>
-        <location filename="../settings/wizard.cpp" line="487"/>
+        <location filename="../settings/wizard.cpp" line="498"/>
         <source>Configure connection and launcher settings manually</source>
         <translation>Konfiguriere die Verbindungs- und Startereinstellungen manuell</translation>
     </message>
     <message>
-        <location filename="../settings/wizard.cpp" line="489"/>
+        <location filename="../settings/wizard.cpp" line="500"/>
         <source>Head back to settings to configure connection and launcher manually</source>
         <translation>Kehre zurück zum Einstellungs-Dialog, um die Verbindung und den Starter manuell zu konfigurieren</translation>
     </message>
     <message>
-        <location filename="../settings/wizard.cpp" line="492"/>
+        <location filename="../settings/wizard.cpp" line="503"/>
         <source>Note that the connection settings allow importing URL, credentials and API-key from the local Syncthing configuration.</source>
         <translation>Die Verbindungseinstellungen erlauben es die URL, Zugangsdaten und den API-Schlüssel der lokalen Instanz zu importieren.</translation>
     </message>
     <message>
-        <location filename="../settings/wizard.cpp" line="508"/>
+        <location filename="../settings/wizard.cpp" line="519"/>
         <source>Show Syncthing&apos;s documentation</source>
         <translation>Öffne die Syncthing-Dokumentation</translation>
     </message>
     <message>
-        <location filename="../settings/wizard.cpp" line="509"/>
+        <location filename="../settings/wizard.cpp" line="520"/>
         <source>It contains general information about configuring Syncthing.</source>
         <translation>Die Syncthing-Dokumentation enthält allgemeine Informationen über die Konfiguration von Syncthing.</translation>
     </message>
     <message>
-        <location filename="../settings/wizard.cpp" line="515"/>
+        <location filename="../settings/wizard.cpp" line="526"/>
         <source>Show Syncthing Tray&apos;s README</source>
         <translation>Öffne die RREADME von Syncthing Tray</translation>
     </message>
@@ -6794,7 +6831,7 @@ Dies kann durch eine Inkompatibilität des Grafiktreibers verursacht werden. Du 
         <translation type="vanished">Öffne die RREADME von %1</translation>
     </message>
     <message>
-        <location filename="../settings/wizard.cpp" line="516"/>
+        <location filename="../settings/wizard.cpp" line="527"/>
         <source>It contains documentation about this GUI integration specifically.</source>
         <translation>Die README ist die Dokumentation für diese GUI-Integration.</translation>
     </message>
@@ -6802,107 +6839,107 @@ Dies kann durch eine Inkompatibilität des Grafiktreibers verursacht werden. Du 
 <context>
     <name>QtGui::Wizard</name>
     <message>
-        <location filename="../settings/wizard.cpp" line="74"/>
+        <location filename="../settings/wizard.cpp" line="76"/>
         <source>Setup wizard - </source>
         <translation>Einrichtungsassistent - </translation>
     </message>
     <message>
-        <location filename="../settings/wizard.cpp" line="219"/>
+        <location filename="../settings/wizard.cpp" line="230"/>
         <source>The internal launcher has not been initialized.</source>
         <translation>Der Starter wurde nicht initialisiert.</translation>
     </message>
     <message>
-        <location filename="../settings/wizard.cpp" line="231"/>
+        <location filename="../settings/wizard.cpp" line="242"/>
         <source>The service handler has not been initialized.</source>
         <translation>Das Service-Management wurde nicht initialisiert.</translation>
     </message>
     <message>
-        <location filename="../settings/wizard.cpp" line="264"/>
+        <location filename="../settings/wizard.cpp" line="275"/>
         <source>Unable to locate Syncthing config file.</source>
         <translation>Die Syncthing-Konfigurationsdatei konnte nicht gefunden werden.</translation>
     </message>
     <message>
-        <location filename="../settings/wizard.cpp" line="266"/>
+        <location filename="../settings/wizard.cpp" line="277"/>
         <source>Located Syncthing config file: </source>
         <translation>Gefundene Syncthing-Konfigurationsdatei: </translation>
     </message>
     <message>
-        <location filename="../settings/wizard.cpp" line="268"/>
+        <location filename="../settings/wizard.cpp" line="279"/>
         <source>Syncthing config file looks ok.</source>
         <translation>Die Syncthing-Konfigurationsdatei sieht in Ordnung aus.</translation>
     </message>
     <message>
-        <location filename="../settings/wizard.cpp" line="270"/>
+        <location filename="../settings/wizard.cpp" line="281"/>
         <source>Syncthing config file looks invalid/incomplete.</source>
         <translation>Die Syncthing-Konfigurationsdatei sieht ungültig/unvollständig aus.</translation>
     </message>
     <message>
-        <location filename="../settings/wizard.cpp" line="273"/>
+        <location filename="../settings/wizard.cpp" line="284"/>
         <source>Syncthing configuration:</source>
         <translation>Syncthing-Konfiguration:</translation>
     </message>
     <message>
-        <location filename="../settings/wizard.cpp" line="281"/>
+        <location filename="../settings/wizard.cpp" line="292"/>
         <source>Could connect to Syncthing under: </source>
         <translation>Verbindung mit Syncthing konnte hergestellt werden unter: </translation>
     </message>
     <message>
-        <location filename="../settings/wizard.cpp" line="282"/>
+        <location filename="../settings/wizard.cpp" line="293"/>
         <source>Syncthing version: </source>
         <translation>Syncthing-Version: </translation>
     </message>
     <message>
-        <location filename="../settings/wizard.cpp" line="283"/>
+        <location filename="../settings/wizard.cpp" line="294"/>
         <source>Syncthing device ID: </source>
         <translation>Syncthing-Geräte-ID: </translation>
     </message>
     <message>
-        <location filename="../settings/wizard.cpp" line="284"/>
+        <location filename="../settings/wizard.cpp" line="295"/>
         <source>Syncthing status: </source>
         <translation>Syncthing-Status: </translation>
     </message>
     <message>
-        <location filename="../settings/wizard.cpp" line="286"/>
+        <location filename="../settings/wizard.cpp" line="297"/>
         <source>Additional Syncthing status info: </source>
         <translation>Zusätzliche Syncthing-Status-Information: </translation>
     </message>
     <message>
-        <location filename="../settings/wizard.cpp" line="321"/>
+        <location filename="../settings/wizard.cpp" line="332"/>
         <source>Autostart:</source>
         <translation>Auto-Start:</translation>
     </message>
     <message>
-        <location filename="../settings/wizard.cpp" line="322"/>
+        <location filename="../settings/wizard.cpp" line="333"/>
         <source>Currently %1</source>
         <translation>Aktuell %1</translation>
     </message>
     <message>
-        <location filename="../settings/wizard.cpp" line="322"/>
+        <location filename="../settings/wizard.cpp" line="333"/>
         <source>enabled</source>
         <translation>aktiviert</translation>
     </message>
     <message>
-        <location filename="../settings/wizard.cpp" line="322"/>
+        <location filename="../settings/wizard.cpp" line="333"/>
         <source>disabled</source>
         <translation>deaktiviert</translation>
     </message>
     <message>
-        <location filename="../settings/wizard.cpp" line="324"/>
+        <location filename="../settings/wizard.cpp" line="335"/>
         <source>Points to &quot;%1&quot;</source>
         <translation>Zeigt auf &quot;%1&quot;</translation>
     </message>
     <message>
-        <location filename="../settings/wizard.cpp" line="366"/>
+        <location filename="../settings/wizard.cpp" line="377"/>
         <source>The Syncthing process exited prematurely. </source>
         <translation>Der Syncthing-Prozess hat sich vorzeitig beendet.</translation>
     </message>
     <message>
-        <location filename="../settings/wizard.cpp" line="379"/>
+        <location filename="../settings/wizard.cpp" line="390"/>
         <source>The Syncthing service stopped prematurely. </source>
         <translation>Der Syncthing-Dienst has sich vorzeitig beendet.</translation>
     </message>
     <message>
-        <location filename="../settings/wizard.cpp" line="403"/>
+        <location filename="../settings/wizard.cpp" line="414"/>
         <source>Ran into timeout while waiting for Syncthing to create config file. Maybe Syncthing created its config file under an unexpected location. </source>
         <translation>Die Wartezeit, dass Syncthing eine Konfigurationsdatei anlegt, wurde überschritten. Vielleichtg hat Syncthing die Konfigurationsdatei an einem unerwarteten Ort angelegt. </translation>
     </message>
@@ -6911,92 +6948,92 @@ Dies kann durch eine Inkompatibilität des Grafiktreibers verursacht werden. Du 
         <translation type="vanished">Die Wartezeit, dass Syncthing eine Konfigurationsdatei anlegt, wurde überschritten. Vielleichtg hat Syncthing die Konfigurationsdatei an einem unerwarteten Ort angelegt. </translation>
     </message>
     <message>
-        <location filename="../settings/wizard.cpp" line="414"/>
+        <location filename="../settings/wizard.cpp" line="425"/>
         <source>Check out Syncthing&apos;s log for details.</source>
         <translation>Schaue in den Syncthing-Log für Details.</translation>
     </message>
     <message>
-        <location filename="../settings/wizard.cpp" line="418"/>
+        <location filename="../settings/wizard.cpp" line="429"/>
         <source> It can be accessed within the &lt;a href=&quot;openLauncherSettings&quot;&gt;launcher settings&lt;/a&gt;.</source>
         <translation> Auf den Syncthing-Log kann über die &lt;a href=&quot;openLauncherSettings&quot;&gt;Starter-Einstellungen&lt;/a&gt; zugegriffen werden.</translation>
     </message>
     <message>
-        <location filename="../settings/wizard.cpp" line="423"/>
+        <location filename="../settings/wizard.cpp" line="434"/>
         <source> It is normally written to the system journal (and can be accessed via e.g. journalctl).</source>
         <translation> Der Syncthing-Log wird normalerweise in das System-Journal geschrieben (auf das z. B. mittels &quot;journalctl&quot; zugegriffen werden kann).</translation>
     </message>
     <message>
-        <location filename="../settings/wizard.cpp" line="291"/>
+        <location filename="../settings/wizard.cpp" line="302"/>
         <source>API connection:</source>
         <translation>API-Verbindung:</translation>
     </message>
     <message>
-        <location filename="../settings/wizard.cpp" line="294"/>
+        <location filename="../settings/wizard.cpp" line="305"/>
         <source>API connection errors:</source>
         <translation>API-Verbindungsfehler:</translation>
     </message>
     <message>
-        <location filename="../settings/wizard.cpp" line="301"/>
+        <location filename="../settings/wizard.cpp" line="312"/>
         <source>State of user unit file &quot;%1&quot;: </source>
         <translation>Status der Benutzer-Unit-Datei &quot;%1&quot;: </translation>
     </message>
     <message>
-        <location filename="../settings/wizard.cpp" line="302"/>
+        <location filename="../settings/wizard.cpp" line="313"/>
         <source>State of system unit file &quot;%1&quot;: </source>
         <translation>Status der System-Unit-Datei &quot;%1&quot;: </translation>
     </message>
     <message>
-        <location filename="../settings/wizard.cpp" line="300"/>
+        <location filename="../settings/wizard.cpp" line="311"/>
         <source>Systemd:</source>
         <translation>Systemd:</translation>
     </message>
     <message>
-        <location filename="../settings/wizard.cpp" line="289"/>
+        <location filename="../settings/wizard.cpp" line="300"/>
         <source>Could NOT connect to Syncthing under: </source>
         <translation>Konnte sich NICHT mit Syncthing verbinden unter: </translation>
     </message>
     <message>
-        <location filename="../settings/wizard.cpp" line="305"/>
+        <location filename="../settings/wizard.cpp" line="316"/>
         <source>No available</source>
         <translation>Nicht verfügbar</translation>
     </message>
     <message>
-        <location filename="../settings/wizard.cpp" line="311"/>
+        <location filename="../settings/wizard.cpp" line="322"/>
         <source>Could test-launch Syncthing successfully, exit code: </source>
         <translation>Konnte Syncthing erfolgreich zum Test starten, Exit-Code: </translation>
     </message>
     <message>
-        <location filename="../settings/wizard.cpp" line="312"/>
+        <location filename="../settings/wizard.cpp" line="323"/>
         <source>Syncthing version returned from test-launch: </source>
         <translation>Syncthing-Version, die vom Test-Start zurückgegeben wurde: </translation>
     </message>
     <message>
-        <location filename="../settings/wizard.cpp" line="314"/>
+        <location filename="../settings/wizard.cpp" line="325"/>
         <source>Unable to test-launch Syncthing: </source>
         <translation>Kann Syncthing nicht test-starten: </translation>
     </message>
     <message>
-        <location filename="../settings/wizard.cpp" line="316"/>
+        <location filename="../settings/wizard.cpp" line="327"/>
         <source>Built-in Syncthing available: </source>
         <translation>Eingebaute Syncthing-Bibliothek ist verfügbar: </translation>
     </message>
     <message>
-        <location filename="../settings/wizard.cpp" line="316"/>
+        <location filename="../settings/wizard.cpp" line="327"/>
         <source>yes</source>
         <translation>ja</translation>
     </message>
     <message>
-        <location filename="../settings/wizard.cpp" line="316"/>
+        <location filename="../settings/wizard.cpp" line="327"/>
         <source>no</source>
         <translation>nein</translation>
     </message>
     <message>
-        <location filename="../settings/wizard.cpp" line="317"/>
+        <location filename="../settings/wizard.cpp" line="328"/>
         <source>Launcher:</source>
         <translation>Starter:</translation>
     </message>
     <message>
-        <location filename="../settings/wizard.cpp" line="332"/>
+        <location filename="../settings/wizard.cpp" line="343"/>
         <source>Details from setup detection - </source>
         <translation>Details der Einrichtungserkennung </translation>
     </message>
@@ -7035,7 +7072,7 @@ Dies kann durch eine Inkompatibilität des Grafiktreibers verursacht werden. Du 
 <context>
     <name>Settings::Connection</name>
     <message>
-        <location filename="../settings/settings.cpp" line="902"/>
+        <location filename="../settings/settings.cpp" line="907"/>
         <source>Backup of %1 (created by wizard)</source>
         <translation>Sicherung von %1 (vom Einrichtungsassistenten erstellt)</translation>
     </message>
@@ -7043,7 +7080,7 @@ Dies kann durch eine Inkompatibilität des Grafiktreibers verursacht werden. Du 
 <context>
     <name>Settings::restore</name>
     <message>
-        <location filename="../settings/settings.cpp" line="507"/>
+        <location filename="../settings/settings.cpp" line="512"/>
         <source>Unable to load certificate &quot;%1&quot; when restoring settings.</source>
         <translation>Fehler beim laden des Zertifikats &quot;%1&quot; beim wiederherstellen der Einstellungen.</translation>
     </message>

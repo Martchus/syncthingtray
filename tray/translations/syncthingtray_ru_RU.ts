@@ -795,7 +795,7 @@ For &lt;i&gt;all&lt;/i&gt; notifications, check out the log</source>
     <message>
         <location filename="../gui/traywidget.cpp" line="849"/>
         <source>Failed to initialize graphics backend for the modern UI. You can try to select a different graphics backend in the appearance settings or switch back to the traditional UI.</source>
-        <translation type="unfinished"></translation>
+        <translation>Не удалось инициализировать графический бэкенд для современного интерфейса. Вы можете попробовать выбрать другой графический бэкенд в</translation>
     </message>
     <message>
         <source>Syncthing is running, click to pause all devices</source>

@@ -2863,7 +2863,7 @@
         <translation>无法确定系统是否正在使用电池供电。</translation>
     </message>
     <message>
-        <location filename="../settings/settingsdialog.cpp" line="2237"/>
+        <location filename="../settings/settingsdialog.cpp" line="2233"/>
         <source>Unable to restart via &quot;%1&quot;: %2</source>
         <translation>无法通过 “%1” 重新启动： %2</translation>
     </message>
@@ -3512,6 +3512,11 @@
         <translation>外观</translation>
     </message>
     <message>
+        <location filename="../settings/appearanceoptionpage.ui" line="116"/>
+        <source>Changing the graphics backend needs a restart to apply.</source>
+        <translation>更改图形后端需要重启才能生效。</translation>
+    </message>
+    <message>
         <location filename="../settings/appearanceoptionpage.ui" line="126"/>
         <source>Apply and Restart</source>
         <translation>应用并重启</translation>
@@ -3683,9 +3688,8 @@
         <translation>图形后端</translation>
     </message>
     <message>
-        <location filename="../settings/appearanceoptionpage.ui" line="116"/>
         <source>Style and graphics backend need a restart to apply.</source>
-        <translation>样式和图形后端需要重启才能生效。</translation>
+        <translation type="vanished">样式和图形后端需要重启才能生效。</translation>
     </message>
     <message>
         <source>Requires restart to apply.</source>
@@ -3771,147 +3775,152 @@
         <translation>常规</translation>
     </message>
     <message>
-        <location filename="../settings/wizard.cpp" line="965"/>
+        <location filename="../settings/wizard.cpp" line="1039"/>
         <source>Apply</source>
         <translation>应用</translation>
     </message>
     <message>
-        <location filename="../settings/wizard.cpp" line="966"/>
+        <location filename="../settings/wizard.cpp" line="1040"/>
         <source>Apply selected configuration</source>
         <translation>应用所选配置</translation>
     </message>
     <message>
-        <location filename="../settings/wizard.cpp" line="967"/>
+        <location filename="../settings/wizard.cpp" line="1041"/>
         <source>Review the summary of the configuration changes before applying them</source>
         <translation>在应用配置更改之前，请查看配置更改的摘要</translation>
     </message>
     <message>
-        <location filename="../settings/wizard.cpp" line="991"/>
+        <location filename="../settings/wizard.cpp" line="1065"/>
         <source>Summary:</source>
         <translation>摘要:</translation>
     </message>
     <message>
-        <location filename="../settings/wizard.cpp" line="1005"/>
+        <location filename="../settings/wizard.cpp" line="1079"/>
         <source>Keep %1 %2</source>
         <translation>保持 %1 %2</translation>
     </message>
     <message>
-        <location filename="../settings/wizard.cpp" line="1005"/>
+        <location filename="../settings/wizard.cpp" line="1079"/>
         <source>enabled</source>
         <translation>已启用</translation>
     </message>
     <message>
-        <location filename="../settings/wizard.cpp" line="1005"/>
+        <location filename="../settings/wizard.cpp" line="1079"/>
         <source>disabled</source>
         <translation>已禁用</translation>
     </message>
     <message>
-        <location filename="../settings/wizard.cpp" line="1006"/>
+        <location filename="../settings/wizard.cpp" line="1080"/>
         <source>%1 %2</source>
         <translation>%1 %2</translation>
     </message>
     <message>
-        <location filename="../settings/wizard.cpp" line="1006"/>
+        <location filename="../settings/wizard.cpp" line="1080"/>
         <source>Enable</source>
         <translation>启用</translation>
     </message>
     <message>
-        <location filename="../settings/wizard.cpp" line="1006"/>
+        <location filename="../settings/wizard.cpp" line="1080"/>
         <source>Disable</source>
         <translation>禁用</translation>
     </message>
     <message>
-        <location filename="../settings/wizard.cpp" line="1016"/>
+        <location filename="../settings/wizard.cpp" line="1090"/>
         <source>Keep connection and launcher configuration as-is</source>
         <translation>保持连接和启动器配置不变</translation>
     </message>
     <message>
-        <location filename="../settings/wizard.cpp" line="1019"/>
+        <location filename="../settings/wizard.cpp" line="1093"/>
         <source>Configure Syncthing Tray to use the currently running Syncthing instance</source>
         <translation>将 Syncthing Tray 配置为使用当前正在运行的 Syncthing 实例</translation>
     </message>
     <message>
-        <location filename="../settings/wizard.cpp" line="1020"/>
+        <location filename="../settings/wizard.cpp" line="1094"/>
         <source>Do &lt;i&gt;not&lt;/i&gt; change how Syncthing is launched</source>
         <translation>&lt;i&gt;不要&lt;/i&gt;更改 Syncthing 的启动方式</translation>
     </message>
     <message>
-        <location filename="../settings/wizard.cpp" line="1024"/>
+        <location filename="../settings/wizard.cpp" line="1098"/>
         <source>Start Syncthing via Syncthing Tray&apos;s launcher</source>
         <translation>通过 Syncthing Tray 的启动器启动 Syncthing</translation>
     </message>
     <message>
-        <location filename="../settings/wizard.cpp" line="1026"/>
+        <location filename="../settings/wizard.cpp" line="1100"/>
         <source>executable from PATH as separate process, &quot;%1&quot;</source>
         <translation>从 PATH 作为单独进程的可执行文件，&quot;%1&quot;</translation>
     </message>
     <message>
-        <location filename="../settings/wizard.cpp" line="1027"/>
+        <location filename="../settings/wizard.cpp" line="1101"/>
         <source>built-in Syncthing library, &quot;%1&quot;</source>
         <translation>内置 Syncthing 库 “%1”</translation>
     </message>
     <message>
-        <location filename="../settings/wizard.cpp" line="1032"/>
+        <location filename="../settings/wizard.cpp" line="1106"/>
         <source>Start Syncthing by enabling and starting its systemd unit</source>
         <translation>通过启用和启动 Syncthing 的 systemd 单元来启动 Syncthing</translation>
     </message>
     <message>
-        <location filename="../settings/wizard.cpp" line="1034"/>
+        <location filename="../settings/wizard.cpp" line="1108"/>
         <source>Using user unit &quot;%1&quot;</source>
         <translation>使用用户单位 “%1”</translation>
     </message>
     <message>
-        <location filename="../settings/wizard.cpp" line="1035"/>
+        <location filename="../settings/wizard.cpp" line="1109"/>
         <source>Using system unit &quot;%1&quot;</source>
         <translation>使用系统单位 &quot;%1&quot;</translation>
     </message>
     <message>
-        <location filename="../settings/wizard.cpp" line="1044"/>
+        <location filename="../settings/wizard.cpp" line="1118"/>
         <source>systemd integration</source>
         <translation>systemd 集成</translation>
     </message>
     <message>
-        <location filename="../settings/wizard.cpp" line="1050"/>
+        <location filename="../settings/wizard.cpp" line="1124"/>
         <source>Preserve existing autostart entry for &quot;%1&quot;</source>
         <translation>保留 “%1” 的现有自动启动条目</translation>
     </message>
     <message>
-        <location filename="../settings/wizard.cpp" line="1056"/>
+        <location filename="../settings/wizard.cpp" line="1130"/>
         <source>Override</source>
         <translation>覆盖</translation>
     </message>
     <message>
-        <location filename="../settings/wizard.cpp" line="1056"/>
+        <location filename="../settings/wizard.cpp" line="1130"/>
         <source>Delete</source>
         <translation>删除</translation>
     </message>
     <message>
-        <location filename="../settings/wizard.cpp" line="1057"/>
+        <location filename="../settings/wizard.cpp" line="1131"/>
         <source>%1 existing autostart entry for &quot;%2&quot;</source>
         <translation>%1 的现有自动启动条目 &quot;%2&quot;</translation>
     </message>
     <message>
-        <location filename="../settings/wizard.cpp" line="1059"/>
+        <location filename="../settings/wizard.cpp" line="1133"/>
         <source>autostart of Syncthing Tray</source>
         <translation>Syncthing Tray 自动启动</translation>
     </message>
     <message>
-        <location filename="../settings/wizard.cpp" line="1064"/>
+        <location filename="../settings/wizard.cpp" line="1139"/>
+        <source>modern UI</source>
+        <translation>现代 UI</translation>
+    </message>
+    <message>
+        <location filename="../settings/wizard.cpp" line="1143"/>
         <source>Further information:</source>
         <translation>更多信息：</translation>
     </message>
     <message>
-        <location filename="../settings/wizard.cpp" line="1064"/>
+        <location filename="../settings/wizard.cpp" line="1143"/>
         <source>Click on &quot;Show details from setup detection&quot; for further details.</source>
         <translation>点击&quot;显示设置检测的详细信息&quot;以获取更多详细信息。</translation>
     </message>
     <message>
-        <location filename="../settings/wizard.cpp" line="1065"/>
+        <location filename="../settings/wizard.cpp" line="1144"/>
         <source>If you want to do amendments, you can head back one or more steps.</source>
         <translation>如果您想进行修改，可以返回一个或多个步骤。</translation>
     </message>
     <message>
-        <location filename="../settings/wizard.cpp" line="1065"/>
+        <location filename="../settings/wizard.cpp" line="1144"/>
         <source>If you abort now, nothing will be changed.</source>
         <translation>如果现在取消，则不会更改任何内容。</translation>
     </message>
@@ -3934,32 +3943,32 @@
         <translation>删除现有条目</translation>
     </message>
     <message>
-        <location filename="../settings/settingsdialog.cpp" line="1035"/>
+        <location filename="../settings/settingsdialog.cpp" line="1031"/>
         <source>This is achieved by adding a *.desktop file under &lt;i&gt;~/.config/autostart&lt;/i&gt; so the setting only affects the current user.</source>
         <translation>这是通过在 &lt;i&gt;~/.config/autostart&lt;/i&gt; 下添加 *.desktop 文件来实现的，因此该设置仅影响当前用户。</translation>
     </message>
     <message>
-        <location filename="../settings/settingsdialog.cpp" line="1038"/>
+        <location filename="../settings/settingsdialog.cpp" line="1034"/>
         <source>This is achieved by adding a registry key under &lt;i&gt;HKEY_CURRENT_USER\SOFTWARE\Microsoft\Windows\CurrentVersion\Run&lt;/i&gt; so the setting only affects the current user. Note that the startup entry is invalidated when moving &lt;i&gt;syncthingtray.exe&lt;/i&gt;.</source>
         <translation>这是通过在 &lt;i&gt;HKEY_CURRENT_USER\SOFTWARE\Microsoft\Windows\CurrentVersion\Run&lt;/i&gt; 下添加注册表项来实现的，因此该设置仅影响当前用户。 请注意，移动 &lt;i&gt;syncthingtray.exe&lt;/i&gt; 时启动项无效。</translation>
     </message>
     <message>
-        <location filename="../settings/settingsdialog.cpp" line="1042"/>
+        <location filename="../settings/settingsdialog.cpp" line="1038"/>
         <source>This is achieved by adding a *.plist file under &lt;i&gt;~/Library/LaunchAgents&lt;/i&gt; so the setting only affects the current user.</source>
         <translation>这是通过在 &lt;i&gt;~/Library/LaunchAgents&lt;/i&gt; 下添加 *.plist 文件来实现的，因此该设置仅影响当前用户。</translation>
     </message>
     <message>
-        <location filename="../settings/settingsdialog.cpp" line="1046"/>
+        <location filename="../settings/settingsdialog.cpp" line="1042"/>
         <source>This feature has not been implemented for your platform (yet).</source>
         <translation>此功能尚未为您的平台实现。</translation>
     </message>
     <message>
-        <location filename="../settings/settingsdialog.cpp" line="1264"/>
+        <location filename="../settings/settingsdialog.cpp" line="1260"/>
         <source>unable to modify startup entry</source>
         <translation>无法修改启动项</translation>
     </message>
     <message>
-        <location filename="../settings/settingsdialog.cpp" line="1294"/>
+        <location filename="../settings/settingsdialog.cpp" line="1290"/>
         <source>There is already an autostart entry for &quot;%1&quot;. It will not be overridden when applying changes unless you delete it first.</source>
         <translation>已经有 &quot;%1 &quot;的自动启动条目。除非您先删除它，否则在应用更改时它不会被覆盖。</translation>
     </message>
@@ -4002,17 +4011,17 @@
         <translation>此设置与 Syncthing Tray 本身有关。但是，如果 Syncthing 是通过 Syncthing Tray 的启动器启动的，它也会间接影响 Syncthing。</translation>
     </message>
     <message>
-        <location filename="../settings/wizard.cpp" line="889"/>
+        <location filename="../settings/wizard.cpp" line="900"/>
         <source>Configure autostart</source>
         <translation>配置自动启动</translation>
     </message>
     <message>
-        <location filename="../settings/wizard.cpp" line="890"/>
+        <location filename="../settings/wizard.cpp" line="901"/>
         <source>Select whether to start Syncthing Tray automatically</source>
         <translation>选择是否自动启动 Syncthing Tray</translation>
     </message>
     <message>
-        <location filename="../settings/wizard.cpp" line="944"/>
+        <location filename="../settings/wizard.cpp" line="955"/>
         <source>Do not modify the existing autostart entry for
 &quot;%1&quot;</source>
         <translation>不要修改现有的自动启动条目
@@ -4033,7 +4042,7 @@ The Web UI will be opened in the default web browser instead.</source>
     </message>
     <message>
         <location filename="../settings/builtinwebviewoptionpage.ui" line="12"/>
-        <location filename="../settings/settingsdialog.cpp" line="2182"/>
+        <location filename="../settings/settingsdialog.cpp" line="2178"/>
         <source>Built-in web view</source>
         <translation>内置 Web 视图</translation>
     </message>
@@ -4053,7 +4062,7 @@ The Web UI will be opened in the default web browser instead.</source>
         <translation>当前未显示时保持网页视图运行</translation>
     </message>
     <message>
-        <location filename="../settings/settingsdialog.cpp" line="2184"/>
+        <location filename="../settings/settingsdialog.cpp" line="2180"/>
         <source>Syncthing Tray has not been built with vieb view support utilizing either Qt WebKit or Qt WebEngine.</source>
         <translation>Syncthing Tray 尚未使用 Qt WebKit 或 Qt WebEngine 构建以支持 Web 视图。</translation>
     </message>
@@ -4438,47 +4447,47 @@ The Web UI will be opened in the default web browser instead.</source>
 <context>
     <name>QtGui::DetectionWizardPage</name>
     <message>
-        <location filename="../settings/wizard.cpp" line="539"/>
+        <location filename="../settings/wizard.cpp" line="550"/>
         <source>Checking current Syncthing setup</source>
         <translation>检查当前的 Syncthing 设置</translation>
     </message>
     <message>
-        <location filename="../settings/wizard.cpp" line="540"/>
+        <location filename="../settings/wizard.cpp" line="551"/>
         <source>Checking Syncthing configuration and whether Syncthing is already running or can be started …</source>
         <translation>检查 Syncthing 配置以及 Syncthing 是否已经运行或可以启动...</translation>
     </message>
     <message>
-        <location filename="../settings/wizard.cpp" line="546"/>
+        <location filename="../settings/wizard.cpp" line="557"/>
         <source>Check again</source>
         <translation>再次检查</translation>
     </message>
     <message>
-        <location filename="../settings/wizard.cpp" line="598"/>
+        <location filename="../settings/wizard.cpp" line="609"/>
         <source>Re-visit setup detection</source>
         <translation>重新访问设置检测</translation>
     </message>
     <message>
-        <location filename="../settings/wizard.cpp" line="599"/>
+        <location filename="../settings/wizard.cpp" line="610"/>
         <source>You might trigger checking the Syncthing setup again</source>
         <translation>您可能会再次触发检查 Syncthing 设置</translation>
     </message>
     <message>
-        <location filename="../settings/wizard.cpp" line="625"/>
+        <location filename="../settings/wizard.cpp" line="636"/>
         <source>It looks like Syncthing has not been running on this system before as its configuration cannot be found. Is that correct?</source>
         <translation>看起来 Syncthing 之前没有在此系统上运行过，因为找不到其配置。正确吗？</translation>
     </message>
     <message>
-        <location filename="../settings/wizard.cpp" line="621"/>
+        <location filename="../settings/wizard.cpp" line="632"/>
         <source>Yes, continue configuration</source>
         <translation>是的，继续配置</translation>
     </message>
     <message>
-        <location filename="../settings/wizard.cpp" line="622"/>
+        <location filename="../settings/wizard.cpp" line="633"/>
         <source>No, let me select Syncthing&apos;s configuration file manually</source>
         <translation>不，让我手动选择 Syncthing 的配置文件</translation>
     </message>
     <message>
-        <location filename="../settings/wizard.cpp" line="631"/>
+        <location filename="../settings/wizard.cpp" line="642"/>
         <source>Select Syncthing&apos;s configuration file</source>
         <translation>选择 Syncthing 的配置文件</translation>
     </message>
@@ -4525,42 +4534,42 @@ The Web UI will be opened in the default web browser instead.</source>
 <context>
     <name>QtGui::FinalWizardPage</name>
     <message>
-        <location filename="../settings/wizard.cpp" line="1124"/>
+        <location filename="../settings/wizard.cpp" line="1203"/>
         <source>Waiting for configuration wizard completed</source>
         <translation>等待配置向导完成</translation>
     </message>
     <message>
-        <location filename="../settings/wizard.cpp" line="1125"/>
+        <location filename="../settings/wizard.cpp" line="1204"/>
         <source>Changes are being applied</source>
         <translation>正在应用更改</translation>
     </message>
     <message>
-        <location filename="../settings/wizard.cpp" line="1131"/>
+        <location filename="../settings/wizard.cpp" line="1210"/>
         <source>Configuration wizard completed</source>
         <translation>配置向导已完成</translation>
     </message>
     <message>
-        <location filename="../settings/wizard.cpp" line="1135"/>
+        <location filename="../settings/wizard.cpp" line="1214"/>
         <source>All changes have been applied</source>
         <translation>所有更改均已应用</translation>
     </message>
     <message>
-        <location filename="../settings/wizard.cpp" line="1137"/>
+        <location filename="../settings/wizard.cpp" line="1216"/>
         <source>&lt;p&gt;The configuration has been changed successfully. The way Syncthing Tray connects to and starts Syncthing has not changed, though. You may configure this manually in the settings.&lt;/p&gt;</source>
         <translation>&lt;p&gt;配置已成功更改。不过，Syncthing Tray 连接和启动 Syncthing 的方式没有改变。您可以在设置中手动配置。&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../settings/wizard.cpp" line="1140"/>
+        <location filename="../settings/wizard.cpp" line="1219"/>
         <source>&lt;p&gt;The configuration has been changed successfully. You can close the wizard and &lt;a href=&quot;openSyncthing&quot;&gt;open Syncthing&lt;/a&gt; to pair remote devices and add folders for sharing. If you need further help, read the &lt;a href=&quot;openDocs&quot;&gt;documentation to get started&lt;/a&gt;.&lt;/p&gt;&lt;p&gt;To initiate the pairing from another device, the device ID of this Syncthing device is displayed below.&lt;/p&gt;</source>
         <translation>&lt;p&gt;配置已成功更改。您可以关闭向导并&lt;a href=“openSyncthing”&gt;打开 Syncthing&lt;/a&gt; 以配对远程设备并添加文件夹以进行共享。如果您需要进一步的帮助，请阅读 &lt;a href=“openDocs”&gt;文档以开始使用&lt;/a&gt;。&lt;/p&gt;&lt;p&gt;要从另一台设备启动配对，此 Syncthing 设备的设备 ID 如下所示。&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../settings/wizard.cpp" line="1149"/>
+        <location filename="../settings/wizard.cpp" line="1228"/>
         <source>Not all changes could be applied</source>
         <translation>并非所有更改都可以应用</translation>
     </message>
     <message>
-        <location filename="../settings/wizard.cpp" line="1152"/>
+        <location filename="../settings/wizard.cpp" line="1231"/>
         <source>You may try to head back one or more steps and try again or finish the wizard and configure Syncthing Tray manually.</source>
         <translation>您可以尝试返回一个或多个步骤，然后重试，或者完成向导并手动配置 Syncthing Tray。</translation>
     </message>
@@ -4603,12 +4612,12 @@ The Web UI will be opened in the default web browser instead.</source>
         <translation>...</translation>
     </message>
     <message>
-        <location filename="../settings/settingsdialog.cpp" line="2158"/>
+        <location filename="../settings/settingsdialog.cpp" line="2154"/>
         <source>Custom command to launch Syncthing&apos;s UI - </source>
         <translation>启动 Syncthing 用户界面的自定义命令 - </translation>
     </message>
     <message>
-        <location filename="../settings/settingsdialog.cpp" line="2159"/>
+        <location filename="../settings/settingsdialog.cpp" line="2155"/>
         <source>&lt;p&gt;Enter a custom command to launch Syncthing&apos;s UI. The expression &lt;code&gt;%SYNCTHING_URL%&lt;/code&gt; will be replaced with the Syncthing-URL.&lt;/p&gt;&lt;p&gt;Leave the command empty to use the auto-detection.&lt;/p&gt;</source>
         <translation>&lt;p&gt;输入自定义命令以启动 Syncthing 的用户界面。表达式 &lt;code&gt;%SYNCTHING_URL%&lt;/code&gt; 将被替换为 Syncthing 网址.&lt;/p&gt;&lt;p&gt; 留空命令以使用自动检测。&lt;/p&gt;</translation>
     </message>
@@ -4693,57 +4702,57 @@ The Web UI will be opened in the default web browser instead.</source>
 <context>
     <name>QtGui::IconsOptionPageBase</name>
     <message>
-        <location filename="../settings/settingsdialog.cpp" line="837"/>
+        <location filename="../settings/settingsdialog.cpp" line="833"/>
         <source>UI icons</source>
         <translation>用户界面图标</translation>
     </message>
     <message>
-        <location filename="../settings/settingsdialog.cpp" line="839"/>
+        <location filename="../settings/settingsdialog.cpp" line="835"/>
         <source>These icon settings are used within Syncthing Tray&apos;s UI.</source>
         <translation>这些图标设置在 Syncthing Tray 的用户界面中使用。</translation>
     </message>
     <message>
-        <location filename="../settings/settingsdialog.cpp" line="843"/>
+        <location filename="../settings/settingsdialog.cpp" line="839"/>
         <source>System icons</source>
         <translation>系统图标</translation>
     </message>
     <message>
-        <location filename="../settings/settingsdialog.cpp" line="844"/>
+        <location filename="../settings/settingsdialog.cpp" line="840"/>
         <source>These icon settings are used for the system tray icon and the notifications.</source>
         <translation>这些图标设置用于系统托盘图标和通知。</translation>
     </message>
     <message>
-        <location filename="../settings/settingsdialog.cpp" line="846"/>
+        <location filename="../settings/settingsdialog.cpp" line="842"/>
         <source>Use same settings as for UI icons</source>
         <translation>使用与用户界面图标相同的设置</translation>
     </message>
     <message>
-        <location filename="../settings/settingsdialog.cpp" line="907"/>
+        <location filename="../settings/settingsdialog.cpp" line="903"/>
         <source>Colorful background with gradient (default)</source>
         <translation>带渐变的彩色背景（默认）</translation>
     </message>
     <message>
-        <location filename="../settings/settingsdialog.cpp" line="913"/>
+        <location filename="../settings/settingsdialog.cpp" line="909"/>
         <source>Transparent background and dark foreground (for bright themes)</source>
         <translation>透明背景和深色前景（适用于明亮的主题）</translation>
     </message>
     <message>
-        <location filename="../settings/settingsdialog.cpp" line="919"/>
+        <location filename="../settings/settingsdialog.cpp" line="915"/>
         <source>Transparent background and bright foreground (for dark themes)</source>
         <translation>透明背景和明亮前景（用于深色主题）</translation>
     </message>
     <message>
-        <location filename="../settings/settingsdialog.cpp" line="982"/>
+        <location filename="../settings/settingsdialog.cpp" line="978"/>
         <source>Select colors manually (no longer follow system palette)</source>
         <translation>手动选择颜色（不再遵循系统调色板）</translation>
     </message>
     <message>
-        <location filename="../settings/settingsdialog.cpp" line="983"/>
+        <location filename="../settings/settingsdialog.cpp" line="979"/>
         <source>Transparent background and foreground depending on system palette</source>
         <translation>透明背景和前景，具体取决于系统调色板</translation>
     </message>
     <message>
-        <location filename="../settings/settingsdialog.cpp" line="940"/>
+        <location filename="../settings/settingsdialog.cpp" line="936"/>
         <source>%1 px (scaled to %2 px)</source>
         <translation>%1 像素（缩放到 %2 像素）</translation>
     </message>
@@ -4908,7 +4917,7 @@ The Web UI will be opened in the default web browser instead.</source>
     </message>
     <message>
         <location filename="../settings/launcheroptionpage.ui" line="308"/>
-        <location filename="../settings/settingsdialog.cpp" line="1429"/>
+        <location filename="../settings/settingsdialog.cpp" line="1425"/>
         <source>Expand</source>
         <translation>展开</translation>
     </message>
@@ -4932,7 +4941,7 @@ The Web UI will be opened in the default web browser instead.</source>
     </message>
     <message>
         <location filename="../settings/launcheroptionpage.ui" line="341"/>
-        <location filename="../settings/settingsdialog.cpp" line="1543"/>
+        <location filename="../settings/settingsdialog.cpp" line="1539"/>
         <source>Stop launched instance</source>
         <translation>停止启动的实例</translation>
     </message>
@@ -4947,52 +4956,52 @@ The Web UI will be opened in the default web browser instead.</source>
         <translation>确保最新日志可见</translation>
     </message>
     <message>
-        <location filename="../settings/settingsdialog.cpp" line="1369"/>
+        <location filename="../settings/settingsdialog.cpp" line="1365"/>
         <source>%1-launcher</source>
         <translation>%1-启动器</translation>
     </message>
     <message>
-        <location filename="../settings/settingsdialog.cpp" line="1370"/>
+        <location filename="../settings/settingsdialog.cpp" line="1366"/>
         <source>Launch %1 when starting the tray icon</source>
         <translation>启动 Syncthing Tray 图标时启动 %1</translation>
     </message>
     <message>
-        <location filename="../settings/settingsdialog.cpp" line="1373"/>
+        <location filename="../settings/settingsdialog.cpp" line="1369"/>
         <source>%1 executable</source>
         <translation>%1 可执行文件</translation>
     </message>
     <message>
-        <location filename="../settings/settingsdialog.cpp" line="1374"/>
+        <location filename="../settings/settingsdialog.cpp" line="1370"/>
         <source>%1 log (interleaved stdout/stderr)</source>
         <translation>%1 日志（交错的标准输出/标准错误）</translation>
     </message>
     <message>
-        <location filename="../settings/settingsdialog.cpp" line="1386"/>
+        <location filename="../settings/settingsdialog.cpp" line="1382"/>
         <source>Leave empty for default path</source>
         <translation>默认路径留空</translation>
     </message>
     <message>
-        <location filename="../settings/settingsdialog.cpp" line="1398"/>
+        <location filename="../settings/settingsdialog.cpp" line="1394"/>
         <source>Restore default</source>
         <translation>还原至默认</translation>
     </message>
     <message>
-        <location filename="../settings/settingsdialog.cpp" line="1404"/>
+        <location filename="../settings/settingsdialog.cpp" line="1400"/>
         <source>Show Syncthing releases/downloads</source>
         <translation>显示 Syncthing 发布/下载</translation>
     </message>
     <message>
-        <location filename="../settings/settingsdialog.cpp" line="1428"/>
+        <location filename="../settings/settingsdialog.cpp" line="1424"/>
         <source>Collapse</source>
         <translation>折叠</translation>
     </message>
     <message>
-        <location filename="../settings/settingsdialog.cpp" line="1578"/>
+        <location filename="../settings/settingsdialog.cpp" line="1574"/>
         <source>%1 exited with exit code %2</source>
         <translation>%1 退出，退出代码为 %2</translation>
     </message>
     <message>
-        <location filename="../settings/settingsdialog.cpp" line="1581"/>
+        <location filename="../settings/settingsdialog.cpp" line="1577"/>
         <source>%1 crashed with exit code %2</source>
         <translation>%1 崩溃，退出代码为 %2</translation>
     </message>
@@ -5021,12 +5030,12 @@ The Web UI will be opened in the default web browser instead.</source>
         <translation type="vanished">未知进程错误</translation>
     </message>
     <message>
-        <location filename="../settings/settingsdialog.cpp" line="1614"/>
+        <location filename="../settings/settingsdialog.cpp" line="1610"/>
         <source>An error occurred when running %1: %2</source>
         <translation>运行 %1 时出错: %2</translation>
     </message>
     <message>
-        <location filename="../settings/settingsdialog.cpp" line="1667"/>
+        <location filename="../settings/settingsdialog.cpp" line="1663"/>
         <source>Kill launched instance</source>
         <translation>强制终止启动的实例</translation>
     </message>
@@ -5034,43 +5043,43 @@ The Web UI will be opened in the default web browser instead.</source>
 <context>
     <name>QtGui::MainConfigWizardPage</name>
     <message>
-        <location filename="../settings/wizard.cpp" line="652"/>
+        <location filename="../settings/wizard.cpp" line="663"/>
         <source>Select what configuration to apply</source>
         <translation>选择要应用的配置</translation>
     </message>
     <message>
-        <location filename="../settings/wizard.cpp" line="653"/>
+        <location filename="../settings/wizard.cpp" line="664"/>
         <source>Something when wrong when checking the Syncthing setup.</source>
         <translation>检查 Syncthing 设置时出错。</translation>
     </message>
     <message>
-        <location filename="../settings/wizard.cpp" line="654"/>
+        <location filename="../settings/wizard.cpp" line="665"/>
         <source>Show details from setup detection</source>
         <translation>显示设置检测的详细信息</translation>
     </message>
     <message>
-        <location filename="../settings/wizard.cpp" line="755"/>
+        <location filename="../settings/wizard.cpp" line="766"/>
         <source>Systemd</source>
         <translation>Systemd</translation>
     </message>
     <message>
-        <location filename="../settings/wizard.cpp" line="806"/>
+        <location filename="../settings/wizard.cpp" line="817"/>
         <source>Warnings:</source>
         <translation>警告：</translation>
     </message>
     <message>
-        <location filename="../settings/wizard.cpp" line="787"/>
+        <location filename="../settings/wizard.cpp" line="798"/>
         <source>&lt;b&gt;The Syncthing config could be located under &quot;%1&quot; but it seems invalid/incomplete.&lt;/b&gt; Hence Syncthing is assumed to be not running.</source>
         <translation>&lt;b&gt;Syncthing 配置可能位于“%1”下，但它似乎无效/不完整。&lt;/b&gt;因此，Syncthing 被认定为未运行。</translation>
     </message>
     <message>
-        <location filename="../settings/wizard.cpp" line="779"/>
+        <location filename="../settings/wizard.cpp" line="790"/>
         <source>Looks like Syncthing is not running yet. You can launch it via %1.</source>
         <translation>看起来 Syncthing 尚未运行。您可以通过 %1 启动它。</translation>
     </message>
     <message>
-        <location filename="../settings/wizard.cpp" line="750"/>
-        <location filename="../settings/wizard.cpp" line="779"/>
+        <location filename="../settings/wizard.cpp" line="761"/>
+        <location filename="../settings/wizard.cpp" line="790"/>
         <source> and </source>
         <translation> 和 </translation>
     </message>
@@ -5124,27 +5133,27 @@ The Web UI will be opened in the default web browser instead.</source>
         <translation type="obsolete">否</translation>
     </message>
     <message>
-        <location filename="../settings/wizard.cpp" line="708"/>
+        <location filename="../settings/wizard.cpp" line="719"/>
         <source>Looks like Syncthing is already running and Syncthing Tray can be configured accordingly automatically.</source>
         <translation>看起来 Syncthing 已经在运行，并且可以相应地自动配置 Syncthing Tray。</translation>
     </message>
     <message>
-        <location filename="../settings/wizard.cpp" line="747"/>
+        <location filename="../settings/wizard.cpp" line="758"/>
         <source>Syncthing has been started via the systemd %1 but the automatic setup detection was not able to connect via the REST-API. If you want Syncthing Tray to connect to this instance of Syncthing you will have to configure this manually. Otherwise you should probably stop this unit before proceeding with launching Syncthing in a different way.</source>
         <translation>Syncthing 已通过 systemd %1 启动，但自动设置检测无法通过 REST-API 连接。如果您希望 Syncthing Tray 连接到该 Syncthing 实例，您需要手动进行配置。否则，在尝试以其他方式启动 Syncthing 之前，您可能应该先停止此服务单元。</translation>
     </message>
     <message>
-        <location filename="../settings/wizard.cpp" line="797"/>
+        <location filename="../settings/wizard.cpp" line="808"/>
         <source>The systemd %1 and %2 have both be detected as enabled/running. This is probably a misconfiguration.</source>
         <translation>检测到 systemd %1 和 %2 均已启用/正在运行。这可能是配置错误。</translation>
     </message>
     <message>
-        <location filename="../settings/wizard.cpp" line="762"/>
+        <location filename="../settings/wizard.cpp" line="773"/>
         <source>Syncthing Tray&apos;s launcher</source>
         <translation>Syncthing Tray 的启动器</translation>
     </message>
     <message>
-        <location filename="../settings/wizard.cpp" line="781"/>
+        <location filename="../settings/wizard.cpp" line="792"/>
         <source>Looks like Syncthing is not running yet and needs to be installed before Syncthing Tray can be configured.</source>
         <translation>看起来 Syncthing 尚未运行，需要在配置 Syncthing Tray 之前安装。</translation>
     </message>
@@ -5362,24 +5371,24 @@ The Web UI will be opened in the default web browser instead.</source>
 <context>
     <name>QtGui::QuickUI</name>
     <message>
-        <location filename="../quick/quickui.cpp" line="497"/>
+        <location filename="../quick/quickui.cpp" line="499"/>
         <source>Settings</source>
         <translation>设置</translation>
     </message>
     <message>
-        <location filename="../quick/quickui.cpp" line="582"/>
+        <location filename="../quick/quickui.cpp" line="584"/>
         <source>Failed to initialize graphics backend for the modern UI: %1
 
 You can try to select a different graphics backend in the appearance settings or switch back to showing the web-based UI.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../quick/quickui.cpp" line="585"/>
+        <location filename="../quick/quickui.cpp" line="587"/>
         <source>Appearance settings</source>
         <translation>外观设置</translation>
     </message>
     <message>
-        <location filename="../quick/quickui.cpp" line="587"/>
+        <location filename="../quick/quickui.cpp" line="589"/>
         <source>Use web-based UI</source>
         <translation>使用基于 Web 的 UI</translation>
     </message>
@@ -5456,8 +5465,8 @@ You can try to select a different graphics backend in the appearance settings or
         <location filename="../settings/serviceoptionpage.ui" line="180"/>
         <location filename="../settings/serviceoptionpage.ui" line="267"/>
         <location filename="../settings/serviceoptionpage.ui" line="357"/>
-        <location filename="../settings/settingsdialog.cpp" line="1978"/>
-        <location filename="../settings/settingsdialog.cpp" line="2001"/>
+        <location filename="../settings/settingsdialog.cpp" line="1974"/>
+        <location filename="../settings/settingsdialog.cpp" line="1997"/>
         <source>unknown</source>
         <translation>未知</translation>
     </message>
@@ -5468,7 +5477,7 @@ You can try to select a different graphics backend in the appearance settings or
     </message>
     <message>
         <location filename="../settings/serviceoptionpage.ui" line="209"/>
-        <location filename="../settings/settingsdialog.cpp" line="1712"/>
+        <location filename="../settings/settingsdialog.cpp" line="1708"/>
         <source>Open logs</source>
         <translation>打开日志</translation>
     </message>
@@ -5503,117 +5512,117 @@ You can try to select a different graphics backend in the appearance settings or
         <translation>禁用</translation>
     </message>
     <message>
-        <location filename="../settings/settingsdialog.cpp" line="1708"/>
+        <location filename="../settings/settingsdialog.cpp" line="1704"/>
         <source>Reload all unit files</source>
         <translation>重新加载所有单元文件</translation>
     </message>
     <message>
-        <location filename="../settings/settingsdialog.cpp" line="1718"/>
+        <location filename="../settings/settingsdialog.cpp" line="1714"/>
         <source>Open service logs in terminal via journalctl</source>
         <translation>通过 journalctl 在终端中打开服务日志</translation>
     </message>
     <message>
-        <location filename="../settings/settingsdialog.cpp" line="1721"/>
+        <location filename="../settings/settingsdialog.cpp" line="1717"/>
         <source>Open Windows Services console</source>
         <translation>打开 Windows 服务控制台</translation>
     </message>
     <message>
-        <location filename="../settings/settingsdialog.cpp" line="1723"/>
+        <location filename="../settings/settingsdialog.cpp" line="1719"/>
         <source>Open the Windows Services management console</source>
         <translation>打开 Windows 服务管理控制台</translation>
     </message>
     <message>
-        <location filename="../settings/settingsdialog.cpp" line="1726"/>
+        <location filename="../settings/settingsdialog.cpp" line="1722"/>
         <source>Install service</source>
         <translation>安装服务</translation>
     </message>
     <message>
-        <location filename="../settings/settingsdialog.cpp" line="1729"/>
+        <location filename="../settings/settingsdialog.cpp" line="1725"/>
         <source>Install service, select home</source>
         <translation>安装服务，选择主页</translation>
     </message>
     <message>
-        <location filename="../settings/settingsdialog.cpp" line="1733"/>
+        <location filename="../settings/settingsdialog.cpp" line="1729"/>
         <source>Uninstall service</source>
         <translation>卸载服务</translation>
     </message>
     <message>
-        <location filename="../settings/settingsdialog.cpp" line="1755"/>
+        <location filename="../settings/settingsdialog.cpp" line="1751"/>
         <source>Systemd</source>
         <translation>Systemd</translation>
     </message>
     <message>
-        <location filename="../settings/settingsdialog.cpp" line="1758"/>
+        <location filename="../settings/settingsdialog.cpp" line="1754"/>
         <source>Windows service</source>
         <translation>Windows 服务</translation>
     </message>
     <message>
-        <location filename="../settings/settingsdialog.cpp" line="1759"/>
+        <location filename="../settings/settingsdialog.cpp" line="1755"/>
         <source>Syncthing service</source>
         <translation>Syncthing 服务</translation>
     </message>
     <message>
-        <location filename="../settings/settingsdialog.cpp" line="1760"/>
+        <location filename="../settings/settingsdialog.cpp" line="1756"/>
         <source>Startup type</source>
         <translation>启动类型</translation>
     </message>
     <message>
-        <location filename="../settings/settingsdialog.cpp" line="1762"/>
+        <location filename="../settings/settingsdialog.cpp" line="1758"/>
         <source>Refresh service status</source>
         <translation>刷新服务状态</translation>
     </message>
     <message>
-        <location filename="../settings/settingsdialog.cpp" line="1763"/>
+        <location filename="../settings/settingsdialog.cpp" line="1759"/>
         <source>Open the service log file</source>
         <translation>打开服务日志文件</translation>
     </message>
     <message>
-        <location filename="../settings/settingsdialog.cpp" line="1766"/>
+        <location filename="../settings/settingsdialog.cpp" line="1762"/>
         <source>Windows service support is still experimental and mainly intended for experienced users.</source>
         <translation>Windows 服务支持仍处于实验阶段，主要面向高级用户。</translation>
     </message>
     <message>
-        <location filename="../settings/settingsdialog.cpp" line="2045"/>
+        <location filename="../settings/settingsdialog.cpp" line="2041"/>
         <source>Do you really want to install the service as &quot;%1&quot;? This name does not contain &quot;syncthing&quot; so this might lead to confusion later on.</source>
         <translation>您确定要将服务安装为 &quot;%1&quot; 吗？该名称不包含 &quot;syncthing&quot;，这可能会导致日后产生混淆。</translation>
     </message>
     <message>
-        <location filename="../settings/settingsdialog.cpp" line="2048"/>
+        <location filename="../settings/settingsdialog.cpp" line="2044"/>
         <source>Do you really want to uninstall the service &quot;%1&quot;? This name does not contain &quot;syncthing&quot; so you are probably about to delete the wrong service!</source>
         <translation>您真的确定要卸载服务“%1”吗？此名称不包含“syncthing”，因此您很可能正在删除错误的服务！</translation>
     </message>
     <message>
-        <location filename="../settings/settingsdialog.cpp" line="2068"/>
+        <location filename="../settings/settingsdialog.cpp" line="2064"/>
         <source>Select home directory for Syncthing service</source>
         <translation>选择 Syncthing 服务的主目录</translation>
     </message>
     <message>
-        <location filename="../settings/settingsdialog.cpp" line="1784"/>
+        <location filename="../settings/settingsdialog.cpp" line="1780"/>
         <source>Service installed</source>
         <translation>服务已安装</translation>
     </message>
     <message>
-        <location filename="../settings/settingsdialog.cpp" line="1785"/>
+        <location filename="../settings/settingsdialog.cpp" line="1781"/>
         <source>&lt;p&gt;The Syncthing service has been installed successfully.&lt;/p&gt;&lt;p&gt;&lt;b&gt;Security note:&lt;/b&gt; By default, the service runs under the Local System account to access user folders without requiring a password. Since Syncthing is exposed to the network, for enhanced security you can configure the service to run under a specific user account in the Windows Services management console (&lt;em&gt;Properties &amp;rarr; Log On&lt;/em&gt;).&lt;/p&gt;</source>
         <translation>&lt;p&gt;Syncthing 服务已成功安装。&lt;/p&gt;&lt;p&gt;&lt;b&gt;安全提示：&lt;/b&gt;默认情况下，该服务以“本地系统”账户运行，以便无需密码即可访问用户文件夹。由于 Syncthing 会暴露在网络中，为了增强安全性，您可以在 Windows 服务管理控制台中配置该服务以特定用户账户运行（&lt;em&gt;属性 &amp;rarr; 登录&lt;/em&gt;）。&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../settings/settingsdialog.cpp" line="1896"/>
+        <location filename="../settings/settingsdialog.cpp" line="1892"/>
         <source>It is not possible to show the start/stop button for the systemd service and the internal launcher at the same time. The systemd service precedes.</source>
         <translation>无法同时显示 systemd 服务和内部启动器的启动/停止按钮。 systemd 服务优先。</translation>
     </message>
     <message>
-        <location filename="../settings/settingsdialog.cpp" line="1902"/>
+        <location filename="../settings/settingsdialog.cpp" line="1898"/>
         <source>It is not possible to consider the systemd service and the internal launcher for reconnects at the same time. The systemd service precedes.</source>
         <translation>无法同时考虑 systemd 服务和内部启动器进行重新连接。 systemd 服务优先。</translation>
     </message>
     <message>
-        <location filename="../settings/settingsdialog.cpp" line="1951"/>
+        <location filename="../settings/settingsdialog.cpp" line="1947"/>
         <source>The specified service is unavailable or not installed</source>
         <translation>指定的服务不可用或未安装</translation>
     </message>
     <message>
-        <location filename="../settings/settingsdialog.cpp" line="1973"/>
+        <location filename="../settings/settingsdialog.cpp" line="1969"/>
         <source>since </source>
         <translation>自从 </translation>
     </message>
@@ -5621,37 +5630,37 @@ You can try to select a different graphics backend in the appearance settings or
 <context>
     <name>QtGui::SettingsDialog</name>
     <message>
-        <location filename="../settings/settingsdialog.cpp" line="2287"/>
+        <location filename="../settings/settingsdialog.cpp" line="2283"/>
         <source>Tray</source>
         <translation>托盘</translation>
     </message>
     <message>
-        <location filename="../settings/settingsdialog.cpp" line="2297"/>
+        <location filename="../settings/settingsdialog.cpp" line="2293"/>
         <source>Web view</source>
         <translation>网页视图</translation>
     </message>
     <message>
-        <location filename="../settings/settingsdialog.cpp" line="2304"/>
+        <location filename="../settings/settingsdialog.cpp" line="2300"/>
         <source>Startup</source>
         <translation>启动</translation>
     </message>
     <message>
-        <location filename="../settings/settingsdialog.cpp" line="2306"/>
+        <location filename="../settings/settingsdialog.cpp" line="2302"/>
         <source>additional tool</source>
         <translation>附加工具</translation>
     </message>
     <message>
-        <location filename="../settings/settingsdialog.cpp" line="2306"/>
+        <location filename="../settings/settingsdialog.cpp" line="2302"/>
         <source>Extra launcher</source>
         <translation>额外启动器</translation>
     </message>
     <message>
-        <location filename="../settings/settingsdialog.cpp" line="2347"/>
+        <location filename="../settings/settingsdialog.cpp" line="2343"/>
         <source>Settings</source>
         <translation>设置</translation>
     </message>
     <message>
-        <location filename="../settings/settingsdialog.cpp" line="2353"/>
+        <location filename="../settings/settingsdialog.cpp" line="2349"/>
         <source>Start wizard</source>
         <translation>开始向导</translation>
     </message>
@@ -6001,6 +6010,34 @@ This dialog closes automatically when the process finally terminates.</source>
     </message>
 </context>
 <context>
+    <name>QtGui::UiPreferencesWizardPage</name>
+    <message>
+        <location filename="../settings/wizard.cpp" line="976"/>
+        <source>UI preferences</source>
+        <translation>界面偏好设置</translation>
+    </message>
+    <message>
+        <location filename="../settings/wizard.cpp" line="977"/>
+        <source>Select user interface preferences.</source>
+        <translation>选择用户界面偏好设置。</translation>
+    </message>
+    <message>
+        <location filename="../settings/wizard.cpp" line="980"/>
+        <source>User interface</source>
+        <translation>用户界面</translation>
+    </message>
+    <message>
+        <location filename="../settings/wizard.cpp" line="983"/>
+        <source>Traditional UI</source>
+        <translation>传统界面</translation>
+    </message>
+    <message>
+        <location filename="../settings/wizard.cpp" line="985"/>
+        <source>Modern UI</source>
+        <translation>现代 UI</translation>
+    </message>
+</context>
+<context>
     <name>QtGui::WebPage</name>
     <message>
         <source>Select path for Syncthing directory ...</source>
@@ -6073,77 +6110,77 @@ The Web UI will be opened in the default web browser instead.</source>
 <context>
     <name>QtGui::WelcomeWizardPage</name>
     <message>
-        <location filename="../settings/wizard.cpp" line="461"/>
+        <location filename="../settings/wizard.cpp" line="472"/>
         <source>Welcome to Syncthing Tray</source>
         <translation>欢迎使用 Syncthing Tray</translation>
     </message>
     <message>
-        <location filename="../settings/wizard.cpp" line="462"/>
+        <location filename="../settings/wizard.cpp" line="473"/>
         <source>It looks like you&apos;re launching Syncthing Tray for the first time.</source>
         <translation>看起来您是第一次启动 Syncthing Tray。</translation>
     </message>
     <message>
-        <location filename="../settings/wizard.cpp" line="452"/>
+        <location filename="../settings/wizard.cpp" line="463"/>
         <source>&lt;p&gt;&lt;strong&gt;You have started the standalone version of Syncthing Tray. It looks like you are on KDE Plasma, though. On KDE the preferred version of Syncthing Tray is the Plasmoid which is supposed to be used &lt;em&gt;instead&lt;/em&gt; of the standalone version.&lt;/strong&gt; Check out the documentation about &lt;a href=&quot;%1&quot;&gt;configuring the Plasmoid&lt;/a&gt; for the best way to use Syncthing Tray on KDE. After adding Syncthing Tray as Plasmoid, you can reopen this wizard from the Plasmoid via its settings dialog.&lt;/p&gt;</source>
         <translation>&lt;p&gt;&lt;strong&gt;您已启动 Syncthing Tray 的独立版本。不过，看起来您使用的是 KDE Plasma。在 KDE 上，Syncthing Tray 的首选版本是 Plasmoid，它应该被&lt;em&gt;用来代替&lt;/em&gt;独立版本。&lt;/strong&gt;查看有关 &lt;a href=“%1”&gt;配置 Plasmoid 的文档&lt;/a&gt;，了解在 KDE 上使用 Syncthing Tray 的最佳方式。将 Syncthing Tray 添加为 Plasmoid 后，您可以通过 Plasmoid 的设置对话框从 Plasmoid 重新打开此向导。&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../settings/wizard.cpp" line="463"/>
+        <location filename="../settings/wizard.cpp" line="474"/>
         <source>&lt;p&gt;You must configure how to connect to Syncthing and how to launch Syncthing (if that&apos;s wanted) when using Syncthing Tray the first time.&lt;/p&gt;&lt;p&gt;You can always reopen this wizard from the settings dialog.&lt;/p&gt;</source>
         <translation>&lt;p&gt;首次使用 Syncthing Tray 时，您必须配置如何连接到 Syncthing 以及如何启动 Syncthing（如果需要）。&lt;/p&gt;&lt;p&gt;您始终可以从设置对话框中重新打开此向导。&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../settings/wizard.cpp" line="467"/>
+        <location filename="../settings/wizard.cpp" line="478"/>
         <source>Wizard&apos;s start page</source>
         <translation>向导的开始页面</translation>
     </message>
     <message>
-        <location filename="../settings/wizard.cpp" line="468"/>
+        <location filename="../settings/wizard.cpp" line="479"/>
         <source>This wizard will help you configuring Syncthing Tray.</source>
         <translation>此向导将帮助您配置 Syncthing Tray。</translation>
     </message>
     <message>
-        <location filename="../settings/wizard.cpp" line="477"/>
+        <location filename="../settings/wizard.cpp" line="488"/>
         <source>Start guided setup</source>
         <translation>启动引导设置</translation>
     </message>
     <message>
-        <location filename="../settings/wizard.cpp" line="479"/>
+        <location filename="../settings/wizard.cpp" line="490"/>
         <source>Allows to configure Syncthing Tray automatically for the local Syncthing instance and helps you starting Syncthing if wanted.</source>
         <translation>允许为本地 Syncthing 实例自动配置 Syncthing Tray，并在需要时帮助您启动 Syncthing。</translation>
     </message>
     <message>
-        <location filename="../settings/wizard.cpp" line="487"/>
+        <location filename="../settings/wizard.cpp" line="498"/>
         <source>Configure connection and launcher settings manually</source>
         <translation>手动配置连接和启动器设置</translation>
     </message>
     <message>
-        <location filename="../settings/wizard.cpp" line="489"/>
+        <location filename="../settings/wizard.cpp" line="500"/>
         <source>Head back to settings to configure connection and launcher manually</source>
         <translation>返回设置以手动配置连接和启动器</translation>
     </message>
     <message>
-        <location filename="../settings/wizard.cpp" line="492"/>
+        <location filename="../settings/wizard.cpp" line="503"/>
         <source>Note that the connection settings allow importing URL, credentials and API-key from the local Syncthing configuration.</source>
         <translation>请注意，连接设置允许从本地 Syncthing 配置导入 URL、凭据和 API 密钥。</translation>
     </message>
     <message>
-        <location filename="../settings/wizard.cpp" line="508"/>
+        <location filename="../settings/wizard.cpp" line="519"/>
         <source>Show Syncthing&apos;s documentation</source>
         <translation>显示 Syncthing 文档</translation>
     </message>
     <message>
-        <location filename="../settings/wizard.cpp" line="509"/>
+        <location filename="../settings/wizard.cpp" line="520"/>
         <source>It contains general information about configuring Syncthing.</source>
         <translation>它包含有关配置 Syncthing 的一般信息。</translation>
     </message>
     <message>
-        <location filename="../settings/wizard.cpp" line="515"/>
+        <location filename="../settings/wizard.cpp" line="526"/>
         <source>Show Syncthing Tray&apos;s README</source>
         <translation>显示 Syncthing Tray 的 README</translation>
     </message>
     <message>
-        <location filename="../settings/wizard.cpp" line="516"/>
+        <location filename="../settings/wizard.cpp" line="527"/>
         <source>It contains documentation about this GUI integration specifically.</source>
         <translation>它包含有关图形用户界面集成的文档。</translation>
     </message>
@@ -6151,197 +6188,197 @@ The Web UI will be opened in the default web browser instead.</source>
 <context>
     <name>QtGui::Wizard</name>
     <message>
-        <location filename="../settings/wizard.cpp" line="74"/>
+        <location filename="../settings/wizard.cpp" line="76"/>
         <source>Setup wizard - </source>
         <translation>设置向导 - </translation>
     </message>
     <message>
-        <location filename="../settings/wizard.cpp" line="219"/>
+        <location filename="../settings/wizard.cpp" line="230"/>
         <source>The internal launcher has not been initialized.</source>
         <translation>内部启动器尚未初始化。</translation>
     </message>
     <message>
-        <location filename="../settings/wizard.cpp" line="231"/>
+        <location filename="../settings/wizard.cpp" line="242"/>
         <source>The service handler has not been initialized.</source>
         <translation>服务处理程序尚未初始化。</translation>
     </message>
     <message>
-        <location filename="../settings/wizard.cpp" line="264"/>
+        <location filename="../settings/wizard.cpp" line="275"/>
         <source>Unable to locate Syncthing config file.</source>
         <translation>找不到 Syncthing 配置文件。</translation>
     </message>
     <message>
-        <location filename="../settings/wizard.cpp" line="266"/>
+        <location filename="../settings/wizard.cpp" line="277"/>
         <source>Located Syncthing config file: </source>
         <translation>找到 Syncthing 配置文件： </translation>
     </message>
     <message>
-        <location filename="../settings/wizard.cpp" line="268"/>
+        <location filename="../settings/wizard.cpp" line="279"/>
         <source>Syncthing config file looks ok.</source>
         <translation>syncthing 配置文件看起来没问题。</translation>
     </message>
     <message>
-        <location filename="../settings/wizard.cpp" line="270"/>
+        <location filename="../settings/wizard.cpp" line="281"/>
         <source>Syncthing config file looks invalid/incomplete.</source>
         <translation>syncthing 配置文件看起来无效/不完整。</translation>
     </message>
     <message>
-        <location filename="../settings/wizard.cpp" line="273"/>
+        <location filename="../settings/wizard.cpp" line="284"/>
         <source>Syncthing configuration:</source>
         <translation>syncthing 配置：</translation>
     </message>
     <message>
-        <location filename="../settings/wizard.cpp" line="281"/>
+        <location filename="../settings/wizard.cpp" line="292"/>
         <source>Could connect to Syncthing under: </source>
         <translation>在以下位置连接到 Syncthing： </translation>
     </message>
     <message>
-        <location filename="../settings/wizard.cpp" line="282"/>
+        <location filename="../settings/wizard.cpp" line="293"/>
         <source>Syncthing version: </source>
         <translation>Syncthing 版本： </translation>
     </message>
     <message>
-        <location filename="../settings/wizard.cpp" line="283"/>
+        <location filename="../settings/wizard.cpp" line="294"/>
         <source>Syncthing device ID: </source>
         <translation>Syncthing 设备 ID： </translation>
     </message>
     <message>
-        <location filename="../settings/wizard.cpp" line="284"/>
+        <location filename="../settings/wizard.cpp" line="295"/>
         <source>Syncthing status: </source>
         <translation>Syncthing 状态： </translation>
     </message>
     <message>
-        <location filename="../settings/wizard.cpp" line="286"/>
+        <location filename="../settings/wizard.cpp" line="297"/>
         <source>Additional Syncthing status info: </source>
         <translation>其他 Syncthing 状态信息： </translation>
     </message>
     <message>
-        <location filename="../settings/wizard.cpp" line="321"/>
+        <location filename="../settings/wizard.cpp" line="332"/>
         <source>Autostart:</source>
         <translation>自动启动：</translation>
     </message>
     <message>
-        <location filename="../settings/wizard.cpp" line="322"/>
+        <location filename="../settings/wizard.cpp" line="333"/>
         <source>Currently %1</source>
         <translation>当前 %1</translation>
     </message>
     <message>
-        <location filename="../settings/wizard.cpp" line="322"/>
+        <location filename="../settings/wizard.cpp" line="333"/>
         <source>enabled</source>
         <translation>已启用</translation>
     </message>
     <message>
-        <location filename="../settings/wizard.cpp" line="322"/>
+        <location filename="../settings/wizard.cpp" line="333"/>
         <source>disabled</source>
         <translation>已禁用</translation>
     </message>
     <message>
-        <location filename="../settings/wizard.cpp" line="324"/>
+        <location filename="../settings/wizard.cpp" line="335"/>
         <source>Points to &quot;%1&quot;</source>
         <translation>指向“%1”</translation>
     </message>
     <message>
-        <location filename="../settings/wizard.cpp" line="366"/>
+        <location filename="../settings/wizard.cpp" line="377"/>
         <source>The Syncthing process exited prematurely. </source>
         <translation>Syncthing 进程提前退出。 </translation>
     </message>
     <message>
-        <location filename="../settings/wizard.cpp" line="379"/>
+        <location filename="../settings/wizard.cpp" line="390"/>
         <source>The Syncthing service stopped prematurely. </source>
         <translation>Syncthing 服务提前停止。 </translation>
     </message>
     <message>
-        <location filename="../settings/wizard.cpp" line="403"/>
+        <location filename="../settings/wizard.cpp" line="414"/>
         <source>Ran into timeout while waiting for Syncthing to create config file. Maybe Syncthing created its config file under an unexpected location. </source>
         <translation>在等待 Syncthing 创建配置文件时超时。也许 Syncthing 在其它位置创建了它的配置文件。 </translation>
     </message>
     <message>
-        <location filename="../settings/wizard.cpp" line="414"/>
+        <location filename="../settings/wizard.cpp" line="425"/>
         <source>Check out Syncthing&apos;s log for details.</source>
         <translation>查看 Syncthing 的日志了解详细信息。</translation>
     </message>
     <message>
-        <location filename="../settings/wizard.cpp" line="418"/>
+        <location filename="../settings/wizard.cpp" line="429"/>
         <source> It can be accessed within the &lt;a href=&quot;openLauncherSettings&quot;&gt;launcher settings&lt;/a&gt;.</source>
         <translation> 可以在&lt;a href=&quot;openLauncherSettings&quot;&gt;启动器设置&lt;/a&gt;中访问它。</translation>
     </message>
     <message>
-        <location filename="../settings/wizard.cpp" line="423"/>
+        <location filename="../settings/wizard.cpp" line="434"/>
         <source> It is normally written to the system journal (and can be accessed via e.g. journalctl).</source>
         <translation> 它通常写入系统日志（并且可以通过 journalctl 等方式访问）。</translation>
     </message>
     <message>
-        <location filename="../settings/wizard.cpp" line="291"/>
+        <location filename="../settings/wizard.cpp" line="302"/>
         <source>API connection:</source>
         <translation>API 连接：</translation>
     </message>
     <message>
-        <location filename="../settings/wizard.cpp" line="294"/>
+        <location filename="../settings/wizard.cpp" line="305"/>
         <source>API connection errors:</source>
         <translation>API 连接错误：</translation>
     </message>
     <message>
-        <location filename="../settings/wizard.cpp" line="301"/>
+        <location filename="../settings/wizard.cpp" line="312"/>
         <source>State of user unit file &quot;%1&quot;: </source>
         <translation>用户单元文件 “%1” 的状态： </translation>
     </message>
     <message>
-        <location filename="../settings/wizard.cpp" line="302"/>
+        <location filename="../settings/wizard.cpp" line="313"/>
         <source>State of system unit file &quot;%1&quot;: </source>
         <translation>系统单位文件 &quot;%1&quot; 的状态： </translation>
     </message>
     <message>
-        <location filename="../settings/wizard.cpp" line="300"/>
+        <location filename="../settings/wizard.cpp" line="311"/>
         <source>Systemd:</source>
         <translation>Systemd:</translation>
     </message>
     <message>
-        <location filename="../settings/wizard.cpp" line="289"/>
+        <location filename="../settings/wizard.cpp" line="300"/>
         <source>Could NOT connect to Syncthing under: </source>
         <translation>无法连接到以下 Syncthing： </translation>
     </message>
     <message>
-        <location filename="../settings/wizard.cpp" line="305"/>
+        <location filename="../settings/wizard.cpp" line="316"/>
         <source>No available</source>
         <translation>无可用的</translation>
     </message>
     <message>
-        <location filename="../settings/wizard.cpp" line="311"/>
+        <location filename="../settings/wizard.cpp" line="322"/>
         <source>Could test-launch Syncthing successfully, exit code: </source>
         <translation>可以成功测试启动 Syncthing，退出代码： </translation>
     </message>
     <message>
-        <location filename="../settings/wizard.cpp" line="312"/>
+        <location filename="../settings/wizard.cpp" line="323"/>
         <source>Syncthing version returned from test-launch: </source>
         <translation>测试启动时返回的 Syncthing 版本： </translation>
     </message>
     <message>
-        <location filename="../settings/wizard.cpp" line="314"/>
+        <location filename="../settings/wizard.cpp" line="325"/>
         <source>Unable to test-launch Syncthing: </source>
         <translation>无法测试启动 Syncthing： </translation>
     </message>
     <message>
-        <location filename="../settings/wizard.cpp" line="316"/>
+        <location filename="../settings/wizard.cpp" line="327"/>
         <source>Built-in Syncthing available: </source>
         <translation>内置 Syncthing 可用： </translation>
     </message>
     <message>
-        <location filename="../settings/wizard.cpp" line="316"/>
+        <location filename="../settings/wizard.cpp" line="327"/>
         <source>yes</source>
         <translation>是</translation>
     </message>
     <message>
-        <location filename="../settings/wizard.cpp" line="316"/>
+        <location filename="../settings/wizard.cpp" line="327"/>
         <source>no</source>
         <translation>否</translation>
     </message>
     <message>
-        <location filename="../settings/wizard.cpp" line="317"/>
+        <location filename="../settings/wizard.cpp" line="328"/>
         <source>Launcher:</source>
         <translation>启动器：</translation>
     </message>
     <message>
-        <location filename="../settings/wizard.cpp" line="332"/>
+        <location filename="../settings/wizard.cpp" line="343"/>
         <source>Details from setup detection - </source>
         <translation>设置检测的详细信息 - </translation>
     </message>
@@ -6380,7 +6417,7 @@ The Web UI will be opened in the default web browser instead.</source>
 <context>
     <name>Settings::Connection</name>
     <message>
-        <location filename="../settings/settings.cpp" line="902"/>
+        <location filename="../settings/settings.cpp" line="907"/>
         <source>Backup of %1 (created by wizard)</source>
         <translation>%1 的备份（通过向导创建）</translation>
     </message>
@@ -6388,7 +6425,7 @@ The Web UI will be opened in the default web browser instead.</source>
 <context>
     <name>Settings::restore</name>
     <message>
-        <location filename="../settings/settings.cpp" line="507"/>
+        <location filename="../settings/settings.cpp" line="512"/>
         <source>Unable to load certificate &quot;%1&quot; when restoring settings.</source>
         <translation>还原设置时无法加载证书 &quot;%1&quot;。</translation>
     </message>
