@@ -3,8 +3,10 @@
 #include "./quickui.h"
 #include "./helpers.h"
 
-#if defined(SYNCTHINGWIDGETS_GUI_QTQUICK_MODE_DESKTOP) && !defined(SYNCTHINGWIDGETS_QUICK_GUI_CONTROLS_STYLE)
+#if defined(SYNCTHINGWIDGETS_GUI_QTQUICK_MODE_DESKTOP)
+#if !defined(SYNCTHINGWIDGETS_QUICK_GUI_CONTROLS_STYLE)
 #define SYNCTHINGWIDGETS_ALLOW_QQC_STYLE_OVERRIDE
+#endif
 #include "../settings/settings.h"
 #endif
 
