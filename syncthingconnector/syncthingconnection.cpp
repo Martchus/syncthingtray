@@ -1084,7 +1084,7 @@ bool SyncthingConnection::loadSelfSignedCertificate(const QUrl &url)
         if (m_loggingFlags && SyncthingConnectionLoggingFlags::CertLoading) {
             SYNCTHINGCONNECTION_LOG("Unable to locate self-signed certificate.");
         }
-        emit error(tr("Unable to locate certificate used by Syncthing."), SyncthingErrorCategory::OverallConnection, QNetworkReply::NoError);
+        emit error(tr("Unable to locate certificate to access \"%1\".").arg(url.toString()), SyncthingErrorCategory::OverallConnection, QNetworkReply::NoError);
         return false;
     }
     if (m_loggingFlags && SyncthingConnectionLoggingFlags::CertLoading) {
@@ -1105,7 +1105,14 @@ bool SyncthingConnection::loadSelfSignedCertificate(const QUrl &url)
         if (m_loggingFlags && SyncthingConnectionLoggingFlags::CertLoading) {
             SYNCTHINGCONNECTION_LOG("Unable to load self-signed certificate.");
         }
-        emit error(tr("Unable to load certificate used by Syncthing."), SyncthingErrorCategory::OverallConnection, QNetworkReply::NoError);
+        auto reason = QString();
+        if (auto file = QFile(certPath); !file.open(QFile::ReadOnly)) {
+            reason = file.errorString();
+        }
+        if (reason.isEmpty()) {
+            reason = tr("file contains no supported PEM certificates");
+        }
+        emit error(tr("Unable to load certificate \"%1\" to access \"%2\": %3").arg(certPath, url.toString(), reason), SyncthingErrorCategory::OverallConnection, QNetworkReply::NoError);
         return false;
     }
     m_expectedSslErrors = SyncthingConnectionSettings::compileSslErrors(certs);
