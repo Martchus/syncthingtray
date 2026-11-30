@@ -1110,7 +1110,7 @@ bool SyncthingConnection::loadSelfSignedCertificate(const QUrl &url)
             reason = file.errorString();
         }
         if (reason.isEmpty()) {
-            reason = tr("file contains no supported PEM certificates");
+            reason = !QSslSocket::supportsSsl() ? tr("SSL support is not available") : tr("file contains no supported PEM certificates");
         }
         emit error(tr("Unable to load certificate \"%1\" to access \"%2\": %3").arg(certPath, url.toString(), reason), SyncthingErrorCategory::OverallConnection, QNetworkReply::NoError);
         return false;
