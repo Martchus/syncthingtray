@@ -19,7 +19,7 @@ ObjectConfigPage {
             onTriggered: removeDialog.open()
         },
         Action {
-            text: qsTr("Apply")
+            text: advancedConfigPage.configObjectExists ? qsTr("Apply") : qsTr("Add")
             icon.source: QuickUI.faUrlBase + "check"
             icon.name: "dialog-ok-apply"
             onTriggered: advancedConfigPage.applyChanges()
