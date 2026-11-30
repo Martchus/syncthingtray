@@ -615,20 +615,20 @@
     </message>
     <message>
         <location filename="../gui/traywidget.ui" line="58"/>
-        <location filename="../gui/traywidget.cpp" line="642"/>
+        <location filename="../gui/traywidget.cpp" line="635"/>
         <source>Connect</source>
         <translation>连接</translation>
     </message>
     <message>
         <location filename="../gui/traywidget.ui" line="72"/>
-        <location filename="../gui/traywidget.cpp" line="1139"/>
-        <location filename="../gui/traywidget.cpp" line="1187"/>
+        <location filename="../gui/traywidget.cpp" line="1133"/>
+        <location filename="../gui/traywidget.cpp" line="1181"/>
         <source>Start</source>
         <translation>启动</translation>
     </message>
     <message>
         <location filename="../gui/traywidget.ui" line="99"/>
-        <location filename="../gui/traywidget.cpp" line="497"/>
+        <location filename="../gui/traywidget.cpp" line="490"/>
         <source>About</source>
         <translation>关于</translation>
     </message>
@@ -699,7 +699,7 @@ For &lt;i&gt;all&lt;/i&gt; notifications, check out the log</source>
     </message>
     <message>
         <location filename="../gui/traywidget.ui" line="357"/>
-        <location filename="../gui/traywidget.cpp" line="211"/>
+        <location filename="../gui/traywidget.cpp" line="209"/>
         <source>New notifications</source>
         <translation>新通知</translation>
     </message>
@@ -734,82 +734,82 @@ For &lt;i&gt;all&lt;/i&gt; notifications, check out the log</source>
         <translation>解除</translation>
     </message>
     <message>
-        <location filename="../gui/traywidget.cpp" line="183"/>
+        <location filename="../gui/traywidget.cpp" line="181"/>
         <source>View own device ID</source>
         <translation>查看本设备 ID</translation>
     </message>
     <message>
-        <location filename="../gui/traywidget.cpp" line="188"/>
+        <location filename="../gui/traywidget.cpp" line="186"/>
         <source>Restart Syncthing</source>
         <translation>重启 Syncthing</translation>
     </message>
     <message>
-        <location filename="../gui/traywidget.cpp" line="193"/>
+        <location filename="../gui/traywidget.cpp" line="191"/>
         <source>Show Syncthing log</source>
         <translation>显示 Syncthing 日志</translation>
     </message>
     <message>
-        <location filename="../gui/traywidget.cpp" line="198"/>
+        <location filename="../gui/traywidget.cpp" line="196"/>
         <source>Rescan all folders</source>
         <translation>重新扫描全部目录</translation>
     </message>
     <message>
-        <location filename="../gui/traywidget.cpp" line="205"/>
+        <location filename="../gui/traywidget.cpp" line="203"/>
         <source>Connection</source>
         <translation>连接</translation>
     </message>
     <message>
-        <location filename="../gui/traywidget.cpp" line="228"/>
+        <location filename="../gui/traywidget.cpp" line="226"/>
         <source>Show internal errors</source>
         <translation>显示内部错误</translation>
     </message>
     <message>
-        <location filename="../gui/traywidget.cpp" line="243"/>
+        <location filename="../gui/traywidget.cpp" line="241"/>
         <source>Quit Syncthing Tray</source>
         <translation>退出 Syncthing Tray</translation>
     </message>
     <message>
-        <location filename="../gui/traywidget.cpp" line="610"/>
+        <location filename="../gui/traywidget.cpp" line="603"/>
         <source>Do you really want to restart Syncthing?</source>
         <translation>您真的想要重启 Syncthing 吗？</translation>
     </message>
     <message>
-        <location filename="../gui/traywidget.cpp" line="637"/>
+        <location filename="../gui/traywidget.cpp" line="630"/>
         <source>Connecting …</source>
         <translation>连接中 …</translation>
     </message>
     <message>
-        <location filename="../gui/traywidget.cpp" line="638"/>
+        <location filename="../gui/traywidget.cpp" line="631"/>
         <source>Establishing connection to Syncthing …</source>
         <translation>正在建立与 Syncthing 的连接...</translation>
     </message>
     <message>
-        <location filename="../gui/traywidget.cpp" line="643"/>
+        <location filename="../gui/traywidget.cpp" line="636"/>
         <source>Not connected to Syncthing, click to connect</source>
         <translation>未连接至 Syncthing，点击连接</translation>
     </message>
     <message>
-        <location filename="../gui/traywidget.cpp" line="648"/>
+        <location filename="../gui/traywidget.cpp" line="641"/>
         <source>Unable to establish connection to Syncthing.</source>
         <translation>无法与 Syncthing 建立连接。</translation>
     </message>
     <message>
-        <location filename="../gui/traywidget.cpp" line="656"/>
+        <location filename="../gui/traywidget.cpp" line="649"/>
         <source>Syncthing is force-paused, click to resume</source>
         <translation>Syncthing 已强制暂停，点击以恢复</translation>
     </message>
     <message>
-        <location filename="../gui/traywidget.cpp" line="660"/>
+        <location filename="../gui/traywidget.cpp" line="653"/>
         <source>Pause</source>
         <translation>暂停</translation>
     </message>
     <message>
-        <location filename="../gui/traywidget.cpp" line="661"/>
+        <location filename="../gui/traywidget.cpp" line="654"/>
         <source>Syncthing is running, click to pause all devices, discovery and relaying</source>
         <translation>Syncthing 正在运行，点击以暂停所有设备、发现与中继</translation>
     </message>
     <message>
-        <location filename="../gui/traywidget.cpp" line="849"/>
+        <location filename="../gui/traywidget.cpp" line="843"/>
         <source>Failed to initialize graphics backend for the modern UI. You can try to select a different graphics backend in the appearance settings or switch back to the traditional UI.</source>
         <translation>无法初始化现代界面的图形后端。您可以尝试在外观设置中选择不同的图形后端，或切换回传统界面。</translation>
     </message>
@@ -818,7 +818,7 @@ For &lt;i&gt;all&lt;/i&gt; notifications, check out the log</source>
         <translation type="vanished">Syncthing 运行中，点击暂停全部设备</translation>
     </message>
     <message>
-        <location filename="../gui/traywidget.cpp" line="655"/>
+        <location filename="../gui/traywidget.cpp" line="648"/>
         <source>Continue</source>
         <translation>继续</translation>
     </message>
@@ -827,63 +827,63 @@ For &lt;i&gt;all&lt;/i&gt; notifications, check out the log</source>
         <translation type="vanished">至少有一个设备已暂停，点击恢复</translation>
     </message>
     <message>
-        <location filename="../gui/traywidget.cpp" line="794"/>
+        <location filename="../gui/traywidget.cpp" line="788"/>
         <source>The specified connection configuration &lt;em&gt;%1&lt;/em&gt; is not defined and hence ignored.</source>
         <translation>指定的连接配置 &lt;em&gt;%1&lt;/em&gt; 没有定义，因此被忽略。</translation>
     </message>
     <message>
-        <location filename="../gui/traywidget.cpp" line="851"/>
+        <location filename="../gui/traywidget.cpp" line="845"/>
         <source>Appearance settings</source>
         <translation>外观设置</translation>
     </message>
     <message>
-        <location filename="../gui/traywidget.cpp" line="853"/>
+        <location filename="../gui/traywidget.cpp" line="847"/>
         <source>Restart with traditional UI</source>
         <translation>使用传统 UI 重启</translation>
     </message>
     <message>
-        <location filename="../gui/traywidget.cpp" line="896"/>
+        <location filename="../gui/traywidget.cpp" line="890"/>
         <source>The folder &lt;i&gt;%1&lt;/i&gt; does not exist on the local machine.</source>
         <translation>本地设备上不存在目录 &lt;i&gt;%1&lt;/i&gt;。</translation>
     </message>
     <message>
-        <location filename="../gui/traywidget.cpp" line="907"/>
+        <location filename="../gui/traywidget.cpp" line="901"/>
         <source>The containing folder &lt;i&gt;%1&lt;/i&gt; does not exist on the local machine.</source>
         <translation>本地设备上不存在包含目录 &lt;i&gt;%1&lt;/i&gt;。</translation>
     </message>
     <message>
-        <location filename="../gui/traywidget.cpp" line="976"/>
+        <location filename="../gui/traywidget.cpp" line="970"/>
         <source>Open item</source>
         <translation>打开项目</translation>
     </message>
     <message>
-        <location filename="../gui/traywidget.cpp" line="982"/>
+        <location filename="../gui/traywidget.cpp" line="976"/>
         <source>Copy path</source>
         <translation>复制路径</translation>
     </message>
     <message>
-        <location filename="../gui/traywidget.cpp" line="986"/>
+        <location filename="../gui/traywidget.cpp" line="980"/>
         <source>Copy device ID</source>
         <translation>复制设备 ID</translation>
     </message>
     <message>
-        <location filename="../gui/traywidget.cpp" line="989"/>
+        <location filename="../gui/traywidget.cpp" line="983"/>
         <source>Copy folder ID</source>
         <translation>复制文件夹 ID</translation>
     </message>
     <message>
-        <location filename="../gui/traywidget.cpp" line="1135"/>
-        <location filename="../gui/traywidget.cpp" line="1181"/>
+        <location filename="../gui/traywidget.cpp" line="1129"/>
+        <location filename="../gui/traywidget.cpp" line="1175"/>
         <source>Stop</source>
         <translation>停止</translation>
     </message>
     <message>
-        <location filename="../gui/traywidget.cpp" line="1136"/>
+        <location filename="../gui/traywidget.cpp" line="1130"/>
         <source>Stop Syncthing instance launched via tray icon</source>
         <translation>停止通过托盘图标启动 Syncthing 实例</translation>
     </message>
     <message>
-        <location filename="../gui/traywidget.cpp" line="1140"/>
+        <location filename="../gui/traywidget.cpp" line="1134"/>
         <source>Start Syncthing with the built-in launcher configured in the settings</source>
         <translation>使用设置中配置的内置启动器启动 Syncthing</translation>
     </message>

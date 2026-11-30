@@ -5144,7 +5144,9 @@
         <source>Failed to initialize graphics backend for the modern UI: %1
 
 You can try to select a different graphics backend in the appearance settings or switch back to showing the web-based UI.</source>
-        <translation type="unfinished"></translation>
+        <translation>Échec de l&apos;initialisation du backend graphique pour l&apos;interface utilisateur moderne : %1
+
+Vous pouvez essayer de sélectionner un backend graphique différent dans les paramètres d&apos;apparence ou revenir à l&apos;affichage de l&apos;interface utilisateur Web.</translation>
     </message>
     <message>
         <location filename="../quick/quickui.cpp" line="587"/>
@@ -5778,13 +5780,25 @@ Cette boîte de dialogue se ferme automatiquement lorsque le processus se termin
     </message>
     <message>
         <location filename="../settings/wizard.cpp" line="983"/>
-        <source>Traditional UI</source>
-        <translation>Interface utilisateur traditionnelle</translation>
+        <source>Traditional UI
+High-density, includes the most important features</source>
+        <translation>Interface utilisateur traditionnelle
+Haute densité, comprend les fonctionnalités les plus importantes</translation>
     </message>
     <message>
         <location filename="../settings/wizard.cpp" line="985"/>
+        <source>Modern UI
+Provides additional features like adding and editing folders and devices</source>
+        <translation>Interface utilisateur moderne
+Fournit des fonctionnalités supplémentaires telles que l&apos;ajout et la modification de dossiers et de périphériques</translation>
+    </message>
+    <message>
+        <source>Traditional UI</source>
+        <translation type="vanished">Interface utilisateur traditionnelle</translation>
+    </message>
+    <message>
         <source>Modern UI</source>
-        <translation>UI moderne</translation>
+        <translation type="vanished">UI moderne</translation>
     </message>
 </context>
 <context>
@@ -5807,7 +5821,9 @@ Cette boîte de dialogue se ferme automatiquement lorsque le processus se termin
         <source>The web view render process terminated unexpectedly (exit code %1).
 
 This can happen due to graphics driver incompatibility. You can try to reload or switch to using an external browser.</source>
-        <translation type="unfinished"></translation>
+        <translation>Le processus de rendu de la vue Web s&apos;est terminé de manière inattendue (code de sortie %1).
+
+Cela peut se produire en raison d&apos;une incompatibilité du pilote graphique. Vous pouvez essayer de recharger ou de passer à l&apos;aide d&apos;un navigateur externe.</translation>
     </message>
     <message>
         <location filename="../webview/webviewdialog.cpp" line="126"/>
@@ -6130,7 +6146,7 @@ This can happen due to graphics driver incompatibility. You can try to reload or
 <context>
     <name>Settings::Connection</name>
     <message>
-        <location filename="../settings/settings.cpp" line="907"/>
+        <location filename="../settings/settings.cpp" line="910"/>
         <source>Backup of %1 (created by wizard)</source>
         <translation>Sauvegarde de %1 (créée par l&apos;assistant)</translation>
     </message>
@@ -6138,7 +6154,7 @@ This can happen due to graphics driver incompatibility. You can try to reload or
 <context>
     <name>Settings::restore</name>
     <message>
-        <location filename="../settings/settings.cpp" line="512"/>
+        <location filename="../settings/settings.cpp" line="515"/>
         <source>Unable to load certificate &quot;%1&quot; when restoring settings.</source>
         <translation>Impossible de charger le certificat « %1 » lors de la restauration des paramètres.</translation>
     </message>

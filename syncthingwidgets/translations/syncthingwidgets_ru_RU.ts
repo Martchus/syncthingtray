@@ -4142,7 +4142,7 @@
     <message>
         <location filename="../settings/settingsdialog.cpp" line="631"/>
         <source>Automatic</source>
-        <translation type="unfinished">Автоматический</translation>
+        <translation>Автоматический</translation>
     </message>
     <message>
         <location filename="../settings/settingsdialog.cpp" line="639"/>
@@ -5731,7 +5731,9 @@
         <source>Failed to initialize graphics backend for the modern UI: %1
 
 You can try to select a different graphics backend in the appearance settings or switch back to showing the web-based UI.</source>
-        <translation type="unfinished"></translation>
+        <translation>Не удалось инициализировать графический сервер для современного пользовательского интерфейса: %1.
+
+Вы можете попробовать выбрать другой графический интерфейс в настройках внешнего вида или вернуться к отображению веб-интерфейса.</translation>
     </message>
     <message>
         <location filename="../quick/quickui.cpp" line="587"/>
@@ -6366,13 +6368,25 @@ This dialog closes automatically when the process finally terminates.</source>
     </message>
     <message>
         <location filename="../settings/wizard.cpp" line="983"/>
-        <source>Traditional UI</source>
-        <translation>Традиционный интерфей</translation>
+        <source>Traditional UI
+High-density, includes the most important features</source>
+        <translation>Традиционный пользовательский интерфейс
+Высокая плотность, включает в себя наиболее важные функции</translation>
     </message>
     <message>
         <location filename="../settings/wizard.cpp" line="985"/>
+        <source>Modern UI
+Provides additional features like adding and editing folders and devices</source>
+        <translation>Современный пользовательский интерфейс
+Предоставляет дополнительные функции, такие как добавление и редактирование папок и устройств.</translation>
+    </message>
+    <message>
+        <source>Traditional UI</source>
+        <translation type="vanished">Традиционный интерфей</translation>
+    </message>
+    <message>
         <source>Modern UI</source>
-        <translation>Современный UI</translation>
+        <translation type="vanished">Современный UI</translation>
     </message>
 </context>
 <context>
@@ -6718,7 +6732,7 @@ This can happen due to graphics driver incompatibility. You can try to reload or
 <context>
     <name>Settings::Connection</name>
     <message>
-        <location filename="../settings/settings.cpp" line="907"/>
+        <location filename="../settings/settings.cpp" line="910"/>
         <source>Backup of %1 (created by wizard)</source>
         <translation>Резервная копия %1 (созданная мастером)</translation>
     </message>
@@ -6726,7 +6740,7 @@ This can happen due to graphics driver incompatibility. You can try to reload or
 <context>
     <name>Settings::restore</name>
     <message>
-        <location filename="../settings/settings.cpp" line="512"/>
+        <location filename="../settings/settings.cpp" line="515"/>
         <source>Unable to load certificate &quot;%1&quot; when restoring settings.</source>
         <translation>Не удалось загрузить сертификат «%1» при восстановлении настроек.</translation>
     </message>

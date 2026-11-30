@@ -6663,13 +6663,25 @@ Dieser Dialog schließt sich automatisch, wenn der Prozess beendet wird.</transl
     </message>
     <message>
         <location filename="../settings/wizard.cpp" line="983"/>
-        <source>Traditional UI</source>
-        <translation>Traditionelle Benutzeroberfläche</translation>
+        <source>Traditional UI
+High-density, includes the most important features</source>
+        <translation>Traditionelle Benutzeroberfläche
+Hohe Dichte, beinhaltet die wichtigsten Funktionen</translation>
     </message>
     <message>
         <location filename="../settings/wizard.cpp" line="985"/>
+        <source>Modern UI
+Provides additional features like adding and editing folders and devices</source>
+        <translation>Moderne Benutzeroberfläche
+Bietet zusätzliche Funktionen wie das Hinzufügen und Bearbeiten von Ordnern und Geräten</translation>
+    </message>
+    <message>
+        <source>Traditional UI</source>
+        <translation type="vanished">Traditionelle Benutzeroberfläche</translation>
+    </message>
+    <message>
         <source>Modern UI</source>
-        <translation>Moderne UI</translation>
+        <translation type="vanished">Moderne UI</translation>
     </message>
 </context>
 <context>
@@ -7072,7 +7084,7 @@ Dies kann durch eine Inkompatibilität des Grafiktreibers verursacht werden. Du 
 <context>
     <name>Settings::Connection</name>
     <message>
-        <location filename="../settings/settings.cpp" line="907"/>
+        <location filename="../settings/settings.cpp" line="910"/>
         <source>Backup of %1 (created by wizard)</source>
         <translation>Sicherung von %1 (vom Einrichtungsassistenten erstellt)</translation>
     </message>
@@ -7080,7 +7092,7 @@ Dies kann durch eine Inkompatibilität des Grafiktreibers verursacht werden. Du 
 <context>
     <name>Settings::restore</name>
     <message>
-        <location filename="../settings/settings.cpp" line="512"/>
+        <location filename="../settings/settings.cpp" line="515"/>
         <source>Unable to load certificate &quot;%1&quot; when restoring settings.</source>
         <translation>Fehler beim laden des Zertifikats &quot;%1&quot; beim wiederherstellen der Einstellungen.</translation>
     </message>

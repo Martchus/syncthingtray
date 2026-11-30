@@ -5766,13 +5766,25 @@ Tento dialog se automaticky zavře, jakmile se proces konečně ukončí.</trans
     </message>
     <message>
         <location filename="../settings/wizard.cpp" line="983"/>
-        <source>Traditional UI</source>
-        <translation>Tradiční UI</translation>
+        <source>Traditional UI
+High-density, includes the most important features</source>
+        <translation>Tradiční uživatelské rozhraní
+Vysoká hustota, zahrnuje nejdůležitější vlastnosti</translation>
     </message>
     <message>
         <location filename="../settings/wizard.cpp" line="985"/>
+        <source>Modern UI
+Provides additional features like adding and editing folders and devices</source>
+        <translation>Moderní uživatelské rozhraní
+Poskytuje další funkce, jako je přidávání a úpravy složek a zařízení</translation>
+    </message>
+    <message>
+        <source>Traditional UI</source>
+        <translation type="vanished">Tradiční UI</translation>
+    </message>
+    <message>
         <source>Modern UI</source>
-        <translation>Moderní UI</translation>
+        <translation type="vanished">Moderní UI</translation>
     </message>
 </context>
 <context>
@@ -6120,7 +6132,7 @@ To může nastat kvůli nekompatibilitě grafického ovladače. Můžete zkusit 
 <context>
     <name>Settings::Connection</name>
     <message>
-        <location filename="../settings/settings.cpp" line="907"/>
+        <location filename="../settings/settings.cpp" line="910"/>
         <source>Backup of %1 (created by wizard)</source>
         <translation>Záloha %1 (vytvořeno průvodcem)</translation>
     </message>
@@ -6128,7 +6140,7 @@ To může nastat kvůli nekompatibilitě grafického ovladače. Můžete zkusit 
 <context>
     <name>Settings::restore</name>
     <message>
-        <location filename="../settings/settings.cpp" line="512"/>
+        <location filename="../settings/settings.cpp" line="515"/>
         <source>Unable to load certificate &quot;%1&quot; when restoring settings.</source>
         <translation>Při obnovování nastavení nelze načíst certifikát &quot;%1&quot;.</translation>
     </message>

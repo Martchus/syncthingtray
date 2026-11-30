@@ -5380,7 +5380,9 @@ The Web UI will be opened in the default web browser instead.</source>
         <source>Failed to initialize graphics backend for the modern UI: %1
 
 You can try to select a different graphics backend in the appearance settings or switch back to showing the web-based UI.</source>
-        <translation type="unfinished"></translation>
+        <translation>无法初始化现代 UI 的图形后端：%1
+
+您可以尝试在外观设置中选择不同的图形后端或切换回显示基于 Web 的 UI。</translation>
     </message>
     <message>
         <location filename="../quick/quickui.cpp" line="587"/>
@@ -6028,13 +6030,25 @@ This dialog closes automatically when the process finally terminates.</source>
     </message>
     <message>
         <location filename="../settings/wizard.cpp" line="983"/>
-        <source>Traditional UI</source>
-        <translation>传统界面</translation>
+        <source>Traditional UI
+High-density, includes the most important features</source>
+        <translation>传统用户界面
+高密度，包含最重要的功能</translation>
     </message>
     <message>
         <location filename="../settings/wizard.cpp" line="985"/>
+        <source>Modern UI
+Provides additional features like adding and editing folders and devices</source>
+        <translation>现代用户界面
+提供附加功能，例如添加和编辑文件夹和设备</translation>
+    </message>
+    <message>
+        <source>Traditional UI</source>
+        <translation type="vanished">传统界面</translation>
+    </message>
+    <message>
         <source>Modern UI</source>
-        <translation>现代 UI</translation>
+        <translation type="vanished">现代 UI</translation>
     </message>
 </context>
 <context>
@@ -6061,7 +6075,9 @@ This dialog closes automatically when the process finally terminates.</source>
         <source>The web view render process terminated unexpectedly (exit code %1).
 
 This can happen due to graphics driver incompatibility. You can try to reload or switch to using an external browser.</source>
-        <translation type="unfinished"></translation>
+        <translation>Web 视图渲染进程意外终止（退出代码 %1）。
+
+出现这种情况的原因可能是显卡驱动程序不兼容。您可以尝试重新加载或切换到使用外部浏览器。</translation>
     </message>
     <message>
         <location filename="../webview/webviewdialog.cpp" line="126"/>
@@ -6417,7 +6433,7 @@ The Web UI will be opened in the default web browser instead.</source>
 <context>
     <name>Settings::Connection</name>
     <message>
-        <location filename="../settings/settings.cpp" line="907"/>
+        <location filename="../settings/settings.cpp" line="910"/>
         <source>Backup of %1 (created by wizard)</source>
         <translation>%1 的备份（通过向导创建）</translation>
     </message>
@@ -6425,7 +6441,7 @@ The Web UI will be opened in the default web browser instead.</source>
 <context>
     <name>Settings::restore</name>
     <message>
-        <location filename="../settings/settings.cpp" line="512"/>
+        <location filename="../settings/settings.cpp" line="515"/>
         <source>Unable to load certificate &quot;%1&quot; when restoring settings.</source>
         <translation>还原设置时无法加载证书 &quot;%1&quot;。</translation>
     </message>

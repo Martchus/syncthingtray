@@ -5632,12 +5632,14 @@ This dialog closes automatically when the process finally terminates.</source>
     </message>
     <message>
         <location filename="../settings/wizard.cpp" line="983"/>
-        <source>Traditional UI</source>
+        <source>Traditional UI
+High-density, includes the most important features</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../settings/wizard.cpp" line="985"/>
-        <source>Modern UI</source>
+        <source>Modern UI
+Provides additional features like adding and editing folders and devices</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -5984,7 +5986,7 @@ This can happen due to graphics driver incompatibility. You can try to reload or
 <context>
     <name>Settings::Connection</name>
     <message>
-        <location filename="../settings/settings.cpp" line="907"/>
+        <location filename="../settings/settings.cpp" line="910"/>
         <source>Backup of %1 (created by wizard)</source>
         <translation type="unfinished"></translation>
     </message>
@@ -5992,7 +5994,7 @@ This can happen due to graphics driver incompatibility. You can try to reload or
 <context>
     <name>Settings::restore</name>
     <message>
-        <location filename="../settings/settings.cpp" line="512"/>
+        <location filename="../settings/settings.cpp" line="515"/>
         <source>Unable to load certificate &quot;%1&quot; when restoring settings.</source>
         <translation type="unfinished"></translation>
     </message>
