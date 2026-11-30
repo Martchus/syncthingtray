@@ -162,6 +162,26 @@
         <translation>Impossible d&apos;analyser l&apos;horodatage &quot;%1&quot; (%2): %3</translation>
     </message>
     <message>
+        <location filename="../syncthingconnection.cpp" line="1087"/>
+        <source>Unable to locate certificate to access &quot;%1&quot;.</source>
+        <translation>Impossible de localiser le certificat pour accéder à «&#xa0;%1&#xa0;».</translation>
+    </message>
+    <message>
+        <location filename="../syncthingconnection.cpp" line="1113"/>
+        <source>SSL support is not available</source>
+        <translation>La prise en charge SSL n&apos;est pas disponible</translation>
+    </message>
+    <message>
+        <location filename="../syncthingconnection.cpp" line="1113"/>
+        <source>file contains no supported PEM certificates</source>
+        <translation>le fichier ne contient aucun certificat PEM pris en charge</translation>
+    </message>
+    <message>
+        <location filename="../syncthingconnection.cpp" line="1115"/>
+        <source>Unable to load certificate &quot;%1&quot; to access &quot;%2&quot;: %3</source>
+        <translation>Impossible de charger le certificat « %1 » pour accéder à « %2 » : %3</translation>
+    </message>
+    <message>
         <location filename="../syncthingconnection_requests.cpp" line="619"/>
         <source>Unable to rescan: No folder ID specified.</source>
         <translation>Impossible de réanalyser : aucun ID de dossier spécifié.</translation>
@@ -192,14 +212,12 @@
         <translation>Impossible de demander les journaux de Syncthing : </translation>
     </message>
     <message>
-        <location filename="../syncthingconnection.cpp" line="1087"/>
         <source>Unable to locate certificate used by Syncthing.</source>
-        <translation>Impossible de localiser le certificat utilisé par Syncthing.</translation>
+        <translation type="vanished">Impossible de localiser le certificat utilisé par Syncthing.</translation>
     </message>
     <message>
-        <location filename="../syncthingconnection.cpp" line="1104"/>
         <source>Unable to load certificate used by Syncthing.</source>
-        <translation>Impossible de charger le certificat utilisé par Syncthing.</translation>
+        <translation type="vanished">Impossible de charger le certificat utilisé par Syncthing.</translation>
     </message>
     <message>
         <location filename="../syncthingconnection_requests.cpp" line="906"/>
@@ -404,7 +422,7 @@
         <translation>Impossible de demander les événements disque : </translation>
     </message>
     <message>
-        <location filename="../syncthingconnection.cpp" line="1323"/>
+        <location filename="../syncthingconnection.cpp" line="1334"/>
         <source>at offset %1</source>
         <translation>à l&apos;emplacement %1</translation>
     </message>

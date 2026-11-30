@@ -395,16 +395,34 @@
     </message>
     <message>
         <location filename="../syncthingconnection.cpp" line="1087"/>
+        <source>Unable to locate certificate to access &quot;%1&quot;.</source>
+        <translation>无法找到访问“%1”的证书。</translation>
+    </message>
+    <message>
+        <location filename="../syncthingconnection.cpp" line="1113"/>
+        <source>SSL support is not available</source>
+        <translation>SSL 支持不可用</translation>
+    </message>
+    <message>
+        <location filename="../syncthingconnection.cpp" line="1113"/>
+        <source>file contains no supported PEM certificates</source>
+        <translation>文件不包含受支持的 PEM 证书</translation>
+    </message>
+    <message>
+        <location filename="../syncthingconnection.cpp" line="1115"/>
+        <source>Unable to load certificate &quot;%1&quot; to access &quot;%2&quot;: %3</source>
+        <translation>无法加载证书“%1”以访问“%2”：%3</translation>
+    </message>
+    <message>
         <source>Unable to locate certificate used by Syncthing.</source>
-        <translation>无法找到 Syncthing 使用的证书。</translation>
+        <translation type="vanished">无法找到 Syncthing 使用的证书。</translation>
     </message>
     <message>
-        <location filename="../syncthingconnection.cpp" line="1104"/>
         <source>Unable to load certificate used by Syncthing.</source>
-        <translation>无法加载 Syncthing 使用的证书。</translation>
+        <translation type="vanished">无法加载 Syncthing 使用的证书。</translation>
     </message>
     <message>
-        <location filename="../syncthingconnection.cpp" line="1323"/>
+        <location filename="../syncthingconnection.cpp" line="1334"/>
         <source>at offset %1</source>
         <translation>在偏移量 %1 处</translation>
     </message>
