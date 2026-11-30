@@ -167,17 +167,17 @@
         <translation>Не удалось найти сертификат для доступа к &quot;%1&quot;.</translation>
     </message>
     <message>
-        <location filename="../syncthingconnection.cpp" line="1113"/>
+        <location filename="../syncthingconnection.cpp" line="1114"/>
         <source>SSL support is not available</source>
         <translation>Поддержка SSL недоступна</translation>
     </message>
     <message>
-        <location filename="../syncthingconnection.cpp" line="1113"/>
+        <location filename="../syncthingconnection.cpp" line="1114"/>
         <source>file contains no supported PEM certificates</source>
         <translation>файл не содержит поддерживаемых сертификатов PEM</translation>
     </message>
     <message>
-        <location filename="../syncthingconnection.cpp" line="1115"/>
+        <location filename="../syncthingconnection.cpp" line="1116"/>
         <source>Unable to load certificate &quot;%1&quot; to access &quot;%2&quot;: %3</source>
         <translation>Невозможно загрузить сертификат «%1» для доступа к «%2»: %3</translation>
     </message>
@@ -422,7 +422,7 @@
         <translation>Невозможно запросить события диска: </translation>
     </message>
     <message>
-        <location filename="../syncthingconnection.cpp" line="1334"/>
+        <location filename="../syncthingconnection.cpp" line="1336"/>
         <source>at offset %1</source>
         <translation>при смещении %1</translation>
     </message>

@@ -157,17 +157,17 @@
         <translation>Nelze najít certifikát pro přístup k &quot;%1&quot;.</translation>
     </message>
     <message>
-        <location filename="../syncthingconnection.cpp" line="1113"/>
+        <location filename="../syncthingconnection.cpp" line="1114"/>
         <source>SSL support is not available</source>
         <translation>Podpora SSL není k dispozici</translation>
     </message>
     <message>
-        <location filename="../syncthingconnection.cpp" line="1113"/>
+        <location filename="../syncthingconnection.cpp" line="1114"/>
         <source>file contains no supported PEM certificates</source>
         <translation>soubor neobsahuje žádné podporované certifikáty PEM</translation>
     </message>
     <message>
-        <location filename="../syncthingconnection.cpp" line="1115"/>
+        <location filename="../syncthingconnection.cpp" line="1116"/>
         <source>Unable to load certificate &quot;%1&quot; to access &quot;%2&quot;: %3</source>
         <translation>Nelze načíst certifikát &quot;%1&quot; pro přístup k &quot;%2&quot;: %3</translation>
     </message>
@@ -426,7 +426,7 @@
         <translation>Nedaří se vyžádat si události úložiště: </translation>
     </message>
     <message>
-        <location filename="../syncthingconnection.cpp" line="1334"/>
+        <location filename="../syncthingconnection.cpp" line="1336"/>
         <source>at offset %1</source>
         <translation>na posunu %1</translation>
     </message>

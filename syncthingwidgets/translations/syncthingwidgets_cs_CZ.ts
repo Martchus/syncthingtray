@@ -53,6 +53,11 @@
         <translation>Použít</translation>
     </message>
     <message>
+        <location filename="../quick/qml/AdvancedConfigPage.qml" line="22"/>
+        <source>Add</source>
+        <translation>Přidat</translation>
+    </message>
+    <message>
         <location filename="../quick/qml/AdvancedConfigPage.qml" line="35"/>
         <source>Do you really want to remove the %1?</source>
         <translation>Opravdu chcete %1 odstranit?</translation>
@@ -2498,8 +2503,8 @@
     </message>
     <message>
         <location filename="../quick/qml/ObjectConfigDelegate.qml" line="141"/>
-        <location filename="../quick/qml/ObjectConfigDelegate.qml" line="657"/>
-        <location filename="../quick/qml/ObjectConfigDelegate.qml" line="719"/>
+        <location filename="../quick/qml/ObjectConfigDelegate.qml" line="656"/>
+        <location filename="../quick/qml/ObjectConfigDelegate.qml" line="718"/>
         <source>Clear</source>
         <translation>Vymazat</translation>
     </message>
@@ -2529,28 +2534,28 @@
         <translation>Byla zadána vlastní hodnota.</translation>
     </message>
     <message>
-        <location filename="../quick/qml/ObjectConfigDelegate.qml" line="337"/>
+        <location filename="../quick/qml/ObjectConfigDelegate.qml" line="336"/>
         <source>Change encryption password</source>
         <translation>Změnit šifrovací heslo</translation>
     </message>
     <message>
-        <location filename="../quick/qml/ObjectConfigDelegate.qml" line="337"/>
+        <location filename="../quick/qml/ObjectConfigDelegate.qml" line="336"/>
         <source>Set encryption password</source>
         <translation>Nastavit šifrovací heslo</translation>
     </message>
     <message>
-        <location filename="../quick/qml/ObjectConfigDelegate.qml" line="344"/>
+        <location filename="../quick/qml/ObjectConfigDelegate.qml" line="343"/>
         <source>Set encryption password for sharing with &quot;%1&quot;</source>
         <translation>Nastavit šifrovací heslo pro sdílení s &quot;%1&quot;</translation>
     </message>
     <message>
-        <location filename="../quick/qml/ObjectConfigDelegate.qml" line="351"/>
+        <location filename="../quick/qml/ObjectConfigDelegate.qml" line="350"/>
         <source>If untrusted, enter encryption password</source>
         <translation>Pokud zařízení není důvěryhodné, zadejte šifrovací heslo</translation>
     </message>
     <message>
-        <location filename="../quick/qml/ObjectConfigDelegate.qml" line="664"/>
-        <location filename="../quick/qml/ObjectConfigDelegate.qml" line="726"/>
+        <location filename="../quick/qml/ObjectConfigDelegate.qml" line="663"/>
+        <location filename="../quick/qml/ObjectConfigDelegate.qml" line="725"/>
         <source>Edit manually</source>
         <translation>Upravit ručně</translation>
     </message>
@@ -2836,7 +2841,7 @@
         <translation>Nelze zjistit, zda je systém napájen z baterie.</translation>
     </message>
     <message>
-        <location filename="../settings/settingsdialog.cpp" line="2233"/>
+        <location filename="../settings/settingsdialog.cpp" line="2234"/>
         <source>Unable to restart via &quot;%1&quot;: %2</source>
         <translation>Nelze restartovat přes &quot;%1&quot;: %2</translation>
     </message>
@@ -3582,152 +3587,152 @@
         <translation>Obecné</translation>
     </message>
     <message>
-        <location filename="../settings/wizard.cpp" line="1039"/>
+        <location filename="../settings/wizard.cpp" line="1040"/>
         <source>Apply</source>
         <translation>Použít</translation>
     </message>
     <message>
-        <location filename="../settings/wizard.cpp" line="1040"/>
+        <location filename="../settings/wizard.cpp" line="1041"/>
         <source>Apply selected configuration</source>
         <translation>Použít vybranou konfiguraci</translation>
     </message>
     <message>
-        <location filename="../settings/wizard.cpp" line="1041"/>
+        <location filename="../settings/wizard.cpp" line="1042"/>
         <source>Review the summary of the configuration changes before applying them</source>
         <translation>Před použitím zkontrolujte souhrn změn konfigurace</translation>
     </message>
     <message>
-        <location filename="../settings/wizard.cpp" line="1065"/>
+        <location filename="../settings/wizard.cpp" line="1066"/>
         <source>Summary:</source>
         <translation>Souhrn:</translation>
     </message>
     <message>
-        <location filename="../settings/wizard.cpp" line="1079"/>
+        <location filename="../settings/wizard.cpp" line="1080"/>
         <source>Keep %1 %2</source>
         <translation>Ponechat %1 %2</translation>
     </message>
     <message>
-        <location filename="../settings/wizard.cpp" line="1079"/>
+        <location filename="../settings/wizard.cpp" line="1080"/>
         <source>enabled</source>
         <translation>povoleno</translation>
     </message>
     <message>
-        <location filename="../settings/wizard.cpp" line="1079"/>
+        <location filename="../settings/wizard.cpp" line="1080"/>
         <source>disabled</source>
         <translation>zakázáno</translation>
     </message>
     <message>
-        <location filename="../settings/wizard.cpp" line="1080"/>
+        <location filename="../settings/wizard.cpp" line="1081"/>
         <source>%1 %2</source>
         <translation>%1 %2</translation>
     </message>
     <message>
-        <location filename="../settings/wizard.cpp" line="1080"/>
+        <location filename="../settings/wizard.cpp" line="1081"/>
         <source>Enable</source>
         <translation>Povolit</translation>
     </message>
     <message>
-        <location filename="../settings/wizard.cpp" line="1080"/>
+        <location filename="../settings/wizard.cpp" line="1081"/>
         <source>Disable</source>
         <translation>Zakázat</translation>
     </message>
     <message>
-        <location filename="../settings/wizard.cpp" line="1090"/>
+        <location filename="../settings/wizard.cpp" line="1091"/>
         <source>Keep connection and launcher configuration as-is</source>
         <translation>Ponechat konfiguraci připojení a spouštěče beze změny</translation>
     </message>
     <message>
-        <location filename="../settings/wizard.cpp" line="1093"/>
+        <location filename="../settings/wizard.cpp" line="1094"/>
         <source>Configure Syncthing Tray to use the currently running Syncthing instance</source>
         <translation>Nakonfigurovat Syncthing Tray pro použití aktuálně běžící instance Syncthing</translation>
     </message>
     <message>
-        <location filename="../settings/wizard.cpp" line="1094"/>
+        <location filename="../settings/wizard.cpp" line="1095"/>
         <source>Do &lt;i&gt;not&lt;/i&gt; change how Syncthing is launched</source>
         <translation>&lt;i&gt;Neměnit&lt;/i&gt; způsob spouštění Syncthing</translation>
     </message>
     <message>
-        <location filename="../settings/wizard.cpp" line="1098"/>
+        <location filename="../settings/wizard.cpp" line="1099"/>
         <source>Start Syncthing via Syncthing Tray&apos;s launcher</source>
         <translation>Spustit Syncthing pomocí spouštěče Syncthing Tray</translation>
     </message>
     <message>
-        <location filename="../settings/wizard.cpp" line="1100"/>
+        <location filename="../settings/wizard.cpp" line="1101"/>
         <source>executable from PATH as separate process, &quot;%1&quot;</source>
         <translation>spustitelný soubor z PATH jako samostatný proces, &quot;%1&quot;</translation>
     </message>
     <message>
-        <location filename="../settings/wizard.cpp" line="1101"/>
+        <location filename="../settings/wizard.cpp" line="1102"/>
         <source>built-in Syncthing library, &quot;%1&quot;</source>
         <translation>vestavěná knihovna Syncthing, &quot;%1&quot;</translation>
     </message>
     <message>
-        <location filename="../settings/wizard.cpp" line="1106"/>
+        <location filename="../settings/wizard.cpp" line="1107"/>
         <source>Start Syncthing by enabling and starting its systemd unit</source>
         <translation>Spustit Syncthing povolením a spuštěním jeho jednotky systemd</translation>
     </message>
     <message>
-        <location filename="../settings/wizard.cpp" line="1108"/>
+        <location filename="../settings/wizard.cpp" line="1109"/>
         <source>Using user unit &quot;%1&quot;</source>
         <translation>Použití uživatelské jednotky &quot;%1&quot;</translation>
     </message>
     <message>
-        <location filename="../settings/wizard.cpp" line="1109"/>
+        <location filename="../settings/wizard.cpp" line="1110"/>
         <source>Using system unit &quot;%1&quot;</source>
         <translation>Použití systémové jednotky &quot;%1&quot;</translation>
     </message>
     <message>
-        <location filename="../settings/wizard.cpp" line="1118"/>
+        <location filename="../settings/wizard.cpp" line="1119"/>
         <source>systemd integration</source>
         <translation>integrace se systemd</translation>
     </message>
     <message>
-        <location filename="../settings/wizard.cpp" line="1124"/>
+        <location filename="../settings/wizard.cpp" line="1125"/>
         <source>Preserve existing autostart entry for &quot;%1&quot;</source>
         <translation>Ponechat stávající položku automatického spuštění pro &quot;%1&quot;</translation>
     </message>
     <message>
-        <location filename="../settings/wizard.cpp" line="1130"/>
+        <location filename="../settings/wizard.cpp" line="1131"/>
         <source>Override</source>
         <translation>Přepsat</translation>
     </message>
     <message>
-        <location filename="../settings/wizard.cpp" line="1130"/>
+        <location filename="../settings/wizard.cpp" line="1131"/>
         <source>Delete</source>
         <translation>Odstranit</translation>
     </message>
     <message>
-        <location filename="../settings/wizard.cpp" line="1131"/>
+        <location filename="../settings/wizard.cpp" line="1132"/>
         <source>%1 existing autostart entry for &quot;%2&quot;</source>
         <translation>%1 stávající položku automatického spuštění pro &quot;%2&quot;</translation>
     </message>
     <message>
-        <location filename="../settings/wizard.cpp" line="1133"/>
+        <location filename="../settings/wizard.cpp" line="1134"/>
         <source>autostart of Syncthing Tray</source>
         <translation>automatické spuštění Syncthing Tray</translation>
     </message>
     <message>
-        <location filename="../settings/wizard.cpp" line="1139"/>
+        <location filename="../settings/wizard.cpp" line="1140"/>
         <source>modern UI</source>
         <translation>moderní UI</translation>
     </message>
     <message>
-        <location filename="../settings/wizard.cpp" line="1143"/>
+        <location filename="../settings/wizard.cpp" line="1144"/>
         <source>Further information:</source>
         <translation>Další informace:</translation>
     </message>
     <message>
-        <location filename="../settings/wizard.cpp" line="1143"/>
+        <location filename="../settings/wizard.cpp" line="1144"/>
         <source>Click on &quot;Show details from setup detection&quot; for further details.</source>
         <translation>Klikněte na &quot;Zobrazit podrobnosti detekce nastavení&quot; pro další podrobnosti.</translation>
     </message>
     <message>
-        <location filename="../settings/wizard.cpp" line="1144"/>
+        <location filename="../settings/wizard.cpp" line="1145"/>
         <source>If you want to do amendments, you can head back one or more steps.</source>
         <translation>Pokud chcete provést úpravy, můžete se vrátit o jeden nebo více kroků zpět.</translation>
     </message>
     <message>
-        <location filename="../settings/wizard.cpp" line="1144"/>
+        <location filename="../settings/wizard.cpp" line="1145"/>
         <source>If you abort now, nothing will be changed.</source>
         <translation>Pokud nyní akci zrušíte, nic se nezmění.</translation>
     </message>
@@ -3750,32 +3755,32 @@
         <translation>Odstranit stávající položku</translation>
     </message>
     <message>
-        <location filename="../settings/settingsdialog.cpp" line="1031"/>
+        <location filename="../settings/settingsdialog.cpp" line="1032"/>
         <source>This is achieved by adding a *.desktop file under &lt;i&gt;~/.config/autostart&lt;/i&gt; so the setting only affects the current user.</source>
         <translation>Toho je dosaženo přidáním souboru *.desktop do &lt;i&gt;~/.config/autostart&lt;/i&gt;, takže nastavení ovlivní pouze aktuálního uživatele.</translation>
     </message>
     <message>
-        <location filename="../settings/settingsdialog.cpp" line="1034"/>
+        <location filename="../settings/settingsdialog.cpp" line="1035"/>
         <source>This is achieved by adding a registry key under &lt;i&gt;HKEY_CURRENT_USER\SOFTWARE\Microsoft\Windows\CurrentVersion\Run&lt;/i&gt; so the setting only affects the current user. Note that the startup entry is invalidated when moving &lt;i&gt;syncthingtray.exe&lt;/i&gt;.</source>
         <translation>Toho je dosaženo přidáním klíče registru do &lt;i&gt;HKEY_CURRENT_USER\SOFTWARE\Microsoft\Windows\CurrentVersion\Run&lt;/i&gt;, takže nastavení ovlivní pouze aktuálního uživatele. Upozorňujeme, že položka spuštění přestane být platná při přesunutí souboru &lt;i&gt;syncthingtray.exe&lt;/i&gt;.</translation>
     </message>
     <message>
-        <location filename="../settings/settingsdialog.cpp" line="1038"/>
+        <location filename="../settings/settingsdialog.cpp" line="1039"/>
         <source>This is achieved by adding a *.plist file under &lt;i&gt;~/Library/LaunchAgents&lt;/i&gt; so the setting only affects the current user.</source>
         <translation>Toho je dosaženo přidáním souboru *.plist do &lt;i&gt;~/Library/LaunchAgents&lt;/i&gt;, takže nastavení ovlivní pouze aktuálního uživatele.</translation>
     </message>
     <message>
-        <location filename="../settings/settingsdialog.cpp" line="1042"/>
+        <location filename="../settings/settingsdialog.cpp" line="1043"/>
         <source>This feature has not been implemented for your platform (yet).</source>
         <translation>Tato funkce zatím nebyla pro vaši platformu implementována.</translation>
     </message>
     <message>
-        <location filename="../settings/settingsdialog.cpp" line="1260"/>
+        <location filename="../settings/settingsdialog.cpp" line="1261"/>
         <source>unable to modify startup entry</source>
         <translation>nelze upravit položku automatického spuštění</translation>
     </message>
     <message>
-        <location filename="../settings/settingsdialog.cpp" line="1290"/>
+        <location filename="../settings/settingsdialog.cpp" line="1291"/>
         <source>There is already an autostart entry for &quot;%1&quot;. It will not be overridden when applying changes unless you delete it first.</source>
         <translation>Pro &quot;%1&quot; již existuje položka automatického spuštění. Při uplatnění změn nebude přepsána, pokud ji nejprve neodstraníte.</translation>
     </message>
@@ -3839,7 +3844,7 @@
     <name>QtGui::BuiltinWebViewOptionPage</name>
     <message>
         <location filename="../settings/builtinwebviewoptionpage.ui" line="12"/>
-        <location filename="../settings/settingsdialog.cpp" line="2178"/>
+        <location filename="../settings/settingsdialog.cpp" line="2179"/>
         <source>Built-in web view</source>
         <translation>Vestavěné webové zobrazení</translation>
     </message>
@@ -3859,7 +3864,7 @@
         <translation>Ponechat webové zobrazení spuštěné, i když není zobrazeno</translation>
     </message>
     <message>
-        <location filename="../settings/settingsdialog.cpp" line="2180"/>
+        <location filename="../settings/settingsdialog.cpp" line="2181"/>
         <source>Syncthing Tray has not been built with vieb view support utilizing either Qt WebKit or Qt WebEngine.</source>
         <translation>Syncthing Tray nebyl sestaven s podporou webového zobrazení pomocí Qt WebKit nebo Qt WebEngine.</translation>
     </message>
@@ -4329,42 +4334,42 @@
 <context>
     <name>QtGui::FinalWizardPage</name>
     <message>
-        <location filename="../settings/wizard.cpp" line="1203"/>
+        <location filename="../settings/wizard.cpp" line="1204"/>
         <source>Waiting for configuration wizard completed</source>
         <translation>Čeká se na dokončení průvodce konfigurací</translation>
     </message>
     <message>
-        <location filename="../settings/wizard.cpp" line="1204"/>
+        <location filename="../settings/wizard.cpp" line="1205"/>
         <source>Changes are being applied</source>
         <translation>Změny se aplikují</translation>
     </message>
     <message>
-        <location filename="../settings/wizard.cpp" line="1210"/>
+        <location filename="../settings/wizard.cpp" line="1211"/>
         <source>Configuration wizard completed</source>
         <translation>Průvodce konfigurací byl dokončen</translation>
     </message>
     <message>
-        <location filename="../settings/wizard.cpp" line="1214"/>
+        <location filename="../settings/wizard.cpp" line="1215"/>
         <source>All changes have been applied</source>
         <translation>Všechny změny byly aplikovány</translation>
     </message>
     <message>
-        <location filename="../settings/wizard.cpp" line="1216"/>
+        <location filename="../settings/wizard.cpp" line="1217"/>
         <source>&lt;p&gt;The configuration has been changed successfully. The way Syncthing Tray connects to and starts Syncthing has not changed, though. You may configure this manually in the settings.&lt;/p&gt;</source>
         <translation>&lt;p&gt;Konfigurace byla úspěšně změněna. Způsob, jakým se Syncthing Tray připojuje k Syncthing a spouští jej, se však nezměnil. Můžete to nakonfigurovat ručně v nastavení.&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../settings/wizard.cpp" line="1219"/>
+        <location filename="../settings/wizard.cpp" line="1220"/>
         <source>&lt;p&gt;The configuration has been changed successfully. You can close the wizard and &lt;a href=&quot;openSyncthing&quot;&gt;open Syncthing&lt;/a&gt; to pair remote devices and add folders for sharing. If you need further help, read the &lt;a href=&quot;openDocs&quot;&gt;documentation to get started&lt;/a&gt;.&lt;/p&gt;&lt;p&gt;To initiate the pairing from another device, the device ID of this Syncthing device is displayed below.&lt;/p&gt;</source>
         <translation>&lt;p&gt;Konfigurace byla úspěšně změněna. Můžete zavřít průvodce a &lt;a href=&quot;openSyncthing&quot;&gt;otevřít Syncthing&lt;/a&gt; pro spárování vzdálených zařízení a přidání složek ke sdílení. Pokud potřebujete další pomoc, přečtěte si &lt;a href=&quot;openDocs&quot;&gt;dokumentaci do začátku&lt;/a&gt;.&lt;/p&gt;&lt;p&gt;Pro zahájení párování z jiného zařízení je níže zobrazeno ID tohoto zařízení Syncthing.&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../settings/wizard.cpp" line="1228"/>
+        <location filename="../settings/wizard.cpp" line="1229"/>
         <source>Not all changes could be applied</source>
         <translation>Nebylo možné aplikovat všechny změny</translation>
     </message>
     <message>
-        <location filename="../settings/wizard.cpp" line="1231"/>
+        <location filename="../settings/wizard.cpp" line="1232"/>
         <source>You may try to head back one or more steps and try again or finish the wizard and configure Syncthing Tray manually.</source>
         <translation>Můžete se zkusit vrátit o jeden nebo více kroků zpět a zkusit to znovu, nebo dokončit průvodce a nakonfigurovat Syncthing Tray ručně.</translation>
     </message>
@@ -4407,12 +4412,12 @@
         <translation>...</translation>
     </message>
     <message>
-        <location filename="../settings/settingsdialog.cpp" line="2154"/>
+        <location filename="../settings/settingsdialog.cpp" line="2155"/>
         <source>Custom command to launch Syncthing&apos;s UI - </source>
         <translation>Vlastní příkaz pro spuštění rozhraní Syncthing - </translation>
     </message>
     <message>
-        <location filename="../settings/settingsdialog.cpp" line="2155"/>
+        <location filename="../settings/settingsdialog.cpp" line="2156"/>
         <source>&lt;p&gt;Enter a custom command to launch Syncthing&apos;s UI. The expression &lt;code&gt;%SYNCTHING_URL%&lt;/code&gt; will be replaced with the Syncthing-URL.&lt;/p&gt;&lt;p&gt;Leave the command empty to use the auto-detection.&lt;/p&gt;</source>
         <translation>&lt;p&gt;Zadejte vlastní příkaz pro spuštění rozhraní Syncthing. Výraz &lt;code&gt;%SYNCTHING_URL%&lt;/code&gt; bude nahrazen URL adresou Syncthing.&lt;/p&gt;&lt;p&gt;Ponechte příkaz prázdný pro použití automatického rozpoznání.&lt;/p&gt;</translation>
     </message>
@@ -4493,57 +4498,57 @@
 <context>
     <name>QtGui::IconsOptionPageBase</name>
     <message>
-        <location filename="../settings/settingsdialog.cpp" line="833"/>
+        <location filename="../settings/settingsdialog.cpp" line="834"/>
         <source>UI icons</source>
         <translation>Ikony rozhraní</translation>
     </message>
     <message>
-        <location filename="../settings/settingsdialog.cpp" line="839"/>
+        <location filename="../settings/settingsdialog.cpp" line="840"/>
         <source>System icons</source>
         <translation>Systémové ikony</translation>
     </message>
     <message>
-        <location filename="../settings/settingsdialog.cpp" line="835"/>
+        <location filename="../settings/settingsdialog.cpp" line="836"/>
         <source>These icon settings are used within Syncthing Tray&apos;s UI.</source>
         <translation>Tato nastavení ikon se používají v uživatelském rozhraní Syncthing Tray.</translation>
     </message>
     <message>
-        <location filename="../settings/settingsdialog.cpp" line="840"/>
+        <location filename="../settings/settingsdialog.cpp" line="841"/>
         <source>These icon settings are used for the system tray icon and the notifications.</source>
         <translation>Tato nastavení ikon se používají pro ikonu v oznamovací oblasti a pro oznámení.</translation>
     </message>
     <message>
-        <location filename="../settings/settingsdialog.cpp" line="842"/>
+        <location filename="../settings/settingsdialog.cpp" line="843"/>
         <source>Use same settings as for UI icons</source>
         <translation>Použít stejná nastavení jako pro ikony rozhraní</translation>
     </message>
     <message>
-        <location filename="../settings/settingsdialog.cpp" line="903"/>
+        <location filename="../settings/settingsdialog.cpp" line="904"/>
         <source>Colorful background with gradient (default)</source>
         <translation>Barevné pozadí s přechodem (výchozí)</translation>
     </message>
     <message>
-        <location filename="../settings/settingsdialog.cpp" line="909"/>
+        <location filename="../settings/settingsdialog.cpp" line="910"/>
         <source>Transparent background and dark foreground (for bright themes)</source>
         <translation>Průhledné pozadí a tmavé popředí (pro světlé motivy)</translation>
     </message>
     <message>
-        <location filename="../settings/settingsdialog.cpp" line="915"/>
+        <location filename="../settings/settingsdialog.cpp" line="916"/>
         <source>Transparent background and bright foreground (for dark themes)</source>
         <translation>Průhledné pozadí a světlé popředí (pro tmavé motivy)</translation>
     </message>
     <message>
-        <location filename="../settings/settingsdialog.cpp" line="978"/>
+        <location filename="../settings/settingsdialog.cpp" line="979"/>
         <source>Select colors manually (no longer follow system palette)</source>
         <translation>Vybrat barvy ručně (nebude se řídit systémovou paletou)</translation>
     </message>
     <message>
-        <location filename="../settings/settingsdialog.cpp" line="979"/>
+        <location filename="../settings/settingsdialog.cpp" line="980"/>
         <source>Transparent background and foreground depending on system palette</source>
         <translation>Průhledné pozadí a popředí podle systémové palety</translation>
     </message>
     <message>
-        <location filename="../settings/settingsdialog.cpp" line="936"/>
+        <location filename="../settings/settingsdialog.cpp" line="937"/>
         <source>%1 px (scaled to %2 px)</source>
         <translation>%1 px (škálováno na %2 px)</translation>
     </message>
@@ -4710,7 +4715,7 @@
     </message>
     <message>
         <location filename="../settings/launcheroptionpage.ui" line="308"/>
-        <location filename="../settings/settingsdialog.cpp" line="1425"/>
+        <location filename="../settings/settingsdialog.cpp" line="1426"/>
         <source>Expand</source>
         <translation>Rozbalit</translation>
     </message>
@@ -4721,7 +4726,7 @@
     </message>
     <message>
         <location filename="../settings/launcheroptionpage.ui" line="341"/>
-        <location filename="../settings/settingsdialog.cpp" line="1539"/>
+        <location filename="../settings/settingsdialog.cpp" line="1540"/>
         <source>Stop launched instance</source>
         <translation>Zastavit spuštěnou instanci</translation>
     </message>
@@ -4736,62 +4741,62 @@
         <translation>Zajistit zobrazení nejnovějšího protokolu</translation>
     </message>
     <message>
-        <location filename="../settings/settingsdialog.cpp" line="1365"/>
+        <location filename="../settings/settingsdialog.cpp" line="1366"/>
         <source>%1-launcher</source>
         <translation>%1-spouštěč</translation>
     </message>
     <message>
-        <location filename="../settings/settingsdialog.cpp" line="1366"/>
+        <location filename="../settings/settingsdialog.cpp" line="1367"/>
         <source>Launch %1 when starting the tray icon</source>
         <translation>Spustit %1 při spuštění ikony v oznamovací oblasti</translation>
     </message>
     <message>
-        <location filename="../settings/settingsdialog.cpp" line="1369"/>
+        <location filename="../settings/settingsdialog.cpp" line="1370"/>
         <source>%1 executable</source>
         <translation>Spustitelný soubor %1</translation>
     </message>
     <message>
-        <location filename="../settings/settingsdialog.cpp" line="1370"/>
+        <location filename="../settings/settingsdialog.cpp" line="1371"/>
         <source>%1 log (interleaved stdout/stderr)</source>
         <translation>Protokol %1 (prokládaný stdout/stderr)</translation>
     </message>
     <message>
-        <location filename="../settings/settingsdialog.cpp" line="1382"/>
+        <location filename="../settings/settingsdialog.cpp" line="1383"/>
         <source>Leave empty for default path</source>
         <translation>Ponechte prázdné pro výchozí cestu</translation>
     </message>
     <message>
-        <location filename="../settings/settingsdialog.cpp" line="1394"/>
+        <location filename="../settings/settingsdialog.cpp" line="1395"/>
         <source>Restore default</source>
         <translation>Obnovit výchozí</translation>
     </message>
     <message>
-        <location filename="../settings/settingsdialog.cpp" line="1400"/>
+        <location filename="../settings/settingsdialog.cpp" line="1401"/>
         <source>Show Syncthing releases/downloads</source>
         <translation>Zobrazit vydání/stahování Syncthing</translation>
     </message>
     <message>
-        <location filename="../settings/settingsdialog.cpp" line="1424"/>
+        <location filename="../settings/settingsdialog.cpp" line="1425"/>
         <source>Collapse</source>
         <translation>Sbalit</translation>
     </message>
     <message>
-        <location filename="../settings/settingsdialog.cpp" line="1574"/>
+        <location filename="../settings/settingsdialog.cpp" line="1575"/>
         <source>%1 exited with exit code %2</source>
         <translation>%1 byl ukončen s návratovým kódem %2</translation>
     </message>
     <message>
-        <location filename="../settings/settingsdialog.cpp" line="1577"/>
+        <location filename="../settings/settingsdialog.cpp" line="1578"/>
         <source>%1 crashed with exit code %2</source>
         <translation>%1 havaroval s návratovým kódem %2</translation>
     </message>
     <message>
-        <location filename="../settings/settingsdialog.cpp" line="1610"/>
+        <location filename="../settings/settingsdialog.cpp" line="1611"/>
         <source>An error occurred when running %1: %2</source>
         <translation>Při spuštění %1 došlo k chybě: %2</translation>
     </message>
     <message>
-        <location filename="../settings/settingsdialog.cpp" line="1663"/>
+        <location filename="../settings/settingsdialog.cpp" line="1664"/>
         <source>Kill launched instance</source>
         <translation>Vynutit ukončení spuštěné instance</translation>
     </message>
@@ -5215,8 +5220,8 @@ Můžete zkusit vybrat jiný grafický backend v nastavení vzhledu nebo přepno
         <location filename="../settings/serviceoptionpage.ui" line="180"/>
         <location filename="../settings/serviceoptionpage.ui" line="267"/>
         <location filename="../settings/serviceoptionpage.ui" line="357"/>
-        <location filename="../settings/settingsdialog.cpp" line="1974"/>
-        <location filename="../settings/settingsdialog.cpp" line="1997"/>
+        <location filename="../settings/settingsdialog.cpp" line="1975"/>
+        <location filename="../settings/settingsdialog.cpp" line="1998"/>
         <source>unknown</source>
         <translation>neznámý</translation>
     </message>
@@ -5227,7 +5232,7 @@ Můžete zkusit vybrat jiný grafický backend v nastavení vzhledu nebo přepno
     </message>
     <message>
         <location filename="../settings/serviceoptionpage.ui" line="209"/>
-        <location filename="../settings/settingsdialog.cpp" line="1708"/>
+        <location filename="../settings/settingsdialog.cpp" line="1709"/>
         <source>Open logs</source>
         <translation>Otevřít protokoly</translation>
     </message>
@@ -5262,117 +5267,117 @@ Můžete zkusit vybrat jiný grafický backend v nastavení vzhledu nebo přepno
         <translation>Zakázat</translation>
     </message>
     <message>
-        <location filename="../settings/settingsdialog.cpp" line="1704"/>
+        <location filename="../settings/settingsdialog.cpp" line="1705"/>
         <source>Reload all unit files</source>
         <translation>Znovu načíst všechny soubory jednotek</translation>
     </message>
     <message>
-        <location filename="../settings/settingsdialog.cpp" line="1714"/>
+        <location filename="../settings/settingsdialog.cpp" line="1715"/>
         <source>Open service logs in terminal via journalctl</source>
         <translation>Otevřít protokoly služby v terminálu pomocí journalctl</translation>
     </message>
     <message>
-        <location filename="../settings/settingsdialog.cpp" line="1717"/>
+        <location filename="../settings/settingsdialog.cpp" line="1718"/>
         <source>Open Windows Services console</source>
         <translation>Otevřít konzoli služeb Windows</translation>
     </message>
     <message>
-        <location filename="../settings/settingsdialog.cpp" line="1719"/>
+        <location filename="../settings/settingsdialog.cpp" line="1720"/>
         <source>Open the Windows Services management console</source>
         <translation>Otevřít správu služeb Windows</translation>
     </message>
     <message>
-        <location filename="../settings/settingsdialog.cpp" line="1722"/>
+        <location filename="../settings/settingsdialog.cpp" line="1723"/>
         <source>Install service</source>
         <translation>Nainstalovat službu</translation>
     </message>
     <message>
-        <location filename="../settings/settingsdialog.cpp" line="1725"/>
+        <location filename="../settings/settingsdialog.cpp" line="1726"/>
         <source>Install service, select home</source>
         <translation>Nainstalujte službu, vyberte domů</translation>
     </message>
     <message>
-        <location filename="../settings/settingsdialog.cpp" line="1729"/>
+        <location filename="../settings/settingsdialog.cpp" line="1730"/>
         <source>Uninstall service</source>
         <translation>Odinstalovat službu</translation>
     </message>
     <message>
-        <location filename="../settings/settingsdialog.cpp" line="1751"/>
+        <location filename="../settings/settingsdialog.cpp" line="1752"/>
         <source>Systemd</source>
         <translation>Systemd</translation>
     </message>
     <message>
-        <location filename="../settings/settingsdialog.cpp" line="1754"/>
+        <location filename="../settings/settingsdialog.cpp" line="1755"/>
         <source>Windows service</source>
         <translation>Služba Windows</translation>
     </message>
     <message>
-        <location filename="../settings/settingsdialog.cpp" line="1755"/>
+        <location filename="../settings/settingsdialog.cpp" line="1756"/>
         <source>Syncthing service</source>
         <translation>Služba Syncthing</translation>
     </message>
     <message>
-        <location filename="../settings/settingsdialog.cpp" line="1756"/>
+        <location filename="../settings/settingsdialog.cpp" line="1757"/>
         <source>Startup type</source>
         <translation>Typ spuštění</translation>
     </message>
     <message>
-        <location filename="../settings/settingsdialog.cpp" line="1758"/>
+        <location filename="../settings/settingsdialog.cpp" line="1759"/>
         <source>Refresh service status</source>
         <translation>Aktualizovat stav služby</translation>
     </message>
     <message>
-        <location filename="../settings/settingsdialog.cpp" line="1759"/>
+        <location filename="../settings/settingsdialog.cpp" line="1760"/>
         <source>Open the service log file</source>
         <translation>Otevřít soubor protokolu služby</translation>
     </message>
     <message>
-        <location filename="../settings/settingsdialog.cpp" line="1762"/>
+        <location filename="../settings/settingsdialog.cpp" line="1763"/>
         <source>Windows service support is still experimental and mainly intended for experienced users.</source>
         <translation>Podpora služeb systému Windows je stále experimentální a je určena především pro zkušené uživatele.</translation>
     </message>
     <message>
-        <location filename="../settings/settingsdialog.cpp" line="2041"/>
+        <location filename="../settings/settingsdialog.cpp" line="2042"/>
         <source>Do you really want to install the service as &quot;%1&quot;? This name does not contain &quot;syncthing&quot; so this might lead to confusion later on.</source>
         <translation>Opravdu chcete nainstalovat službu jako &quot;%1&quot;? Toto jméno neobsahuje &quot;syncthing&quot;, takže by to mohlo později vést k záměně.</translation>
     </message>
     <message>
-        <location filename="../settings/settingsdialog.cpp" line="2044"/>
+        <location filename="../settings/settingsdialog.cpp" line="2045"/>
         <source>Do you really want to uninstall the service &quot;%1&quot;? This name does not contain &quot;syncthing&quot; so you are probably about to delete the wrong service!</source>
         <translation>Opravdu chcete odinstalovat službu &quot;%1&quot;? Tento název neobsahuje &quot;syncthing&quot;, takže pravděpodobně odstraňujete nesprávnou službu!</translation>
     </message>
     <message>
-        <location filename="../settings/settingsdialog.cpp" line="2064"/>
+        <location filename="../settings/settingsdialog.cpp" line="2065"/>
         <source>Select home directory for Syncthing service</source>
         <translation>Vyberte domovský adresář pro službu Syncthing</translation>
     </message>
     <message>
-        <location filename="../settings/settingsdialog.cpp" line="1780"/>
+        <location filename="../settings/settingsdialog.cpp" line="1781"/>
         <source>Service installed</source>
         <translation>Služba nainstalována</translation>
     </message>
     <message>
-        <location filename="../settings/settingsdialog.cpp" line="1781"/>
+        <location filename="../settings/settingsdialog.cpp" line="1782"/>
         <source>&lt;p&gt;The Syncthing service has been installed successfully.&lt;/p&gt;&lt;p&gt;&lt;b&gt;Security note:&lt;/b&gt; By default, the service runs under the Local System account to access user folders without requiring a password. Since Syncthing is exposed to the network, for enhanced security you can configure the service to run under a specific user account in the Windows Services management console (&lt;em&gt;Properties &amp;rarr; Log On&lt;/em&gt;).&lt;/p&gt;</source>
         <translation>&lt;p&gt;Služba Syncthing byla úspěšně nainstalována.&lt;/p&gt;&lt;p&gt;&lt;b&gt;Poznámka k zabezpečení:&lt;/b&gt; Ve výchozím nastavení služba běží pod účtem Local System, aby mohla přistupovat k uživatelským složkám bez vyžadování hesla. Protože je Syncthing vystaven síti, pro vyšší zabezpečení můžete službu nakonfigurovat tak, aby běžela pod konkrétním uživatelským účtem v konzole Správce služeb systému Windows (&lt;em&gt;Vlastnosti &amp;rarr; Přihlášení&lt;/em&gt;).&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../settings/settingsdialog.cpp" line="1892"/>
+        <location filename="../settings/settingsdialog.cpp" line="1893"/>
         <source>It is not possible to show the start/stop button for the systemd service and the internal launcher at the same time. The systemd service precedes.</source>
         <translation>Není možné zobrazit tlačítko spustit/zastavit pro službu systemd a interní spouštěč současně. Služba systemd má přednost.</translation>
     </message>
     <message>
-        <location filename="../settings/settingsdialog.cpp" line="1898"/>
+        <location filename="../settings/settingsdialog.cpp" line="1899"/>
         <source>It is not possible to consider the systemd service and the internal launcher for reconnects at the same time. The systemd service precedes.</source>
         <translation>Není možné zohlednit službu systemd a interní spouštěč pro opětovné připojení současně. Služba systemd má přednost.</translation>
     </message>
     <message>
-        <location filename="../settings/settingsdialog.cpp" line="1947"/>
+        <location filename="../settings/settingsdialog.cpp" line="1948"/>
         <source>The specified service is unavailable or not installed</source>
         <translation>Zadaná služba není k dispozici nebo není nainstalována</translation>
     </message>
     <message>
-        <location filename="../settings/settingsdialog.cpp" line="1969"/>
+        <location filename="../settings/settingsdialog.cpp" line="1970"/>
         <source>since </source>
         <translation>od </translation>
     </message>
@@ -5380,37 +5385,37 @@ Můžete zkusit vybrat jiný grafický backend v nastavení vzhledu nebo přepno
 <context>
     <name>QtGui::SettingsDialog</name>
     <message>
-        <location filename="../settings/settingsdialog.cpp" line="2283"/>
+        <location filename="../settings/settingsdialog.cpp" line="2284"/>
         <source>Tray</source>
         <translation>Oznamovací oblast</translation>
     </message>
     <message>
-        <location filename="../settings/settingsdialog.cpp" line="2293"/>
+        <location filename="../settings/settingsdialog.cpp" line="2294"/>
         <source>Web view</source>
         <translation>Webové zobrazení</translation>
     </message>
     <message>
-        <location filename="../settings/settingsdialog.cpp" line="2300"/>
+        <location filename="../settings/settingsdialog.cpp" line="2301"/>
         <source>Startup</source>
         <translation>Spouštění</translation>
     </message>
     <message>
-        <location filename="../settings/settingsdialog.cpp" line="2302"/>
+        <location filename="../settings/settingsdialog.cpp" line="2303"/>
         <source>additional tool</source>
         <translation>další nástroj</translation>
     </message>
     <message>
-        <location filename="../settings/settingsdialog.cpp" line="2302"/>
+        <location filename="../settings/settingsdialog.cpp" line="2303"/>
         <source>Extra launcher</source>
         <translation>Dodatečný spouštěč</translation>
     </message>
     <message>
-        <location filename="../settings/settingsdialog.cpp" line="2343"/>
+        <location filename="../settings/settingsdialog.cpp" line="2344"/>
         <source>Settings</source>
         <translation>Nastavení</translation>
     </message>
     <message>
-        <location filename="../settings/settingsdialog.cpp" line="2349"/>
+        <location filename="../settings/settingsdialog.cpp" line="2350"/>
         <source>Start wizard</source>
         <translation>Spustit průvodce</translation>
     </message>
@@ -5772,7 +5777,7 @@ High-density, includes the most important features</source>
 Vysoká hustota, zahrnuje nejdůležitější vlastnosti</translation>
     </message>
     <message>
-        <location filename="../settings/wizard.cpp" line="985"/>
+        <location filename="../settings/wizard.cpp" line="986"/>
         <source>Modern UI
 Provides additional features like adding and editing folders and devices</source>
         <translation>Moderní uživatelské rozhraní
