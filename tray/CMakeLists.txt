@@ -362,13 +362,36 @@ if (ANDROID)
 
     find_package(OpenSSL)
     if (OPENSSL_FOUND)
-        # link the OpenSSL libraries into the build directory so they have the names that the Qt framework expects
-        set(OPENSSL_CRYPTO_LIBRARY_LINK "${CMAKE_CURRENT_BINARY_DIR}/libcrypto_3.so")
-        set(OPENSSL_SSL_LIBRARY_LINK "${CMAKE_CURRENT_BINARY_DIR}/libssl_3.so")
-        file(CREATE_LINK "${OPENSSL_CRYPTO_LIBRARY}" "${OPENSSL_CRYPTO_LIBRARY_LINK}" COPY_ON_ERROR SYMBOLIC)
-        file(CREATE_LINK "${OPENSSL_SSL_LIBRARY}" "${OPENSSL_SSL_LIBRARY_LINK}" COPY_ON_ERROR SYMBOLIC)
+        # determine library suffix expected by Qt's OpenSSL backend on Android (e.g. "_3" or "_4")
+        if (OPENSSL_VERSION VERSION_LESS 3)
+            set(OPENSSL_SUFFIX "_1_1")
+        else ()
+            string(REGEX MATCH "^[0-9]+" OPENSSL_MAJOR_VERSION "${OPENSSL_VERSION}")
+            set(OPENSSL_SUFFIX "_${OPENSSL_MAJOR_VERSION}")
+        endif ()
+
+        # Ensure libraries have the suffixed name expected by Qt on Android (otherwise Qt falls back
+        # to loading /system/lib/libcrypto.so which fails due to linker namespace isolation).
+        # Renaming/symlinking libcrypto does not break libssl's DT_NEEDED reference because QtLoader
+        # loads QT_ANDROID_EXTRA_LIBS in order, so libcrypto is already resident in the namespace
+        # when libssl is loaded.
+        get_filename_component(CRYPTO_NAME "${OPENSSL_CRYPTO_LIBRARY}" NAME)
+        if (CRYPTO_NAME STREQUAL "libcrypto${OPENSSL_SUFFIX}.so")
+            set(OPENSSL_CRYPTO_DEPLOY "${OPENSSL_CRYPTO_LIBRARY}")
+        else ()
+            set(OPENSSL_CRYPTO_DEPLOY "${CMAKE_CURRENT_BINARY_DIR}/libcrypto${OPENSSL_SUFFIX}.so")
+            file(CREATE_LINK "${OPENSSL_CRYPTO_LIBRARY}" "${OPENSSL_CRYPTO_DEPLOY}" COPY_ON_ERROR SYMBOLIC)
+        endif ()
+        get_filename_component(SSL_NAME "${OPENSSL_SSL_LIBRARY}" NAME)
+        if (SSL_NAME STREQUAL "libssl${OPENSSL_SUFFIX}.so")
+            set(OPENSSL_SSL_DEPLOY "${OPENSSL_SSL_LIBRARY}")
+        else ()
+            set(OPENSSL_SSL_DEPLOY "${CMAKE_CURRENT_BINARY_DIR}/libssl${OPENSSL_SUFFIX}.so")
+            file(CREATE_LINK "${OPENSSL_SSL_LIBRARY}" "${OPENSSL_SSL_DEPLOY}" COPY_ON_ERROR SYMBOLIC)
+        endif ()
+
         set_target_properties(${META_TARGET_NAME} PROPERTIES QT_ANDROID_EXTRA_LIBS
-                                                             "${OPENSSL_CRYPTO_LIBRARY_LINK};${OPENSSL_SSL_LIBRARY_LINK}")
+                                                             "${OPENSSL_CRYPTO_DEPLOY};${OPENSSL_SSL_DEPLOY}")
     else ()
         message(WARNING "Unable to find OpenSSL libraries. HTTPS will not be supported.")
     endif ()
