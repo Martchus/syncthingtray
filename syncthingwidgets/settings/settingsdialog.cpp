@@ -662,11 +662,12 @@ QWidget *AppearanceOptionPage::setupWidget()
         ui()->syncthingIconsCheckBox->setEnabled(!traditionalStyleSelected);
         ui()->preferIconsFromThemeCheckBox->setEnabled(traditionalStyleSelected);
     });
-    QObject::connect(rhiBackendComboBox, &QComboBox::currentIndexChanged, formLayout, [this, formLayout, restartHorizontalLayout, restartLabel, restartButton, rhiBackendComboBox] {
-        const auto &appearance = Settings::values().appearance;
-        const auto rhiBackendChanged = static_cast<int>(appearance.initialRhiBackend) != rhiBackendComboBox->currentData().toInt();
-        setFormRowVisible(formLayout, restartHorizontalLayout, restartLabel, restartButton, rhiBackendChanged);
-    });
+    QObject::connect(rhiBackendComboBox, &QComboBox::currentIndexChanged, formLayout,
+        [this, formLayout, restartHorizontalLayout, restartLabel, restartButton, rhiBackendComboBox] {
+            const auto &appearance = Settings::values().appearance;
+            const auto rhiBackendChanged = static_cast<int>(appearance.initialRhiBackend) != rhiBackendComboBox->currentData().toInt();
+            setFormRowVisible(formLayout, restartHorizontalLayout, restartLabel, restartButton, rhiBackendChanged);
+        });
     QObject::connect(restartButton, &QPushButton::clicked, widget, [this] {
         apply();
         Settings::save();

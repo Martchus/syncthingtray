@@ -370,11 +370,10 @@ if (ANDROID)
             set(OPENSSL_SUFFIX "_${OPENSSL_MAJOR_VERSION}")
         endif ()
 
-        # Ensure libraries have the suffixed name expected by Qt on Android (otherwise Qt falls back
-        # to loading /system/lib/libcrypto.so which fails due to linker namespace isolation).
-        # Renaming/symlinking libcrypto does not break libssl's DT_NEEDED reference because QtLoader
-        # loads QT_ANDROID_EXTRA_LIBS in order, so libcrypto is already resident in the namespace
-        # when libssl is loaded.
+        # Ensure libraries have the suffixed name expected by Qt on Android (otherwise Qt falls back to loading
+        # /system/lib/libcrypto.so which fails due to linker namespace isolation). Renaming/symlinking libcrypto does not
+        # break libssl's DT_NEEDED reference because QtLoader loads QT_ANDROID_EXTRA_LIBS in order, so libcrypto is already
+        # resident in the namespace when libssl is loaded.
         get_filename_component(CRYPTO_NAME "${OPENSSL_CRYPTO_LIBRARY}" NAME)
         if (CRYPTO_NAME STREQUAL "libcrypto${OPENSSL_SUFFIX}.so")
             set(OPENSSL_CRYPTO_DEPLOY "${OPENSSL_CRYPTO_LIBRARY}")

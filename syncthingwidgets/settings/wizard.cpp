@@ -982,7 +982,8 @@ UiPreferencesWizardPage::UiPreferencesWizardPage(QWidget *parent)
     auto *const styleLayout = new QVBoxLayout(m_styleGroupBox);
     m_traditionalUiRadioButton = new QRadioButton(tr("Traditional UI\nHigh-density, includes the most important features"), m_styleGroupBox);
     m_traditionalUiRadioButton->setObjectName(QStringLiteral("traditionalUiRadioButton"));
-    m_modernUiRadioButton = new QRadioButton(tr("Modern UI\nProvides additional features like adding and editing folders and devices"), m_styleGroupBox);
+    m_modernUiRadioButton
+        = new QRadioButton(tr("Modern UI\nProvides additional features like adding and editing folders and devices"), m_styleGroupBox);
     m_modernUiRadioButton->setObjectName(QStringLiteral("modernUiRadioButton"));
     styleLayout->addWidget(m_modernUiRadioButton);
     styleLayout->addWidget(m_traditionalUiRadioButton);
