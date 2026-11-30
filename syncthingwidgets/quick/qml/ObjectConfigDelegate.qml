@@ -293,7 +293,6 @@ DelegateChooser {
             id: devicesDelegate
             width: chooser.width
             contentItem: ColumnLayout {
-                width: parent.width
                 RowLayout {
                     Layout.fillWidth: true
                     Label {
