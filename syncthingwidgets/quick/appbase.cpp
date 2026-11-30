@@ -234,8 +234,20 @@ void AppBase::applySyncthingSettings()
     m_syncthingDataDir = m_syncthingConfigDir;
 }
 
+/*!
+ * \brief Handle when Syncthing has been started and logged its GUI URL so we can connect.
+ */
 void AppBase::handleGuiUrlChanged(const QUrl &newUrl)
 {
+    // return early if the new URL is empty; avoid assigning https to an empty URL
+    if (newUrl.isEmpty()) {
+        m_connectionSettingsFromLauncher.syncthingUrl.clear();
+        m_connectionSettingsFromLauncher.localPath.clear();
+        handleReconnectingToLaunched(newUrl);
+        return;
+    }
+
+    // populate m_connectionSettingsFromLauncher for the new URL and the potentially changed Syncthing config
     const auto scheme = newUrl.scheme();
     if (scheme == QLatin1String("unix") && !m_syncthingUnixSocketPath.isEmpty()) {
         // configure HTTP via Unix domain socket (works as of Qt 6.8.0)

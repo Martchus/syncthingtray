@@ -505,7 +505,9 @@ void AppService::handleSyncthingError(QProcess::ProcessError error)
 
 void AppService::handleRunningChanged(bool isRunning)
 {
-    handleReconnectingToLaunched(isRunning ? m_launcher.guiUrl() : QUrl());
+    if (!isRunning) {
+        handleReconnectingToLaunched(QUrl());
+    }
 }
 
 void AppService::handleChangedDevices()

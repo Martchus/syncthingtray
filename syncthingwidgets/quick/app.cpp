@@ -441,18 +441,24 @@ void App::invalidateStatus()
     emit statusChanged();
 }
 
+/*!
+ * \brief Handles when Syncthing is no longer running.
+ * \remarks Syncthing being started is handled exclusively in handleGuiUrlChanged() and not here, hence `!isRunning`.
+ */
 void App::handleRunningChanged(bool isRunning)
 {
-    handleReconnectingToLaunched(isRunning ? m_syncthingGuiUrl : QUrl());
-    if (!m_settingsImport.availableSettings.isEmpty() && !isRunning) {
-        importSettings(m_settingsImport.availableSettings, m_settingsImport.selectedSettings, m_settingsImport.callback);
-    } else if (m_settingsExport.url.has_value() && !isRunning) {
-        exportSettings(m_settingsExport.url.value(), m_settingsExport.callback);
-    } else if (m_homeDirMove.newHomeDir.has_value()) {
-        moveSyncthingHome(m_homeDirMove.newHomeDir.value(), m_homeDirMove.callback);
-    } else if (m_clearingLogfile) {
-        m_clearingLogfile = false;
-        clearLogfile();
+    if (!isRunning) {
+        handleReconnectingToLaunched(QUrl());
+        if (!m_settingsImport.availableSettings.isEmpty()) {
+            importSettings(m_settingsImport.availableSettings, m_settingsImport.selectedSettings, m_settingsImport.callback);
+        } else if (m_settingsExport.url.has_value()) {
+            exportSettings(m_settingsExport.url.value(), m_settingsExport.callback);
+        } else if (m_homeDirMove.newHomeDir.has_value()) {
+            moveSyncthingHome(m_homeDirMove.newHomeDir.value(), m_homeDirMove.callback);
+        } else if (m_clearingLogfile) {
+            m_clearingLogfile = false;
+            clearLogfile();
+        }
     }
 }
 
@@ -546,9 +552,15 @@ void App::handleLauncherStatusBroadcast(const QVariant &status)
     if (hasOnBatteryStatusChanged) {
         emit onBatteryStatusChanged(onBatteryStatus);
     }
-    if (guiUrlChanged || !m_data.connection()->isConnected()) {
+    const auto shouldUpdateGuiUrl = guiUrlChanged || (isRunning && !guiUrl.isEmpty() && !m_data.connection()->isConnected());
+    if (shouldUpdateGuiUrl) {
         qDebug() << "GUI URL changed: " << guiUrl;
         emit syncthingGuiUrlChanged(guiUrl);
+    }
+    if (isRunningChanged || runningStatusChanged) {
+        qDebug() << "Launcher running status has changed: " << runningStatus;
+        emit syncthingRunningChanged(isRunning);
+        emit syncthingRunningStatusChanged(runningStatus);
     }
 }
 
