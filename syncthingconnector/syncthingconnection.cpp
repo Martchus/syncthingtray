@@ -1096,7 +1096,11 @@ bool SyncthingConnection::loadSelfSignedCertificate(const QUrl &url)
 #endif
     }
     // add exception
+#if QT_VERSION >= QT_VERSION_CHECK(6, 10, 0)
+    const auto certs = QSslCertificate::fromFile(certPath);
+#else
     const auto certs = QSslCertificate::fromPath(certPath);
+#endif
     if (certs.isEmpty() || certs.at(0).isNull()) {
         if (m_loggingFlags && SyncthingConnectionLoggingFlags::CertLoading) {
             SYNCTHINGCONNECTION_LOG("Unable to load self-signed certificate.");
