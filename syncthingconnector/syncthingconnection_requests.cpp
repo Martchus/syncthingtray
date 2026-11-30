@@ -312,7 +312,7 @@ void SyncthingConnection::handleRedirection(const QUrl &url)
 #endif
     }
 #ifndef QT_NO_SSL
-    if (m_expectedSslErrors.isEmpty() && url.scheme().endsWith(QChar('s'))) {
+    if (m_expectedSslErrors.isEmpty() && Data::needsSslCertificate(url)) {
         loadSelfSignedCertificate(url);
     }
 #endif

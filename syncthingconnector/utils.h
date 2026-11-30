@@ -54,6 +54,16 @@ inline bool isLocal(const QUrl &url)
     return scheme.startsWith(QLatin1String("unix+")) || scheme.startsWith(QLatin1String("local+"));
 }
 
+#ifndef QT_NO_SSL
+/*!
+ * \brief Returns whether an SSL certificate is needed for the specified \a url.
+ */
+inline bool needsSslCertificate(const QUrl &url)
+{
+    return url.scheme().endsWith(QChar('s'));
+}
+#endif
+
 template <typename IntType = quint64, Traits::EnableIf<std::is_integral<IntType>> * = nullptr>
 inline IntType jsonValueToInt(const QJsonValue &value, double defaultValue = 0.0)
 {

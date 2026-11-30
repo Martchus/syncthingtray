@@ -1061,7 +1061,7 @@ bool SyncthingConnection::loadSelfSignedCertificate(const QUrl &url)
 
     // not required when not using secure connection
     const auto syncthingUrl = url.isEmpty() ? m_syncthingUrl : url;
-    if (!syncthingUrl.scheme().endsWith(QChar('s'))) {
+    if (!Data::needsSslCertificate(syncthingUrl)) {
         if (m_loggingFlags && SyncthingConnectionLoggingFlags::CertLoading) {
             SYNCTHINGCONNECTION_LOG("Not loading self-signed certificate as URL scheme doesn't end with 's'.");
         }
