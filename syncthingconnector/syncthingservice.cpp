@@ -547,7 +547,7 @@ protected:
         auto notify = SERVICE_NOTIFYW{};
         notify.dwVersion = SERVICE_NOTIFY_STATUS_CHANGE;
         notify.pContext = &ctx;
-        notify.pfnNotifyCallback = [](PVOID param) {
+        notify.pfnNotifyCallback = [](PVOID param) CALLBACK {
             auto *const n = static_cast<SERVICE_NOTIFYW *>(param);
             if (!n || !n->pContext) {
                 return;
