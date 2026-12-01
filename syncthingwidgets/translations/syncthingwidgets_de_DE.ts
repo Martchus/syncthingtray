@@ -6671,7 +6671,7 @@ Dieser Dialog schließt sich automatisch, wenn der Prozess beendet wird.</transl
         <source>Traditional UI
 High-density, includes the most important features</source>
         <translation>Traditionelle Benutzeroberfläche
-Hohe Dichte, beinhaltet die wichtigsten Funktionen</translation>
+Kompakt, beinhaltet die wichtigsten Funktionen</translation>
     </message>
     <message>
         <location filename="../settings/wizard.cpp" line="986"/>
