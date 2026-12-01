@@ -360,7 +360,8 @@ void ConnectionTests::testErrorCases()
         syncthingAvailable = true;
 
         // check API key error
-        if (errorMessage.contains(QStringLiteral("nobody:supersecret@")) && errorMessage.endsWith(QStringLiteral("server replied: Forbidden"))) {
+        if ((errorMessage.contains(QStringLiteral("nobody@")) || errorMessage.contains(QStringLiteral("nobody:supersecret@")))
+            && errorMessage.endsWith(QStringLiteral("server replied: Forbidden"))) {
             if (errorMessage.startsWith(QStringLiteral("Unable to request Syncthing status: "))) {
                 apiKeyErrorStatus = true;
                 return;
