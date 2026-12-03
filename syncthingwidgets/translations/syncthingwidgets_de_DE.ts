@@ -3627,300 +3627,300 @@
         <translation type="vanished">Eine andere Änderung ist noch im Gange.</translation>
     </message>
     <message>
-        <location filename="../quick/app.cpp" line="675"/>
+        <location filename="../quick/app.cpp" line="687"/>
         <source>Unable to minimize app.</source>
         <translation>Die App kann nicht minimiert werden.</translation>
     </message>
     <message>
-        <location filename="../quick/app.cpp" line="706"/>
+        <location filename="../quick/app.cpp" line="718"/>
         <source>Unable to save settings: </source>
         <translation>Einstellungen konnten nicht gespeichert werden: </translation>
     </message>
     <message>
-        <location filename="../quick/app.cpp" line="773"/>
+        <location filename="../quick/app.cpp" line="785"/>
         <source>App settings saved</source>
         <translation>App-Einstellungen gespeichert</translation>
     </message>
     <message>
-        <location filename="../quick/app.cpp" line="799"/>
+        <location filename="../quick/app.cpp" line="811"/>
         <source>No logfile present anyway</source>
         <translation>Keine Log-Datei vorhanden</translation>
     </message>
     <message>
-        <location filename="../quick/app.cpp" line="805"/>
+        <location filename="../quick/app.cpp" line="817"/>
         <source>Waiting for backend to terminate before clearing logs …</source>
         <translation>Warte bis sich Backend beendet hat, bevor Logs gelöscht werden …</translation>
     </message>
     <message>
-        <location filename="../quick/app.cpp" line="814"/>
+        <location filename="../quick/app.cpp" line="826"/>
         <source>Persistent logging disabled and logfile removed</source>
         <translation>Persistentes Logging ist deaktiviert und die Log-Datei gelöscht</translation>
     </message>
     <message>
-        <location filename="../quick/app.cpp" line="816"/>
+        <location filename="../quick/app.cpp" line="828"/>
         <source>Unable to remove logfile</source>
         <translation>Log-Datei kann nicht gelöscht werden</translation>
     </message>
     <message>
-        <location filename="../quick/app.cpp" line="836"/>
+        <location filename="../quick/app.cpp" line="848"/>
         <source>Flush triggered</source>
         <translation>Schreibe Logs auf Speichermedium …</translation>
     </message>
     <message>
-        <location filename="../quick/app.cpp" line="859"/>
+        <location filename="../quick/app.cpp" line="871"/>
         <source>Another import/export still pending</source>
         <translation>Anderer Vorgang ist noch im Gange</translation>
     </message>
     <message>
-        <location filename="../quick/app.cpp" line="899"/>
+        <location filename="../quick/app.cpp" line="911"/>
         <source>Settings directory was not located.</source>
         <translation>Einstellungsverzeichnis wurde nicht gefunden.</translation>
     </message>
     <message>
-        <location filename="../quick/app.cpp" line="919"/>
+        <location filename="../quick/app.cpp" line="931"/>
         <source>Unable to extract archive: %1</source>
         <translation>Konnte Archiv nicht extrahieren: %1</translation>
     </message>
     <message>
-        <location filename="../quick/app.cpp" line="924"/>
+        <location filename="../quick/app.cpp" line="936"/>
         <source>Unable to create temp dir: %1</source>
         <translation>Konnte temp. Verz. nicht erstellen: %1</translation>
     </message>
     <message>
-        <location filename="../quick/app.cpp" line="928"/>
+        <location filename="../quick/app.cpp" line="940"/>
         <source>archiving is only supported on Android.</source>
         <translation>Archivieren wird nur unter Android unterstützt.</translation>
     </message>
     <message>
-        <location filename="../quick/app.cpp" line="952"/>
+        <location filename="../quick/app.cpp" line="964"/>
         <source>The Syncthing home directory under &quot;%1&quot; is empty.</source>
         <translation>Das Syncthing-Home-Verzeichnis unter &quot;%1&quot; ist leer.</translation>
     </message>
     <message>
-        <location filename="../quick/app.cpp" line="965"/>
+        <location filename="../quick/app.cpp" line="977"/>
         <source>No Syncthing configuration file found under &quot;%1&quot;.</source>
         <translation>Die Syncthing-Konfiguration konnte nicht unter &quot;%1&quot; gefunden werden.</translation>
     </message>
     <message>
-        <location filename="../quick/app.cpp" line="1053"/>
+        <location filename="../quick/app.cpp" line="1065"/>
         <source>Triggered re-connect with Syncthing backend</source>
         <translation>Neuer Verbindungsaufbau mit dem Syncthing-Backend gestartet</translation>
     </message>
     <message>
-        <location filename="../quick/app.cpp" line="1073"/>
+        <location filename="../quick/app.cpp" line="1085"/>
         <source>Unable to import settings: settings directory was not located.</source>
         <translation>Einstellungen konnten nicht importiert werden: das Einstellungsverzeichnis wurde nicht gefunden.</translation>
     </message>
     <message>
-        <location filename="../quick/app.cpp" line="1080"/>
+        <location filename="../quick/app.cpp" line="1092"/>
         <source>Waiting for backend to terminate before importing settings …</source>
         <translation>Warte vor dem Import bis sich Backend beendet hat …</translation>
     </message>
     <message>
-        <location filename="../quick/app.cpp" line="1124"/>
+        <location filename="../quick/app.cpp" line="1136"/>
         <source>Imported app config from &quot;%1&quot;.</source>
         <translation>App-Einstellungen aus &quot;%1&quot; importiert.</translation>
     </message>
     <message>
-        <location filename="../quick/app.cpp" line="1137"/>
+        <location filename="../quick/app.cpp" line="1149"/>
         <source>Imported Syncthing config and database from &quot;%1&quot;.</source>
         <translation>Syncthing-Konfiguration und -Datenbank aus &quot;%1&quot; importiert.</translation>
     </message>
     <message>
-        <location filename="../quick/app.cpp" line="1155"/>
+        <location filename="../quick/app.cpp" line="1167"/>
         <source>Unable to find folders/devices in current Syncthing config.</source>
         <translation>Kann Ordner/Geräte in der aktuellen Syncthing-Konfiguration nicht finden.</translation>
     </message>
     <message>
-        <location filename="../quick/app.cpp" line="1171"/>
+        <location filename="../quick/app.cpp" line="1183"/>
         <source>Merging %1 folders and %2 devices</source>
         <translation>Importiere %1 Ordner und %2 Gerät(e)</translation>
     </message>
     <message>
-        <location filename="../quick/app.cpp" line="1173"/>
+        <location filename="../quick/app.cpp" line="1185"/>
         <source>Unable to import folders/devices.</source>
         <translation>Kann Ordner/Geräte nicht importieren</translation>
     </message>
     <message>
-        <location filename="../quick/app.cpp" line="1182"/>
+        <location filename="../quick/app.cpp" line="1194"/>
         <source>Unable to remove temp dir: %1</source>
         <translation>Kann temp. Verz. nicht löschen: %1</translation>
     </message>
     <message>
-        <location filename="../quick/app.cpp" line="1188"/>
+        <location filename="../quick/app.cpp" line="1200"/>
         <source>Nothing has been imported.</source>
         <translation>Es wurde nichts importiert.</translation>
     </message>
     <message>
-        <location filename="../quick/app.cpp" line="1198"/>
+        <location filename="../quick/app.cpp" line="1210"/>
         <source>Unable to import settings: %1</source>
         <translation>Konnte Einstellungen nicht importieren: %1</translation>
     </message>
     <message>
-        <location filename="../quick/app.cpp" line="1243"/>
+        <location filename="../quick/app.cpp" line="1255"/>
         <source>Waiting for backend to terminate before exporting settings …</source>
         <translation>Warte vor dem Export bis sich Backend beendet hat …</translation>
     </message>
     <message>
-        <location filename="../quick/app.cpp" line="1259"/>
+        <location filename="../quick/app.cpp" line="1271"/>
         <source>settings directory was not located.</source>
         <translation>Einstellungsverzeichnis wurde nicht gefunden.</translation>
     </message>
     <message>
-        <location filename="../quick/app.cpp" line="1265"/>
+        <location filename="../quick/app.cpp" line="1277"/>
         <source>no destination or file or directory specified/configured.</source>
         <translation>kein Ziel angegeben/konfiguriert.</translation>
     </message>
     <message>
-        <location filename="../quick/app.cpp" line="1277"/>
+        <location filename="../quick/app.cpp" line="1289"/>
         <source>Settings have been archived to &quot;%1&quot;.</source>
         <translation>Einstellungen wurden unter &quot;%1&quot; archiviert.</translation>
     </message>
     <message>
-        <location filename="../quick/app.cpp" line="1279"/>
+        <location filename="../quick/app.cpp" line="1291"/>
         <source>Archiving is only supported on Android.</source>
         <translation>Archivieren wird nur unter Android unterstützt.</translation>
     </message>
     <message>
-        <location filename="../quick/app.cpp" line="1285"/>
+        <location filename="../quick/app.cpp" line="1297"/>
         <source>unable to create export directory under &quot;%1&quot;</source>
         <translation>kann Export-Verzeichnis unter &quot;%1&quot; nicht erstellen</translation>
     </message>
     <message>
-        <location filename="../quick/app.cpp" line="1298"/>
+        <location filename="../quick/app.cpp" line="1310"/>
         <source>Settings have been exported to &quot;%1&quot;.</source>
         <translation>Einstellungen wurden nach &quot;%1&quot; exportiert.</translation>
     </message>
     <message>
-        <location filename="../quick/app.cpp" line="1305"/>
+        <location filename="../quick/app.cpp" line="1317"/>
         <source>Unable to export settings: %1</source>
         <translation>Konnte Einstellungen nicht exportieren: %1</translation>
     </message>
     <message>
-        <location filename="../quick/app.cpp" line="1367"/>
+        <location filename="../quick/app.cpp" line="1379"/>
         <source>Default directory</source>
         <translation>Standardverzeichnis</translation>
     </message>
     <message>
-        <location filename="../quick/app.cpp" line="1383"/>
+        <location filename="../quick/app.cpp" line="1395"/>
         <source>External storage %1</source>
         <translation>Externer Speicher %1</translation>
     </message>
     <message>
-        <location filename="../quick/app.cpp" line="1392"/>
+        <location filename="../quick/app.cpp" line="1404"/>
         <source>Current home directory</source>
         <translation>Aktuelles Home-Verzeichnis</translation>
     </message>
     <message>
-        <location filename="../quick/app.cpp" line="1422"/>
+        <location filename="../quick/app.cpp" line="1434"/>
         <source>Unable to move Syncthing home: settings directory was not located.</source>
         <translation>Das Home-Verzeichnis konnten nicht verschoben werden: das Einstellungsverzeichnis wurde nicht gefunden.</translation>
     </message>
     <message>
-        <location filename="../quick/app.cpp" line="1428"/>
+        <location filename="../quick/app.cpp" line="1440"/>
         <source>Waiting for backend to terminate before moving home …</source>
         <translation>Warte vor dem Verschieben bis sich Backend beendet hat …</translation>
     </message>
     <message>
-        <location filename="../quick/app.cpp" line="1451"/>
+        <location filename="../quick/app.cpp" line="1463"/>
         <source>Home directory stays the same.</source>
         <translation>Das Home-Verzeichnis hat sich nicht geändert.</translation>
     </message>
     <message>
-        <location filename="../quick/app.cpp" line="1462"/>
+        <location filename="../quick/app.cpp" line="1474"/>
         <source>Cleaned up new home directory &quot;%1&quot;.</source>
         <translation>Neues Home-Verzeichnis &quot;%1&quot; wurde bereinigt.</translation>
     </message>
     <message>
-        <location filename="../quick/app.cpp" line="1468"/>
+        <location filename="../quick/app.cpp" line="1480"/>
         <source>Copied data from previous home directory &quot;%1&quot; to new one.</source>
         <translation>Daten vom vorherigen Home-Verz. &quot;%1&quot; wurden in neues Home-Verz. kopiert.</translation>
     </message>
     <message>
-        <location filename="../quick/app.cpp" line="1471"/>
+        <location filename="../quick/app.cpp" line="1483"/>
         <source>Cleaned up previous home directory.</source>
         <translation>Vorheriges Home-Verz. wurde bereinigt.</translation>
     </message>
     <message>
-        <location filename="../quick/app.cpp" line="1474"/>
+        <location filename="../quick/app.cpp" line="1486"/>
         <source>Configured &quot;%1&quot; as new/empty Syncthing home.</source>
         <translation>&quot;%1&quot; wurde als neues/leeres Home-Verz. konfiguriert.</translation>
     </message>
     <message>
-        <location filename="../quick/app.cpp" line="1476"/>
+        <location filename="../quick/app.cpp" line="1488"/>
         <source>Configured &quot;%1&quot; as Syncthing home.</source>
         <translation>&quot;%1&quot; wurde als Home-Verz. konfiguriert.</translation>
     </message>
     <message>
-        <location filename="../quick/app.cpp" line="1480"/>
+        <location filename="../quick/app.cpp" line="1492"/>
         <source>Unable to move home directory: %1</source>
         <translation>Konnte das Home-Verz. nicht verschieben: %1</translation>
     </message>
     <message>
-        <location filename="../quick/app.cpp" line="1518"/>
-        <location filename="../misc/syncthingmodels.cpp" line="365"/>
+        <location filename="../quick/app.cpp" line="1530"/>
+        <location filename="../misc/syncthingmodels.cpp" line="366"/>
         <source>Debugging needs to be enabled under advanced GUI settings first.</source>
         <translation>&quot;Debugging&quot; muss erst in den erweiterten GUI-Einstellungen aktiviert werden.</translation>
     </message>
     <message>
-        <location filename="../quick/app.cpp" line="1525"/>
-        <location filename="../misc/syncthingmodels.cpp" line="370"/>
+        <location filename="../quick/app.cpp" line="1537"/>
+        <location filename="../misc/syncthingmodels.cpp" line="371"/>
         <source>No destination or file or directory specified/configured.</source>
         <translation>Kein Ziel ausgewählt/konfiguriert.</translation>
     </message>
     <message>
-        <location filename="../misc/syncthingmodels.cpp" line="393"/>
+        <location filename="../misc/syncthingmodels.cpp" line="394"/>
         <source>Unable to open output file under &quot;%1&quot;: %2</source>
         <translation>Konnte Ausgabedatei nicht unter &quot;%1&quot; öffnen: %2</translation>
     </message>
     <message>
-        <location filename="../misc/syncthingmodels.cpp" line="411"/>
+        <location filename="../misc/syncthingmodels.cpp" line="412"/>
         <source>Unable to write bundle: %1</source>
         <translation>Konnte Support-Bundle nicht speichern: %1</translation>
     </message>
     <message>
-        <location filename="../misc/syncthingmodels.cpp" line="414"/>
+        <location filename="../misc/syncthingmodels.cpp" line="415"/>
         <source>Unable to download bundle: %1</source>
         <translation>Konnte Support-Bundle nicht laden: %1</translation>
     </message>
     <message>
-        <location filename="../quick/app.cpp" line="1535"/>
-        <location filename="../misc/syncthingmodels.cpp" line="376"/>
+        <location filename="../quick/app.cpp" line="1547"/>
+        <location filename="../misc/syncthingmodels.cpp" line="377"/>
         <source>Support bundle saved</source>
         <translation>Support-Bundle wurde erstellt</translation>
     </message>
     <message>
-        <location filename="../quick/app.cpp" line="1565"/>
+        <location filename="../quick/app.cpp" line="1577"/>
         <source>Removed old database directory.</source>
         <translation>Altes Datenbankverzeichnis wurde gelöscht.</translation>
     </message>
     <message>
-        <location filename="../quick/app.cpp" line="1567"/>
+        <location filename="../quick/app.cpp" line="1579"/>
         <source>Unable to remove old database directory.</source>
         <translation>Konnte altes Datenbankverzeichnis nicht löschen.</translation>
     </message>
     <message>
-        <location filename="../quick/app.cpp" line="1582"/>
+        <location filename="../quick/app.cpp" line="1594"/>
         <source>Unable to remove all support bundles.</source>
         <translation>Nicht alle Support-Bundles konnten gelöscht werden.</translation>
     </message>
     <message>
-        <location filename="../quick/app.cpp" line="1586"/>
+        <location filename="../quick/app.cpp" line="1598"/>
         <source>Support bundles have been removed.</source>
         <translation>Support-Bundles wurden gelöscht.</translation>
     </message>
     <message>
-        <location filename="../quick/app.cpp" line="1602"/>
+        <location filename="../quick/app.cpp" line="1614"/>
         <source>Unable to remove leftovers from import under &quot;%1&quot;.</source>
         <translation>Konnte temporäre Dateien vom Import unter &quot;%1&quot; nicht löschen.</translation>
     </message>
     <message>
-        <location filename="../quick/app.cpp" line="1607"/>
+        <location filename="../quick/app.cpp" line="1619"/>
         <source>Removed leftovers from import.</source>
         <translation>Temporäre Dateien vom Import wurden gelöscht.</translation>
     </message>
     <message>
-        <location filename="../quick/app.cpp" line="1612"/>
+        <location filename="../quick/app.cpp" line="1624"/>
         <source>There was nothing to clean up.</source>
         <translation>Es wurde nichts zum Bereinigen gefunden.</translation>
     </message>
@@ -4023,38 +4023,38 @@
 </translation>
     </message>
     <message>
-        <location filename="../quick/appservice.cpp" line="611"/>
+        <location filename="../quick/appservice.cpp" line="613"/>
         <source>Syncthing error/notification</source>
         <translation>Syncthing Fehler/Benachrichtigung</translation>
     </message>
     <message>
-        <location filename="../quick/appservice.cpp" line="611"/>
+        <location filename="../quick/appservice.cpp" line="613"/>
         <source>%1 Syncthing errors/notifications</source>
         <translation>%1 Syncthing Fehler/Benachrichtigungen</translation>
     </message>
     <message>
-        <location filename="../quick/appservice.cpp" line="612"/>
-        <location filename="../quick/appservice.cpp" line="640"/>
+        <location filename="../quick/appservice.cpp" line="614"/>
+        <location filename="../quick/appservice.cpp" line="642"/>
         <source>Most recent: </source>
         <translation>Letzte: </translation>
     </message>
     <message>
-        <location filename="../quick/appservice.cpp" line="639"/>
+        <location filename="../quick/appservice.cpp" line="641"/>
         <source>Syncthing API error</source>
         <translation>Syncthing-API-Fehler</translation>
     </message>
     <message>
-        <location filename="../quick/appservice.cpp" line="639"/>
+        <location filename="../quick/appservice.cpp" line="641"/>
         <source>%1 Syncthing API errors</source>
         <translation>%1 Syncthing-API-Fehler</translation>
     </message>
     <message>
-        <location filename="../quick/appservice.cpp" line="654"/>
+        <location filename="../quick/appservice.cpp" line="656"/>
         <source>Syncthing device wants to connect</source>
         <translation>Syncthing-Gerät will sich verbinden</translation>
     </message>
     <message>
-        <location filename="../quick/appservice.cpp" line="668"/>
+        <location filename="../quick/appservice.cpp" line="670"/>
         <source>Syncthing device wants to share folder</source>
         <translation>Syncthing-Gerät will einen Ordner teilen</translation>
     </message>
@@ -6455,63 +6455,63 @@ Dieser Dialog schließt sich automatisch, wenn der Prozess beendet wird.</transl
 <context>
     <name>QtGui::SyncthingModels</name>
     <message>
-        <location filename="../misc/syncthingmodels.cpp" line="93"/>
+        <location filename="../misc/syncthingmodels.cpp" line="94"/>
         <source>Triggered override of &quot;%1&quot;</source>
         <translation>&quot;%1&quot; wird überschrieben</translation>
     </message>
     <message>
-        <location filename="../misc/syncthingmodels.cpp" line="95"/>
+        <location filename="../misc/syncthingmodels.cpp" line="96"/>
         <source>Triggered revert of &quot;%1&quot;</source>
         <translation>&quot;%1&quot; wird zurückgesetzt</translation>
     </message>
     <message>
-        <location filename="../misc/syncthingmodels.cpp" line="118"/>
-        <location filename="../misc/syncthingmodels.cpp" line="126"/>
+        <location filename="../misc/syncthingmodels.cpp" line="119"/>
+        <location filename="../misc/syncthingmodels.cpp" line="127"/>
         <source>Unable to open &quot;%1&quot;</source>
         <translation>Kann &quot;%1&quot; nicht öffnen</translation>
     </message>
     <message>
-        <location filename="../misc/syncthingmodels.cpp" line="197"/>
+        <location filename="../misc/syncthingmodels.cpp" line="198"/>
         <source>Unable to find configuration file of local Syncthing instance under its default location.</source>
         <translation>Die Konfigurationsdatei der lokalen Syncthing-Instanz konnte am Standardspeicherort nicht gefunden werden.</translation>
     </message>
     <message>
-        <location filename="../misc/syncthingmodels.cpp" line="215"/>
+        <location filename="../misc/syncthingmodels.cpp" line="216"/>
         <source>Scanning is not supported.</source>
         <translation>Scannen wird nicht unterstützt.</translation>
     </message>
     <message>
-        <location filename="../misc/syncthingmodels.cpp" line="141"/>
+        <location filename="../misc/syncthingmodels.cpp" line="142"/>
         <source>Copied value</source>
         <translation>Wert kopiert</translation>
     </message>
     <message>
-        <location filename="../misc/syncthingmodels.cpp" line="145"/>
+        <location filename="../misc/syncthingmodels.cpp" line="146"/>
         <source>Unable to copy value</source>
         <translation>Wert konnte nicht kopiert werden</translation>
     </message>
     <message>
-        <location filename="../misc/syncthingmodels.cpp" line="153"/>
+        <location filename="../misc/syncthingmodels.cpp" line="154"/>
         <source>Unable to copy &quot;%1&quot;</source>
         <translation>&quot;%1&quot; konnte nicht kopiert werden</translation>
     </message>
     <message>
-        <location filename="../misc/syncthingmodels.cpp" line="258"/>
+        <location filename="../misc/syncthingmodels.cpp" line="259"/>
         <source>Unable to load ignore patterns: </source>
         <translation>Konnte Ignoriermuster nicht laden: </translation>
     </message>
     <message>
-        <location filename="../misc/syncthingmodels.cpp" line="274"/>
+        <location filename="../misc/syncthingmodels.cpp" line="275"/>
         <source>Unable to save ignore patterns: </source>
         <translation>Konnte Ignoriermuster nicht speichern: </translation>
     </message>
     <message>
-        <location filename="../misc/syncthingmodels.cpp" line="347"/>
+        <location filename="../misc/syncthingmodels.cpp" line="348"/>
         <source>Unable to resolve URL &quot;%1&quot;.</source>
         <translation>Konnte URL &quot;%1&quot; nicht auflösen: </translation>
     </message>
     <message>
-        <location filename="../misc/syncthingmodels.cpp" line="441"/>
+        <location filename="../misc/syncthingmodels.cpp" line="442"/>
         <source>Another config change is still pending.</source>
         <translation>Eine andere Änderung ist noch im Gange.</translation>
     </message>
@@ -7876,31 +7876,36 @@ Dies kann durch eine Inkompatibilität des Grafiktreibers verursacht werden. Du 
     </message>
     <message>
         <location filename="../quick/qml/StatisticsPage.qml" line="34"/>
+        <source>SSL provider for connecting to Syncthing backend</source>
+        <translation>SSL-Anbieter für die Verbindung zum Syncthing-Backend</translation>
+    </message>
+    <message>
+        <location filename="../quick/qml/StatisticsPage.qml" line="35"/>
         <source>CPU threads of system</source>
         <translation>CPU-Threads des Systems</translation>
     </message>
     <message>
-        <location filename="../quick/qml/StatisticsPage.qml" line="35"/>
+        <location filename="../quick/qml/StatisticsPage.qml" line="36"/>
         <source>Memory size of system</source>
         <translation>RAM des Systems</translation>
     </message>
     <message>
-        <location filename="../quick/qml/StatisticsPage.qml" line="36"/>
+        <location filename="../quick/qml/StatisticsPage.qml" line="37"/>
         <source>Number of Syncthing devices</source>
         <translation>Zahl der Syncthing-Geräte</translation>
     </message>
     <message>
-        <location filename="../quick/qml/StatisticsPage.qml" line="37"/>
+        <location filename="../quick/qml/StatisticsPage.qml" line="38"/>
         <source>Number of Syncthing folders</source>
         <translation>Zahl der Syncthing-Ordner</translation>
     </message>
     <message>
-        <location filename="../quick/qml/StatisticsPage.qml" line="38"/>
+        <location filename="../quick/qml/StatisticsPage.qml" line="39"/>
         <source>Number of files managed by Syncthing</source>
         <translation>Zahl der Daten die von Syncthing verwaltet werden</translation>
     </message>
     <message>
-        <location filename="../quick/qml/StatisticsPage.qml" line="39"/>
+        <location filename="../quick/qml/StatisticsPage.qml" line="40"/>
         <source>Size of files managed by Syncthing</source>
         <translation>Größe der Daten die von Syncthing verwaltet werden</translation>
     </message>

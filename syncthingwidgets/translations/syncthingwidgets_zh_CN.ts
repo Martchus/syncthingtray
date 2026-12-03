@@ -3083,300 +3083,300 @@
         <translation>正在保存配置 …</translation>
     </message>
     <message>
-        <location filename="../quick/app.cpp" line="675"/>
+        <location filename="../quick/app.cpp" line="687"/>
         <source>Unable to minimize app.</source>
         <translation>无法最小化应用程序。</translation>
     </message>
     <message>
-        <location filename="../quick/app.cpp" line="706"/>
+        <location filename="../quick/app.cpp" line="718"/>
         <source>Unable to save settings: </source>
         <translation>无法保存设置： </translation>
     </message>
     <message>
-        <location filename="../quick/app.cpp" line="773"/>
+        <location filename="../quick/app.cpp" line="785"/>
         <source>App settings saved</source>
         <translation>应用程序设置已保存</translation>
     </message>
     <message>
-        <location filename="../quick/app.cpp" line="799"/>
+        <location filename="../quick/app.cpp" line="811"/>
         <source>No logfile present anyway</source>
         <translation>目前没有日志文件</translation>
     </message>
     <message>
-        <location filename="../quick/app.cpp" line="805"/>
+        <location filename="../quick/app.cpp" line="817"/>
         <source>Waiting for backend to terminate before clearing logs …</source>
         <translation>正在等待后台终止，然后再清除日志 …</translation>
     </message>
     <message>
-        <location filename="../quick/app.cpp" line="814"/>
+        <location filename="../quick/app.cpp" line="826"/>
         <source>Persistent logging disabled and logfile removed</source>
         <translation>已禁用持久日志记录并删除日志文件</translation>
     </message>
     <message>
-        <location filename="../quick/app.cpp" line="816"/>
+        <location filename="../quick/app.cpp" line="828"/>
         <source>Unable to remove logfile</source>
         <translation>无法删除日志文件</translation>
     </message>
     <message>
-        <location filename="../quick/app.cpp" line="836"/>
+        <location filename="../quick/app.cpp" line="848"/>
         <source>Flush triggered</source>
         <translation>已触发刷新</translation>
     </message>
     <message>
-        <location filename="../quick/app.cpp" line="859"/>
+        <location filename="../quick/app.cpp" line="871"/>
         <source>Another import/export still pending</source>
         <translation>另一个导入/导出仍在等待</translation>
     </message>
     <message>
-        <location filename="../quick/app.cpp" line="899"/>
+        <location filename="../quick/app.cpp" line="911"/>
         <source>Settings directory was not located.</source>
         <translation>设置目录未找到。</translation>
     </message>
     <message>
-        <location filename="../quick/app.cpp" line="919"/>
+        <location filename="../quick/app.cpp" line="931"/>
         <source>Unable to extract archive: %1</source>
         <translation>无法提取存档：%1</translation>
     </message>
     <message>
-        <location filename="../quick/app.cpp" line="924"/>
+        <location filename="../quick/app.cpp" line="936"/>
         <source>Unable to create temp dir: %1</source>
         <translation>无法创建临时目录：%1</translation>
     </message>
     <message>
-        <location filename="../quick/app.cpp" line="928"/>
+        <location filename="../quick/app.cpp" line="940"/>
         <source>archiving is only supported on Android.</source>
         <translation>归档仅在 Android 上受支持。</translation>
     </message>
     <message>
-        <location filename="../quick/app.cpp" line="952"/>
+        <location filename="../quick/app.cpp" line="964"/>
         <source>The Syncthing home directory under &quot;%1&quot; is empty.</source>
         <translation>“%1” 下的 Syncthing 主目录为空。</translation>
     </message>
     <message>
-        <location filename="../quick/app.cpp" line="965"/>
+        <location filename="../quick/app.cpp" line="977"/>
         <source>No Syncthing configuration file found under &quot;%1&quot;.</source>
         <translation>在 “%1” 下找不到 Syncthing 配置文件。</translation>
     </message>
     <message>
-        <location filename="../quick/app.cpp" line="1053"/>
+        <location filename="../quick/app.cpp" line="1065"/>
         <source>Triggered re-connect with Syncthing backend</source>
         <translation>已触发与 Syncthing 后端的重新连接</translation>
     </message>
     <message>
-        <location filename="../quick/app.cpp" line="1073"/>
+        <location filename="../quick/app.cpp" line="1085"/>
         <source>Unable to import settings: settings directory was not located.</source>
         <translation>无法导入设置：未找到设置目录。</translation>
     </message>
     <message>
-        <location filename="../quick/app.cpp" line="1080"/>
+        <location filename="../quick/app.cpp" line="1092"/>
         <source>Waiting for backend to terminate before importing settings …</source>
         <translation>正在等待后台终止，然后再导入设置 …</translation>
     </message>
     <message>
-        <location filename="../quick/app.cpp" line="1124"/>
+        <location filename="../quick/app.cpp" line="1136"/>
         <source>Imported app config from &quot;%1&quot;.</source>
         <translation>从 “%1” 导入应用程序配置。</translation>
     </message>
     <message>
-        <location filename="../quick/app.cpp" line="1137"/>
+        <location filename="../quick/app.cpp" line="1149"/>
         <source>Imported Syncthing config and database from &quot;%1&quot;.</source>
         <translation>从 “%1” 导入了 Syncthing 配置和数据库。</translation>
     </message>
     <message>
-        <location filename="../quick/app.cpp" line="1155"/>
+        <location filename="../quick/app.cpp" line="1167"/>
         <source>Unable to find folders/devices in current Syncthing config.</source>
         <translation>在当前 Syncthing 配置中找不到文件夹/设备。</translation>
     </message>
     <message>
-        <location filename="../quick/app.cpp" line="1171"/>
+        <location filename="../quick/app.cpp" line="1183"/>
         <source>Merging %1 folders and %2 devices</source>
         <translation>合并 %1 个文件夹和 %2 个设备</translation>
     </message>
     <message>
-        <location filename="../quick/app.cpp" line="1173"/>
+        <location filename="../quick/app.cpp" line="1185"/>
         <source>Unable to import folders/devices.</source>
         <translation>无法导入文件夹/设备。</translation>
     </message>
     <message>
-        <location filename="../quick/app.cpp" line="1182"/>
+        <location filename="../quick/app.cpp" line="1194"/>
         <source>Unable to remove temp dir: %1</source>
         <translation>无法删除临时目录：%1</translation>
     </message>
     <message>
-        <location filename="../quick/app.cpp" line="1188"/>
+        <location filename="../quick/app.cpp" line="1200"/>
         <source>Nothing has been imported.</source>
         <translation>未导入任何内容。</translation>
     </message>
     <message>
-        <location filename="../quick/app.cpp" line="1198"/>
+        <location filename="../quick/app.cpp" line="1210"/>
         <source>Unable to import settings: %1</source>
         <translation>无法导入设置：%1</translation>
     </message>
     <message>
-        <location filename="../quick/app.cpp" line="1243"/>
+        <location filename="../quick/app.cpp" line="1255"/>
         <source>Waiting for backend to terminate before exporting settings …</source>
         <translation>正在等待后台终止，然后再导出设置 …</translation>
     </message>
     <message>
-        <location filename="../quick/app.cpp" line="1259"/>
+        <location filename="../quick/app.cpp" line="1271"/>
         <source>settings directory was not located.</source>
         <translation>未找到设置目录。</translation>
     </message>
     <message>
-        <location filename="../quick/app.cpp" line="1265"/>
+        <location filename="../quick/app.cpp" line="1277"/>
         <source>no destination or file or directory specified/configured.</source>
         <translation>未指定/配置目标或文件或目录。</translation>
     </message>
     <message>
-        <location filename="../quick/app.cpp" line="1277"/>
+        <location filename="../quick/app.cpp" line="1289"/>
         <source>Settings have been archived to &quot;%1&quot;.</source>
         <translation>设置已保存到 “%1”。</translation>
     </message>
     <message>
-        <location filename="../quick/app.cpp" line="1279"/>
+        <location filename="../quick/app.cpp" line="1291"/>
         <source>Archiving is only supported on Android.</source>
         <translation>归档仅在 Android 上受支持。</translation>
     </message>
     <message>
-        <location filename="../quick/app.cpp" line="1285"/>
+        <location filename="../quick/app.cpp" line="1297"/>
         <source>unable to create export directory under &quot;%1&quot;</source>
         <translation>无法在 “%1” 下创建导出目录</translation>
     </message>
     <message>
-        <location filename="../quick/app.cpp" line="1298"/>
+        <location filename="../quick/app.cpp" line="1310"/>
         <source>Settings have been exported to &quot;%1&quot;.</source>
         <translation>设置已导出到 “%1”。</translation>
     </message>
     <message>
-        <location filename="../quick/app.cpp" line="1305"/>
+        <location filename="../quick/app.cpp" line="1317"/>
         <source>Unable to export settings: %1</source>
         <translation>无法导出设置：%1</translation>
     </message>
     <message>
-        <location filename="../quick/app.cpp" line="1367"/>
+        <location filename="../quick/app.cpp" line="1379"/>
         <source>Default directory</source>
         <translation>默认目录</translation>
     </message>
     <message>
-        <location filename="../quick/app.cpp" line="1383"/>
+        <location filename="../quick/app.cpp" line="1395"/>
         <source>External storage %1</source>
         <translation>外部存储 %1</translation>
     </message>
     <message>
-        <location filename="../quick/app.cpp" line="1392"/>
+        <location filename="../quick/app.cpp" line="1404"/>
         <source>Current home directory</source>
         <translation>当前主目录</translation>
     </message>
     <message>
-        <location filename="../quick/app.cpp" line="1422"/>
+        <location filename="../quick/app.cpp" line="1434"/>
         <source>Unable to move Syncthing home: settings directory was not located.</source>
         <translation>无法移动 Syncthing 主目录：设置目录未找到。</translation>
     </message>
     <message>
-        <location filename="../quick/app.cpp" line="1428"/>
+        <location filename="../quick/app.cpp" line="1440"/>
         <source>Waiting for backend to terminate before moving home …</source>
         <translation>正在等待后台终止，然后再移动主目录 …</translation>
     </message>
     <message>
-        <location filename="../quick/app.cpp" line="1451"/>
+        <location filename="../quick/app.cpp" line="1463"/>
         <source>Home directory stays the same.</source>
         <translation>主目录保持不变。</translation>
     </message>
     <message>
-        <location filename="../quick/app.cpp" line="1462"/>
+        <location filename="../quick/app.cpp" line="1474"/>
         <source>Cleaned up new home directory &quot;%1&quot;.</source>
         <translation>已清理新的主目录 “%1”。</translation>
     </message>
     <message>
-        <location filename="../quick/app.cpp" line="1468"/>
+        <location filename="../quick/app.cpp" line="1480"/>
         <source>Copied data from previous home directory &quot;%1&quot; to new one.</source>
         <translation>已将数据从以前的主目录 “%1” 复制到新的主目录。</translation>
     </message>
     <message>
-        <location filename="../quick/app.cpp" line="1471"/>
+        <location filename="../quick/app.cpp" line="1483"/>
         <source>Cleaned up previous home directory.</source>
         <translation>清理了以前的主目录。</translation>
     </message>
     <message>
-        <location filename="../quick/app.cpp" line="1474"/>
+        <location filename="../quick/app.cpp" line="1486"/>
         <source>Configured &quot;%1&quot; as new/empty Syncthing home.</source>
         <translation>已将 “%1” 配置为新的/空的 Syncthing 主目录。</translation>
     </message>
     <message>
-        <location filename="../quick/app.cpp" line="1476"/>
+        <location filename="../quick/app.cpp" line="1488"/>
         <source>Configured &quot;%1&quot; as Syncthing home.</source>
         <translation>已将 “%1” 配置为 Syncthing 主目录。</translation>
     </message>
     <message>
-        <location filename="../quick/app.cpp" line="1480"/>
+        <location filename="../quick/app.cpp" line="1492"/>
         <source>Unable to move home directory: %1</source>
         <translation>无法移动主目录：%1</translation>
     </message>
     <message>
-        <location filename="../quick/app.cpp" line="1518"/>
-        <location filename="../misc/syncthingmodels.cpp" line="365"/>
+        <location filename="../quick/app.cpp" line="1530"/>
+        <location filename="../misc/syncthingmodels.cpp" line="366"/>
         <source>Debugging needs to be enabled under advanced GUI settings first.</source>
         <translation>首先需要在高级图形界面设置下启用调试功能。</translation>
     </message>
     <message>
-        <location filename="../quick/app.cpp" line="1525"/>
-        <location filename="../misc/syncthingmodels.cpp" line="370"/>
+        <location filename="../quick/app.cpp" line="1537"/>
+        <location filename="../misc/syncthingmodels.cpp" line="371"/>
         <source>No destination or file or directory specified/configured.</source>
         <translation>未指定/配置目标、文件或目录。</translation>
     </message>
     <message>
-        <location filename="../misc/syncthingmodels.cpp" line="393"/>
+        <location filename="../misc/syncthingmodels.cpp" line="394"/>
         <source>Unable to open output file under &quot;%1&quot;: %2</source>
         <translation>无法打开 “%1” 下的输出文件：%2</translation>
     </message>
     <message>
-        <location filename="../misc/syncthingmodels.cpp" line="411"/>
+        <location filename="../misc/syncthingmodels.cpp" line="412"/>
         <source>Unable to write bundle: %1</source>
         <translation>无法写入支持包：%1</translation>
     </message>
     <message>
-        <location filename="../misc/syncthingmodels.cpp" line="414"/>
+        <location filename="../misc/syncthingmodels.cpp" line="415"/>
         <source>Unable to download bundle: %1</source>
         <translation>无法下载支持包：%1</translation>
     </message>
     <message>
-        <location filename="../quick/app.cpp" line="1535"/>
-        <location filename="../misc/syncthingmodels.cpp" line="376"/>
+        <location filename="../quick/app.cpp" line="1547"/>
+        <location filename="../misc/syncthingmodels.cpp" line="377"/>
         <source>Support bundle saved</source>
         <translation>支持包已保存</translation>
     </message>
     <message>
-        <location filename="../quick/app.cpp" line="1565"/>
+        <location filename="../quick/app.cpp" line="1577"/>
         <source>Removed old database directory.</source>
         <translation>移除旧的数据库目录。</translation>
     </message>
     <message>
-        <location filename="../quick/app.cpp" line="1567"/>
+        <location filename="../quick/app.cpp" line="1579"/>
         <source>Unable to remove old database directory.</source>
         <translation>无法移除旧的数据库目录。</translation>
     </message>
     <message>
-        <location filename="../quick/app.cpp" line="1582"/>
+        <location filename="../quick/app.cpp" line="1594"/>
         <source>Unable to remove all support bundles.</source>
         <translation>无法移除所有支持包。</translation>
     </message>
     <message>
-        <location filename="../quick/app.cpp" line="1586"/>
+        <location filename="../quick/app.cpp" line="1598"/>
         <source>Support bundles have been removed.</source>
         <translation>支持包已被移除。</translation>
     </message>
     <message>
-        <location filename="../quick/app.cpp" line="1602"/>
+        <location filename="../quick/app.cpp" line="1614"/>
         <source>Unable to remove leftovers from import under &quot;%1&quot;.</source>
         <translation>无法删除 “%1” 下导入的残留文件。</translation>
     </message>
     <message>
-        <location filename="../quick/app.cpp" line="1607"/>
+        <location filename="../quick/app.cpp" line="1619"/>
         <source>Removed leftovers from import.</source>
         <translation>已删除导入的残留文件。</translation>
     </message>
     <message>
-        <location filename="../quick/app.cpp" line="1612"/>
+        <location filename="../quick/app.cpp" line="1624"/>
         <source>There was nothing to clean up.</source>
         <translation>没有什么可清理的。</translation>
     </message>
@@ -3473,38 +3473,38 @@
 </translation>
     </message>
     <message>
-        <location filename="../quick/appservice.cpp" line="611"/>
+        <location filename="../quick/appservice.cpp" line="613"/>
         <source>Syncthing error/notification</source>
         <translation>Syncthing 错误/通知</translation>
     </message>
     <message>
-        <location filename="../quick/appservice.cpp" line="611"/>
+        <location filename="../quick/appservice.cpp" line="613"/>
         <source>%1 Syncthing errors/notifications</source>
         <translation>%1 个 Syncthing 错误/通知</translation>
     </message>
     <message>
-        <location filename="../quick/appservice.cpp" line="612"/>
-        <location filename="../quick/appservice.cpp" line="640"/>
+        <location filename="../quick/appservice.cpp" line="614"/>
+        <location filename="../quick/appservice.cpp" line="642"/>
         <source>Most recent: </source>
         <translation>最近： </translation>
     </message>
     <message>
-        <location filename="../quick/appservice.cpp" line="639"/>
+        <location filename="../quick/appservice.cpp" line="641"/>
         <source>Syncthing API error</source>
         <translation>Syncthing API 错误</translation>
     </message>
     <message>
-        <location filename="../quick/appservice.cpp" line="639"/>
+        <location filename="../quick/appservice.cpp" line="641"/>
         <source>%1 Syncthing API errors</source>
         <translation>%1 个 Syncthing API 错误</translation>
     </message>
     <message>
-        <location filename="../quick/appservice.cpp" line="654"/>
+        <location filename="../quick/appservice.cpp" line="656"/>
         <source>Syncthing device wants to connect</source>
         <translation>Syncthing 设备想要连接</translation>
     </message>
     <message>
-        <location filename="../quick/appservice.cpp" line="668"/>
+        <location filename="../quick/appservice.cpp" line="670"/>
         <source>Syncthing device wants to share folder</source>
         <translation>Syncthing 设备想要共享文件夹</translation>
     </message>
@@ -5822,63 +5822,63 @@ This dialog closes automatically when the process finally terminates.</source>
 <context>
     <name>QtGui::SyncthingModels</name>
     <message>
-        <location filename="../misc/syncthingmodels.cpp" line="93"/>
+        <location filename="../misc/syncthingmodels.cpp" line="94"/>
         <source>Triggered override of &quot;%1&quot;</source>
         <translation>已触发覆盖 &quot;%1&quot;</translation>
     </message>
     <message>
-        <location filename="../misc/syncthingmodels.cpp" line="95"/>
+        <location filename="../misc/syncthingmodels.cpp" line="96"/>
         <source>Triggered revert of &quot;%1&quot;</source>
         <translation>已触发还原 &quot;%1&quot;</translation>
     </message>
     <message>
-        <location filename="../misc/syncthingmodels.cpp" line="118"/>
-        <location filename="../misc/syncthingmodels.cpp" line="126"/>
+        <location filename="../misc/syncthingmodels.cpp" line="119"/>
+        <location filename="../misc/syncthingmodels.cpp" line="127"/>
         <source>Unable to open &quot;%1&quot;</source>
         <translation>无法打开 &quot;%1&quot;</translation>
     </message>
     <message>
-        <location filename="../misc/syncthingmodels.cpp" line="197"/>
+        <location filename="../misc/syncthingmodels.cpp" line="198"/>
         <source>Unable to find configuration file of local Syncthing instance under its default location.</source>
         <translation>无法在默认位置找到本地 Syncthing 实例的配置文件。</translation>
     </message>
     <message>
-        <location filename="../misc/syncthingmodels.cpp" line="215"/>
+        <location filename="../misc/syncthingmodels.cpp" line="216"/>
         <source>Scanning is not supported.</source>
         <translation>不支持扫描。</translation>
     </message>
     <message>
-        <location filename="../misc/syncthingmodels.cpp" line="141"/>
+        <location filename="../misc/syncthingmodels.cpp" line="142"/>
         <source>Copied value</source>
         <translation>已复制值</translation>
     </message>
     <message>
-        <location filename="../misc/syncthingmodels.cpp" line="145"/>
+        <location filename="../misc/syncthingmodels.cpp" line="146"/>
         <source>Unable to copy value</source>
         <translation>无法复制值</translation>
     </message>
     <message>
-        <location filename="../misc/syncthingmodels.cpp" line="153"/>
+        <location filename="../misc/syncthingmodels.cpp" line="154"/>
         <source>Unable to copy &quot;%1&quot;</source>
         <translation>无法复制 &quot;%1&quot;</translation>
     </message>
     <message>
-        <location filename="../misc/syncthingmodels.cpp" line="258"/>
+        <location filename="../misc/syncthingmodels.cpp" line="259"/>
         <source>Unable to load ignore patterns: </source>
         <translation>无法加载忽略模式： </translation>
     </message>
     <message>
-        <location filename="../misc/syncthingmodels.cpp" line="274"/>
+        <location filename="../misc/syncthingmodels.cpp" line="275"/>
         <source>Unable to save ignore patterns: </source>
         <translation>无法保存忽略模式： </translation>
     </message>
     <message>
-        <location filename="../misc/syncthingmodels.cpp" line="347"/>
+        <location filename="../misc/syncthingmodels.cpp" line="348"/>
         <source>Unable to resolve URL &quot;%1&quot;.</source>
         <translation>无法解析 URL &quot;%1&quot;。</translation>
     </message>
     <message>
-        <location filename="../misc/syncthingmodels.cpp" line="441"/>
+        <location filename="../misc/syncthingmodels.cpp" line="442"/>
         <source>Another config change is still pending.</source>
         <translation>另一个配置更改仍在等待处理。</translation>
     </message>
@@ -7185,31 +7185,36 @@ The Web UI will be opened in the default web browser instead.</source>
     </message>
     <message>
         <location filename="../quick/qml/StatisticsPage.qml" line="34"/>
+        <source>SSL provider for connecting to Syncthing backend</source>
+        <translation>用于连接到 Syncthing 后端的 SSL 提供程序</translation>
+    </message>
+    <message>
+        <location filename="../quick/qml/StatisticsPage.qml" line="35"/>
         <source>CPU threads of system</source>
         <translation>系统的 CPU 线程数</translation>
     </message>
     <message>
-        <location filename="../quick/qml/StatisticsPage.qml" line="35"/>
+        <location filename="../quick/qml/StatisticsPage.qml" line="36"/>
         <source>Memory size of system</source>
         <translation>系统的内存大小</translation>
     </message>
     <message>
-        <location filename="../quick/qml/StatisticsPage.qml" line="36"/>
+        <location filename="../quick/qml/StatisticsPage.qml" line="37"/>
         <source>Number of Syncthing devices</source>
         <translation>Syncthing 设备数量</translation>
     </message>
     <message>
-        <location filename="../quick/qml/StatisticsPage.qml" line="37"/>
+        <location filename="../quick/qml/StatisticsPage.qml" line="38"/>
         <source>Number of Syncthing folders</source>
         <translation>Syncthing 文件夹数量</translation>
     </message>
     <message>
-        <location filename="../quick/qml/StatisticsPage.qml" line="38"/>
+        <location filename="../quick/qml/StatisticsPage.qml" line="39"/>
         <source>Number of files managed by Syncthing</source>
         <translation>Syncthing 管理的文件数量</translation>
     </message>
     <message>
-        <location filename="../quick/qml/StatisticsPage.qml" line="39"/>
+        <location filename="../quick/qml/StatisticsPage.qml" line="40"/>
         <source>Size of files managed by Syncthing</source>
         <translation>Syncthing 管理的文件大小</translation>
     </message>
