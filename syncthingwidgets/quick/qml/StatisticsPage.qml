@@ -31,6 +31,7 @@ ObjectConfigPage {
         {key: "stSQLiteDbSize", label: qsTr("Syncthing database size (SQLite)"), optional: true},
         {key: "extFilesDir", label: qsTr("External files directory"), optional: true},
         {key: "extStoragePaths", label: qsTr("External storage paths"), optional: true},
+        {key: "sslBackends", label: qsTr("SSL provider for connecting to Syncthing backend"), optional: true},
         {key: "numCPU", label: qsTr("CPU threads of system")},
         {key: "memorySize", label: qsTr("Memory size of system")},
         {key: "numDevices", label: qsTr("Number of Syncthing devices")},

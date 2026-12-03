@@ -32,6 +32,7 @@
 #include <syncthingconnector/utils.h>
 
 #include <qtutilities/misc/desktoputils.h>
+#include <qtutilities/settingsdialog/qtsettings.h>
 
 #include <c++utilities/conversion/stringconversion.h>
 
@@ -500,6 +501,7 @@ bool SyncthingModels::loadStatistics(const QJSValue &callback)
                 CppUtilities::dataSizeToString(static_cast<std::uint64_t>(report[QStringLiteral("memorySize")].toDouble() * 1024 * 1024)));
             report[QStringLiteral("totSize")] = QString::fromStdString(
                 CppUtilities::dataSizeToString(static_cast<std::uint64_t>(report.take(QStringLiteral("totMiB")).toDouble() * 1024 * 1024)));
+            report[QStringLiteral("sslBackends")] = QtUtilities::sslBackendInfo();
 #ifdef Q_OS_ANDROID
             report[QStringLiteral("extFilesDir")] = externalFilesDir();
             report[QStringLiteral("extStoragePaths")] = externalStoragePaths();
