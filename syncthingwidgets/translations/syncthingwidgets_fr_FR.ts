@@ -760,28 +760,24 @@
 <context>
     <name>Data::SyncthingLauncher</name>
     <message>
-        <location filename="../misc/syncthinglauncher.cpp" line="137"/>
         <source>Syncthing is running</source>
-        <translation>Syncthing est en cours d&apos;exécution</translation>
+        <translation type="vanished">Syncthing est en cours d&apos;exécution</translation>
     </message>
     <message>
         <source>Syncthing is temporarily stopped due to metered connection</source>
         <translation type="vanished">Syncthing est temporairement arrêté en raison d&apos;une connexion mesurée</translation>
     </message>
     <message>
-        <location filename="../misc/syncthinglauncher.cpp" line="140"/>
         <source>Syncthing is temporarily stopped due to runtime condition</source>
-        <translation>Syncthing est temporairement arrêté en raison d&apos;une condition d&apos;exécution</translation>
+        <translation type="vanished">Syncthing est temporairement arrêté en raison d&apos;une condition d&apos;exécution</translation>
     </message>
     <message>
-        <location filename="../misc/syncthinglauncher.cpp" line="142"/>
         <source>Syncthing exited with status %1</source>
-        <translation>Syncthing s&apos;est arrêté avec le statut %1</translation>
+        <translation type="vanished">Syncthing s&apos;est arrêté avec le statut %1</translation>
     </message>
     <message>
-        <location filename="../misc/syncthinglauncher.cpp" line="144"/>
         <source>Syncthing is not running</source>
-        <translation>Syncthing n&apos;est pas en cours d&apos;exécution</translation>
+        <translation type="vanished">Syncthing n&apos;est pas en cours d&apos;exécution</translation>
     </message>
     <message>
         <source>Network connection is metered</source>
@@ -794,6 +790,26 @@
     <message>
         <source>State of network connection cannot be determined</source>
         <translation type="vanished">L&apos;état de la connexion réseau ne peut pas être déterminé</translation>
+    </message>
+    <message>
+        <location filename="../misc/syncthinglauncher.cpp" line="137"/>
+        <source>Running</source>
+        <translation>En cours d&apos;exécution</translation>
+    </message>
+    <message>
+        <location filename="../misc/syncthinglauncher.cpp" line="140"/>
+        <source>Stopped: runtime condition</source>
+        <translation>Arrêté&#xa0;: condition d&apos;exécution</translation>
+    </message>
+    <message>
+        <location filename="../misc/syncthinglauncher.cpp" line="142"/>
+        <source>Exited with status %1</source>
+        <translation>Terminé avec le statut %1</translation>
+    </message>
+    <message>
+        <location filename="../misc/syncthinglauncher.cpp" line="144"/>
+        <source>Not running</source>
+        <translation>Pas en cours d&apos;exécution</translation>
     </message>
     <message>
         <location filename="../misc/syncthinglauncher.cpp" line="181"/>
@@ -3215,9 +3231,8 @@
 <context>
     <name>QtGui::AppBase</name>
     <message>
-        <location filename="../quick/appbase.cpp" line="72"/>
         <source>Not connected to backend.</source>
-        <translation>Non connecté au backend.</translation>
+        <translation type="vanished">Non connecté au backend.</translation>
     </message>
     <message>
         <location filename="../quick/appbase.cpp" line="74"/>
@@ -3225,19 +3240,38 @@
         <translation>En attente du backend …</translation>
     </message>
     <message numerus="yes">
-        <location filename="../quick/appbase.cpp" line="77"/>
         <source>There are %n notification(s)/error(s).</source>
-        <translation>
+        <translation type="vanished">
             <numerusform>Il y a %n notification/erreur.</numerusform>
             <numerusform>Il y a %n notifications/erreurs.</numerusform>
         </translation>
     </message>
     <message numerus="yes">
-        <location filename="../quick/appbase.cpp" line="79"/>
         <source>There are %n Syncthing API error(s).</source>
-        <translation>
+        <translation type="vanished">
             <numerusform>Il y a %n erreur API Syncthing.</numerusform>
             <numerusform>Il y a %n erreurs API Syncthing.</numerusform>
+        </translation>
+    </message>
+    <message>
+        <location filename="../quick/appbase.cpp" line="72"/>
+        <source>Not connected to backend</source>
+        <translation>Non connecté au back-end</translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../quick/appbase.cpp" line="77"/>
+        <source>%n notification(s)/error(s)</source>
+        <translation>
+            <numerusform>%n notification/erreur</numerusform>
+            <numerusform>%n notifications/erreurs</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../quick/appbase.cpp" line="79"/>
+        <source>%n Syncthing API error(s)</source>
+        <translation>
+            <numerusform>%n erreur API Syncthing</numerusform>
+            <numerusform>%n erreurs API Syncthing</numerusform>
         </translation>
     </message>
     <message>
@@ -5444,43 +5478,67 @@ Vous pouvez essayer de sélectionner un backend graphique différent dans les pa
         <translation>Non connecté à Syncthing</translation>
     </message>
     <message>
+        <location filename="../misc/statusinfo.cpp" line="59"/>
+        <source>Reconnecting to Syncthing …</source>
+        <translation>Reconnexion à Syncthing …</translation>
+    </message>
+    <message>
+        <location filename="../misc/statusinfo.cpp" line="66"/>
+        <location filename="../misc/statusinfo.cpp" line="94"/>
+        <source>Synchronizing</source>
+        <translation>Synchronisation</translation>
+    </message>
+    <message>
         <location filename="../misc/statusinfo.cpp" line="67"/>
-        <location filename="../misc/statusinfo.cpp" line="71"/>
+        <location filename="../misc/statusinfo.cpp" line="72"/>
         <source>At least one folder is out of sync</source>
         <translation>Au moins un dossier est hors synchronisation</translation>
     </message>
     <message>
-        <location filename="../misc/statusinfo.cpp" line="75"/>
+        <location filename="../misc/statusinfo.cpp" line="71"/>
+        <source>Out of sync</source>
+        <translation>Désynchronisé</translation>
+    </message>
+    <message>
+        <location filename="../misc/statusinfo.cpp" line="76"/>
         <source>Notifications available</source>
         <translation>Notifications disponibles</translation>
     </message>
     <message>
-        <location filename="../misc/statusinfo.cpp" line="80"/>
         <source>Syncthing is idling</source>
-        <translation>Syncthing est en veille</translation>
+        <translation type="vanished">Syncthing est en veille</translation>
     </message>
     <message>
-        <location filename="../misc/statusinfo.cpp" line="84"/>
         <source>Syncthing is scanning</source>
-        <translation>Syncthing analyse</translation>
+        <translation type="vanished">Syncthing analyse</translation>
     </message>
     <message>
-        <location filename="../misc/statusinfo.cpp" line="88"/>
+        <location filename="../misc/statusinfo.cpp" line="90"/>
         <source>At least one device is paused</source>
         <translation>Au moins un appareil est en pause</translation>
     </message>
     <message>
-        <location filename="../misc/statusinfo.cpp" line="96"/>
+        <location filename="../misc/statusinfo.cpp" line="98"/>
+        <source>Remote not in sync</source>
+        <translation>Distant non synchronisé</translation>
+    </message>
+    <message>
+        <location filename="../misc/statusinfo.cpp" line="99"/>
         <source>At least one remote folder is not in sync</source>
         <translation>Au moins un dossier distant n&apos;est pas synchronisé</translation>
     </message>
     <message>
-        <location filename="../misc/statusinfo.cpp" line="100"/>
+        <location filename="../misc/statusinfo.cpp" line="103"/>
         <source>No remote device connected</source>
         <translation>Aucun appareil distant connecté</translation>
     </message>
+    <message>
+        <location filename="../misc/statusinfo.cpp" line="107"/>
+        <source>Unknown</source>
+        <translation>Inconnu</translation>
+    </message>
     <message numerus="yes">
-        <location filename="../misc/statusinfo.cpp" line="152"/>
+        <location filename="../misc/statusinfo.cpp" line="155"/>
         <source>Connected to %1 devices</source>
         <translation>
             <numerusform>Connecté à %1 appareil</numerusform>
@@ -5488,7 +5546,7 @@ Vous pouvez essayer de sélectionner un backend graphique différent dans les pa
         </translation>
     </message>
     <message numerus="yes">
-        <location filename="../misc/statusinfo.cpp" line="156"/>
+        <location filename="../misc/statusinfo.cpp" line="159"/>
         <source>Connected to %1 and %2 other devices</source>
         <translation>
             <numerusform>Connecté à %1 et %2 autre appareil</numerusform>
@@ -5496,20 +5554,33 @@ Vous pouvez essayer de sélectionner un backend graphique différent dans les pa
         </translation>
     </message>
     <message>
-        <location filename="../misc/statusinfo.cpp" line="154"/>
+        <location filename="../misc/statusinfo.cpp" line="157"/>
         <source>Connected to %1 and %2</source>
         <translation>Connecté à %1 et %2</translation>
     </message>
     <message>
-        <location filename="../misc/statusinfo.cpp" line="161"/>
+        <location filename="../misc/statusinfo.cpp" line="81"/>
+        <source>Idling</source>
+        <translation>Inactif</translation>
+    </message>
+    <message>
+        <location filename="../misc/statusinfo.cpp" line="85"/>
+        <source>Scanning</source>
+        <translation>Analyse</translation>
+    </message>
+    <message>
+        <location filename="../misc/statusinfo.cpp" line="89"/>
+        <source>Device paused</source>
+        <translation>Appareil en pause</translation>
+    </message>
+    <message>
+        <location filename="../misc/statusinfo.cpp" line="164"/>
         <source>Connected to %1</source>
         <translation>Connecté à %1</translation>
     </message>
     <message>
-        <location filename="../misc/statusinfo.cpp" line="66"/>
-        <location filename="../misc/statusinfo.cpp" line="92"/>
         <source>Synchronization is ongoing</source>
-        <translation>La synchronisation est en cours</translation>
+        <translation type="vanished">La synchronisation est en cours</translation>
     </message>
     <message>
         <location filename="../misc/statusinfo.cpp" line="18"/>
@@ -5532,17 +5603,15 @@ Vous pouvez essayer de sélectionner un backend graphique différent dans les pa
         <translation>Appuyez pour se connecter maintenant</translation>
     </message>
     <message>
-        <location filename="../misc/statusinfo.cpp" line="59"/>
         <source>Reconnecting …</source>
-        <translation>Reconnexion…</translation>
+        <translation type="vanished">Reconnexion…</translation>
     </message>
     <message>
-        <location filename="../misc/statusinfo.cpp" line="104"/>
         <source>Status is unknown</source>
-        <translation>L&apos;état est inconnu</translation>
+        <translation type="vanished">L&apos;état est inconnu</translation>
     </message>
     <message>
-        <location filename="../misc/statusinfo.cpp" line="127"/>
+        <location filename="../misc/statusinfo.cpp" line="130"/>
         <source>Not connected to other devices</source>
         <translation>Non connecté aux autres appareils</translation>
     </message>

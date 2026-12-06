@@ -61,7 +61,7 @@ void MiscTests::testStatusInfoAndLocalization()
     connection.m_status = Data::SyncthingStatus::Idle;
     statusInfo.updateConnectionStatus(connection);
     statusInfo.updateConnectedDevices(connection);
-    QCOMPARE(statusInfo.statusText(), QStringLiteral("Syncthing ist im Leerlauf"));
+    QCOMPARE(statusInfo.statusText(), QStringLiteral("Leerlauf"));
     QCOMPARE(statusInfo.additionalStatusText(), QStringLiteral("Nicht mit anderen Geräten verbunden"));
 
     connection.m_devs.reserve(10);

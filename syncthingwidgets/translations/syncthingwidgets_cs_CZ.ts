@@ -756,24 +756,40 @@
 <context>
     <name>Data::SyncthingLauncher</name>
     <message>
-        <location filename="../misc/syncthinglauncher.cpp" line="137"/>
         <source>Syncthing is running</source>
-        <translation>Syncthing běží</translation>
+        <translation type="vanished">Syncthing běží</translation>
+    </message>
+    <message>
+        <source>Syncthing is temporarily stopped due to runtime condition</source>
+        <translation type="vanished">Syncthing je dočasně zastaven z důvodu provozního stavu</translation>
+    </message>
+    <message>
+        <source>Syncthing exited with status %1</source>
+        <translation type="vanished">Syncthing byl ukončen se stavem %1</translation>
+    </message>
+    <message>
+        <source>Syncthing is not running</source>
+        <translation type="vanished">Syncthing neběží</translation>
+    </message>
+    <message>
+        <location filename="../misc/syncthinglauncher.cpp" line="137"/>
+        <source>Running</source>
+        <translation>Běží</translation>
     </message>
     <message>
         <location filename="../misc/syncthinglauncher.cpp" line="140"/>
-        <source>Syncthing is temporarily stopped due to runtime condition</source>
-        <translation>Syncthing je dočasně zastaven z důvodu provozního stavu</translation>
+        <source>Stopped: runtime condition</source>
+        <translation>Zastaveno: provozní podmínka</translation>
     </message>
     <message>
         <location filename="../misc/syncthinglauncher.cpp" line="142"/>
-        <source>Syncthing exited with status %1</source>
-        <translation>Syncthing byl ukončen se stavem %1</translation>
+        <source>Exited with status %1</source>
+        <translation>Ukončeno se stavem %1</translation>
     </message>
     <message>
         <location filename="../misc/syncthinglauncher.cpp" line="144"/>
-        <source>Syncthing is not running</source>
-        <translation>Syncthing neběží</translation>
+        <source>Not running</source>
+        <translation>Neběží</translation>
     </message>
     <message>
         <location filename="../misc/syncthinglauncher.cpp" line="181"/>
@@ -3195,9 +3211,8 @@
 <context>
     <name>QtGui::AppBase</name>
     <message>
-        <location filename="../quick/appbase.cpp" line="72"/>
         <source>Not connected to backend.</source>
-        <translation>Není připojeno k backendu.</translation>
+        <translation type="vanished">Není připojeno k backendu.</translation>
     </message>
     <message>
         <location filename="../quick/appbase.cpp" line="74"/>
@@ -3205,21 +3220,42 @@
         <translation>Čeká se na backend …</translation>
     </message>
     <message numerus="yes">
-        <location filename="../quick/appbase.cpp" line="77"/>
         <source>There are %n notification(s)/error(s).</source>
-        <translation>
+        <translation type="vanished">
             <numerusform>Je zde %n oznámení/chyba.</numerusform>
             <numerusform>Jsou zde %n oznámení/chyby.</numerusform>
             <numerusform>Je zde %n oznámení/chyb.</numerusform>
         </translation>
     </message>
     <message numerus="yes">
-        <location filename="../quick/appbase.cpp" line="79"/>
         <source>There are %n Syncthing API error(s).</source>
-        <translation>
+        <translation type="vanished">
             <numerusform>Je zde %n chyba API Syncthing.</numerusform>
             <numerusform>Jsou zde %n chyby API Syncthing.</numerusform>
             <numerusform>Je zde %n chyb API Syncthing.</numerusform>
+        </translation>
+    </message>
+    <message>
+        <location filename="../quick/appbase.cpp" line="72"/>
+        <source>Not connected to backend</source>
+        <translation>Není připojeno k backendu</translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../quick/appbase.cpp" line="77"/>
+        <source>%n notification(s)/error(s)</source>
+        <translation>
+            <numerusform>%n oznámení/chyba</numerusform>
+            <numerusform>%n oznámení/chyby</numerusform>
+            <numerusform>%n oznámení/chyb</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../quick/appbase.cpp" line="79"/>
+        <source>%n Syncthing API error(s)</source>
+        <translation>
+            <numerusform>%n chyba API Syncthing</numerusform>
+            <numerusform>%n chyby API Syncthing</numerusform>
+            <numerusform>%n chyb API Syncthing</numerusform>
         </translation>
     </message>
     <message>
@@ -5448,64 +5484,99 @@ Můžete zkusit vybrat jiný grafický backend v nastavení vzhledu nebo přepno
         <translation>Klepnutím se připojit nyní</translation>
     </message>
     <message>
-        <location filename="../misc/statusinfo.cpp" line="59"/>
         <source>Reconnecting …</source>
-        <translation>Opětovné připojování …</translation>
+        <translation type="vanished">Opětovné připojování …</translation>
     </message>
     <message>
-        <location filename="../misc/statusinfo.cpp" line="66"/>
-        <location filename="../misc/statusinfo.cpp" line="92"/>
         <source>Synchronization is ongoing</source>
-        <translation>Probíhá synchronizace</translation>
+        <translation type="vanished">Probíhá synchronizace</translation>
     </message>
     <message>
         <location filename="../misc/statusinfo.cpp" line="67"/>
-        <location filename="../misc/statusinfo.cpp" line="71"/>
+        <location filename="../misc/statusinfo.cpp" line="72"/>
         <source>At least one folder is out of sync</source>
         <translation>Alespoň jedna složka není synchronizována</translation>
     </message>
     <message>
-        <location filename="../misc/statusinfo.cpp" line="75"/>
+        <location filename="../misc/statusinfo.cpp" line="76"/>
         <source>Notifications available</source>
         <translation>K dispozici jsou oznámení</translation>
     </message>
     <message>
-        <location filename="../misc/statusinfo.cpp" line="80"/>
         <source>Syncthing is idling</source>
-        <translation>Syncthing je nečinný</translation>
+        <translation type="vanished">Syncthing je nečinný</translation>
     </message>
     <message>
-        <location filename="../misc/statusinfo.cpp" line="84"/>
         <source>Syncthing is scanning</source>
-        <translation>Syncthing prohledává</translation>
+        <translation type="vanished">Syncthing prohledává</translation>
     </message>
     <message>
-        <location filename="../misc/statusinfo.cpp" line="88"/>
+        <location filename="../misc/statusinfo.cpp" line="90"/>
         <source>At least one device is paused</source>
         <translation>Alespoň jedno zařízení je pozastaveno</translation>
     </message>
     <message>
-        <location filename="../misc/statusinfo.cpp" line="96"/>
+        <location filename="../misc/statusinfo.cpp" line="99"/>
         <source>At least one remote folder is not in sync</source>
         <translation>Alespoň jedna vzdálená složka není synchronizována</translation>
     </message>
     <message>
-        <location filename="../misc/statusinfo.cpp" line="100"/>
+        <location filename="../misc/statusinfo.cpp" line="103"/>
         <source>No remote device connected</source>
         <translation>Není připojeno žádné vzdálené zařízení</translation>
     </message>
     <message>
-        <location filename="../misc/statusinfo.cpp" line="104"/>
         <source>Status is unknown</source>
-        <translation>Stav není znám</translation>
+        <translation type="vanished">Stav není znám</translation>
     </message>
     <message>
-        <location filename="../misc/statusinfo.cpp" line="127"/>
+        <location filename="../misc/statusinfo.cpp" line="59"/>
+        <source>Reconnecting to Syncthing …</source>
+        <translation>Opětovné připojování k Syncthing …</translation>
+    </message>
+    <message>
+        <location filename="../misc/statusinfo.cpp" line="66"/>
+        <location filename="../misc/statusinfo.cpp" line="94"/>
+        <source>Synchronizing</source>
+        <translation>Synchronizace</translation>
+    </message>
+    <message>
+        <location filename="../misc/statusinfo.cpp" line="71"/>
+        <source>Out of sync</source>
+        <translation>Nesynchronizováno</translation>
+    </message>
+    <message>
+        <location filename="../misc/statusinfo.cpp" line="81"/>
+        <source>Idling</source>
+        <translation>Nečinný</translation>
+    </message>
+    <message>
+        <location filename="../misc/statusinfo.cpp" line="85"/>
+        <source>Scanning</source>
+        <translation>Skenování</translation>
+    </message>
+    <message>
+        <location filename="../misc/statusinfo.cpp" line="89"/>
+        <source>Device paused</source>
+        <translation>Zařízení pozastaveno</translation>
+    </message>
+    <message>
+        <location filename="../misc/statusinfo.cpp" line="98"/>
+        <source>Remote not in sync</source>
+        <translation>Vzdálená složka není synchronizována</translation>
+    </message>
+    <message>
+        <location filename="../misc/statusinfo.cpp" line="107"/>
+        <source>Unknown</source>
+        <translation>Neznámé</translation>
+    </message>
+    <message>
+        <location filename="../misc/statusinfo.cpp" line="130"/>
         <source>Not connected to other devices</source>
         <translation>Nepřipojeno k jiným zařízením</translation>
     </message>
     <message numerus="yes">
-        <location filename="../misc/statusinfo.cpp" line="152"/>
+        <location filename="../misc/statusinfo.cpp" line="155"/>
         <source>Connected to %1 devices</source>
         <translation>
             <numerusform>Připojeno k %1 zařízení</numerusform>
@@ -5514,12 +5585,12 @@ Můžete zkusit vybrat jiný grafický backend v nastavení vzhledu nebo přepno
         </translation>
     </message>
     <message>
-        <location filename="../misc/statusinfo.cpp" line="154"/>
+        <location filename="../misc/statusinfo.cpp" line="157"/>
         <source>Connected to %1 and %2</source>
         <translation>Připojeno k %1 a %2</translation>
     </message>
     <message numerus="yes">
-        <location filename="../misc/statusinfo.cpp" line="156"/>
+        <location filename="../misc/statusinfo.cpp" line="159"/>
         <source>Connected to %1 and %2 other devices</source>
         <translation>
             <numerusform>Připojeno k %1 a %2 dalšímu zařízení</numerusform>
@@ -5528,7 +5599,7 @@ Můžete zkusit vybrat jiný grafický backend v nastavení vzhledu nebo přepno
         </translation>
     </message>
     <message>
-        <location filename="../misc/statusinfo.cpp" line="161"/>
+        <location filename="../misc/statusinfo.cpp" line="164"/>
         <source>Connected to %1</source>
         <translation>Připojeno k %1</translation>
     </message>

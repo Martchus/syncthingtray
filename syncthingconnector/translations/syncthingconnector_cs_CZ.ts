@@ -54,54 +54,94 @@
         <translation>Stav baterie nelze zjistit</translation>
     </message>
     <message>
-        <location filename="../runtimecondition.cpp" line="879"/>
-        <source>Syncthing is temporarily stopped due to metered connection</source>
-        <translation>Syncthing je dočasně zastaven z důvodu měřeného připojení</translation>
+        <location filename="../runtimecondition.cpp" line="878"/>
+        <source>Paused: metered connection</source>
+        <translation>Pozastaveno: měřené připojení</translation>
     </message>
     <message>
         <location filename="../runtimecondition.cpp" line="878"/>
-        <source>Syncthing is temporarily paused due to metered connection</source>
-        <translation>Syncthing je dočasně pozastaven z důvodu měřeného připojení</translation>
+        <source>Stopped: metered connection</source>
+        <translation>Zastaveno: měřené připojení</translation>
     </message>
     <message>
-        <location filename="../runtimecondition.cpp" line="882"/>
-        <source>Syncthing is temporarily stopped due to battery saving mode</source>
-        <translation>Syncthing je dočasně zastaven z důvodu úsporného režimu baterie</translation>
+        <location filename="../runtimecondition.cpp" line="880"/>
+        <source>Paused: battery saving mode</source>
+        <translation>Pozastaveno: režim úspory baterie</translation>
     </message>
     <message>
-        <location filename="../runtimecondition.cpp" line="881"/>
-        <source>Syncthing is temporarily paused due to battery saving mode</source>
-        <translation>Syncthing je dočasně pozastaven z důvodu úsporného režimu baterie</translation>
+        <location filename="../runtimecondition.cpp" line="880"/>
+        <source>Stopped: battery saving mode</source>
+        <translation>Zastaveno: režim úspory baterie</translation>
     </message>
     <message>
-        <location filename="../runtimecondition.cpp" line="887"/>
-        <source>Syncthing is temporarily stopped due to running on battery</source>
-        <translation>Syncthing je dočasně zastaven z důvodu provozu na baterii</translation>
+        <location filename="../runtimecondition.cpp" line="884"/>
+        <source>Paused: on battery</source>
+        <translation>Pozastaveno: na baterii</translation>
+    </message>
+    <message>
+        <location filename="../runtimecondition.cpp" line="884"/>
+        <source>Stopped: on battery</source>
+        <translation>Zastaveno: na baterii</translation>
     </message>
     <message>
         <location filename="../runtimecondition.cpp" line="886"/>
+        <source>Paused: low battery</source>
+        <translation>Pozastaveno: vybitá baterie</translation>
+    </message>
+    <message>
+        <location filename="../runtimecondition.cpp" line="886"/>
+        <source>Stopped: low battery</source>
+        <translation>Zastaveno: vybitá baterie</translation>
+    </message>
+    <message>
+        <location filename="../runtimecondition.cpp" line="889"/>
+        <source>Paused: by user</source>
+        <translation>Pozastaveno: uživatelem</translation>
+    </message>
+    <message>
+        <location filename="../runtimecondition.cpp" line="889"/>
+        <source>Stopped: by user</source>
+        <translation>Zastaveno: uživatelem</translation>
+    </message>
+    <message>
+        <source>Syncthing is temporarily stopped due to metered connection</source>
+        <translation type="vanished">Syncthing je dočasně zastaven z důvodu měřeného připojení</translation>
+    </message>
+    <message>
+        <source>Syncthing is temporarily paused due to metered connection</source>
+        <translation type="vanished">Syncthing je dočasně pozastaven z důvodu měřeného připojení</translation>
+    </message>
+    <message>
+        <source>Syncthing is temporarily stopped due to battery saving mode</source>
+        <translation type="vanished">Syncthing je dočasně zastaven z důvodu úsporného režimu baterie</translation>
+    </message>
+    <message>
+        <source>Syncthing is temporarily paused due to battery saving mode</source>
+        <translation type="vanished">Syncthing je dočasně pozastaven z důvodu úsporného režimu baterie</translation>
+    </message>
+    <message>
+        <source>Syncthing is temporarily stopped due to running on battery</source>
+        <translation type="vanished">Syncthing je dočasně zastaven z důvodu provozu na baterii</translation>
+    </message>
+    <message>
         <source>Syncthing is temporarily paused due to running on battery</source>
-        <translation>Syncthing je dočasně pozastaven z důvodu provozu na baterii</translation>
+        <translation type="vanished">Syncthing je dočasně pozastaven z důvodu provozu na baterii</translation>
     </message>
     <message>
-        <location filename="../runtimecondition.cpp" line="889"/>
         <source>Syncthing is temporarily stopped due to low battery</source>
-        <translation>Syncthing je dočasně zastaven z důvodu vybité baterie</translation>
+        <translation type="vanished">Syncthing je dočasně zastaven z důvodu vybité baterie</translation>
     </message>
     <message>
-        <location filename="../runtimecondition.cpp" line="889"/>
         <source>Syncthing is temporarily paused due to low battery</source>
-        <translation>Syncthing je dočasně pozastaven z důvodu vybité baterie</translation>
+        <translation type="vanished">Syncthing je dočasně pozastaven z důvodu vybité baterie</translation>
     </message>
     <message>
-        <location filename="../runtimecondition.cpp" line="892"/>
         <source>Syncthing is temporarily stopped manually</source>
-        <translation>Syncthing je dočasně zastaven ručně</translation>
+        <translation type="vanished">Syncthing je dočasně zastaven ručně</translation>
     </message>
     <message>
-        <location filename="../runtimecondition.cpp" line="892"/>
         <source>Syncthing is temporarily paused manually</source>
-        <translation>Syncthing je dočasně pozastaven ručně</translation>
+        <translation type="vanished">Syncthing je dočasně pozastaven ručně</translation>
     </message>
 </context>
 <context>

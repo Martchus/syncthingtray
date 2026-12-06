@@ -56,19 +56,20 @@ void StatusInfo::updateConnectionStatus(const SyncthingConnection &connection, c
         m_statusIcon = icons ? &icons->disconnected : nullptr;
         break;
     case SyncthingStatus::Reconnecting:
-        m_statusText = QCoreApplication::translate("QtGui::StatusInfo", "Reconnecting …");
+        m_statusText = QCoreApplication::translate("QtGui::StatusInfo", "Reconnecting to Syncthing …");
         m_statusIcon = icons ? &icons->disconnected : nullptr;
         break;
     default:
         if ((connection.statusComputionFlags() && SyncthingStatusComputionFlags::OutOfSync) && connection.hasOutOfSyncDirs()) {
             switch (connection.status()) {
             case SyncthingStatus::Synchronizing:
-                m_statusText = QCoreApplication::translate("QtGui::StatusInfo", "Synchronization is ongoing");
+                m_statusText = QCoreApplication::translate("QtGui::StatusInfo", "Synchronizing");
                 m_additionalStatusInfo = QCoreApplication::translate("QtGui::StatusInfo", "At least one folder is out of sync");
                 m_statusIcon = icons ? &icons->errorSync : nullptr;
                 break;
             default:
-                m_statusText = QCoreApplication::translate("QtGui::StatusInfo", "At least one folder is out of sync");
+                m_statusText = QCoreApplication::translate("QtGui::StatusInfo", "Out of sync");
+                m_additionalStatusInfo = QCoreApplication::translate("QtGui::StatusInfo", "At least one folder is out of sync");
                 m_statusIcon = icons ? &icons->error : nullptr;
             }
         } else if (connection.hasErrors() && (connection.statusComputionFlags() && SyncthingStatusComputionFlags::UnreadNotifications)) {
@@ -77,23 +78,25 @@ void StatusInfo::updateConnectionStatus(const SyncthingConnection &connection, c
         } else {
             switch (connection.status()) {
             case SyncthingStatus::Idle:
-                m_statusText = QCoreApplication::translate("QtGui::StatusInfo", "Syncthing is idling");
+                m_statusText = QCoreApplication::translate("QtGui::StatusInfo", "Idling");
                 m_statusIcon = icons ? &icons->idling : nullptr;
                 break;
             case SyncthingStatus::Scanning:
-                m_statusText = QCoreApplication::translate("QtGui::StatusInfo", "Syncthing is scanning");
+                m_statusText = QCoreApplication::translate("QtGui::StatusInfo", "Scanning");
                 m_statusIcon = icons ? &icons->scanninig : nullptr;
                 break;
             case SyncthingStatus::Paused:
-                m_statusText = QCoreApplication::translate("QtGui::StatusInfo", "At least one device is paused");
+                m_statusText = QCoreApplication::translate("QtGui::StatusInfo", "Device paused");
+                m_additionalStatusInfo = QCoreApplication::translate("QtGui::StatusInfo", "At least one device is paused");
                 m_statusIcon = icons ? &icons->pause : nullptr;
                 break;
             case SyncthingStatus::Synchronizing:
-                m_statusText = QCoreApplication::translate("QtGui::StatusInfo", "Synchronization is ongoing");
+                m_statusText = QCoreApplication::translate("QtGui::StatusInfo", "Synchronizing");
                 m_statusIcon = icons ? &icons->sync : nullptr;
                 break;
             case SyncthingStatus::RemoteNotInSync:
-                m_statusText = QCoreApplication::translate("QtGui::StatusInfo", "At least one remote folder is not in sync");
+                m_statusText = QCoreApplication::translate("QtGui::StatusInfo", "Remote not in sync");
+                m_additionalStatusInfo = QCoreApplication::translate("QtGui::StatusInfo", "At least one remote folder is not in sync");
                 m_statusIcon = icons ? &icons->sync : nullptr;
                 break;
             case SyncthingStatus::NoRemoteConnected:
@@ -101,7 +104,7 @@ void StatusInfo::updateConnectionStatus(const SyncthingConnection &connection, c
                 m_statusIcon = icons ? &icons->noRemoteConnected : nullptr;
                 break;
             default:
-                m_statusText = QCoreApplication::translate("QtGui::StatusInfo", "Status is unknown");
+                m_statusText = QCoreApplication::translate("QtGui::StatusInfo", "Unknown");
                 m_statusIcon = icons ? &icons->disconnected : nullptr;
             }
         }

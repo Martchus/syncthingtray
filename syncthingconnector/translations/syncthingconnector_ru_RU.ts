@@ -54,54 +54,94 @@
         <translation>Не удалось определить состояние батареи</translation>
     </message>
     <message>
-        <location filename="../runtimecondition.cpp" line="879"/>
-        <source>Syncthing is temporarily stopped due to metered connection</source>
-        <translation>Syncthing временно остановлен из-за лимитного подключения</translation>
+        <location filename="../runtimecondition.cpp" line="878"/>
+        <source>Paused: metered connection</source>
+        <translation>Приостановлено: лимитное подключение</translation>
     </message>
     <message>
         <location filename="../runtimecondition.cpp" line="878"/>
-        <source>Syncthing is temporarily paused due to metered connection</source>
-        <translation>Syncthing временно приостановлен из-за лимитного подключения</translation>
+        <source>Stopped: metered connection</source>
+        <translation>Остановлено: лимитное подключение</translation>
     </message>
     <message>
-        <location filename="../runtimecondition.cpp" line="882"/>
-        <source>Syncthing is temporarily stopped due to battery saving mode</source>
-        <translation>Syncthing временно остановлен из-за режима экономии энергии</translation>
+        <location filename="../runtimecondition.cpp" line="880"/>
+        <source>Paused: battery saving mode</source>
+        <translation>Приостановлено: режим экономии заряда батареи</translation>
     </message>
     <message>
-        <location filename="../runtimecondition.cpp" line="881"/>
-        <source>Syncthing is temporarily paused due to battery saving mode</source>
-        <translation>Syncthing временно приостановлен из-за режима экономии энергии</translation>
+        <location filename="../runtimecondition.cpp" line="880"/>
+        <source>Stopped: battery saving mode</source>
+        <translation>Остановлено: режим экономии заряда батареи</translation>
     </message>
     <message>
-        <location filename="../runtimecondition.cpp" line="887"/>
-        <source>Syncthing is temporarily stopped due to running on battery</source>
-        <translation>Syncthing временно остановлен при работе от батареи</translation>
+        <location filename="../runtimecondition.cpp" line="884"/>
+        <source>Paused: on battery</source>
+        <translation>Приостановлено: от батареи</translation>
+    </message>
+    <message>
+        <location filename="../runtimecondition.cpp" line="884"/>
+        <source>Stopped: on battery</source>
+        <translation>Остановлено: от батареи</translation>
     </message>
     <message>
         <location filename="../runtimecondition.cpp" line="886"/>
+        <source>Paused: low battery</source>
+        <translation>Приостановлено: низкий заряд батареи</translation>
+    </message>
+    <message>
+        <location filename="../runtimecondition.cpp" line="886"/>
+        <source>Stopped: low battery</source>
+        <translation>Остановлено: низкий заряд батареи</translation>
+    </message>
+    <message>
+        <location filename="../runtimecondition.cpp" line="889"/>
+        <source>Paused: by user</source>
+        <translation>Приостановлено: пользователем</translation>
+    </message>
+    <message>
+        <location filename="../runtimecondition.cpp" line="889"/>
+        <source>Stopped: by user</source>
+        <translation>Остановлено: пользователем</translation>
+    </message>
+    <message>
+        <source>Syncthing is temporarily stopped due to metered connection</source>
+        <translation type="vanished">Syncthing временно остановлен из-за лимитного подключения</translation>
+    </message>
+    <message>
+        <source>Syncthing is temporarily paused due to metered connection</source>
+        <translation type="vanished">Syncthing временно приостановлен из-за лимитного подключения</translation>
+    </message>
+    <message>
+        <source>Syncthing is temporarily stopped due to battery saving mode</source>
+        <translation type="vanished">Syncthing временно остановлен из-за режима экономии энергии</translation>
+    </message>
+    <message>
+        <source>Syncthing is temporarily paused due to battery saving mode</source>
+        <translation type="vanished">Syncthing временно приостановлен из-за режима экономии энергии</translation>
+    </message>
+    <message>
+        <source>Syncthing is temporarily stopped due to running on battery</source>
+        <translation type="vanished">Syncthing временно остановлен при работе от батареи</translation>
+    </message>
+    <message>
         <source>Syncthing is temporarily paused due to running on battery</source>
-        <translation>Syncthing временно приостановлен при работе от батареи</translation>
+        <translation type="vanished">Syncthing временно приостановлен при работе от батареи</translation>
     </message>
     <message>
-        <location filename="../runtimecondition.cpp" line="889"/>
         <source>Syncthing is temporarily stopped due to low battery</source>
-        <translation>Syncthing временно остановлен из-за низкого заряда батареи</translation>
+        <translation type="vanished">Syncthing временно остановлен из-за низкого заряда батареи</translation>
     </message>
     <message>
-        <location filename="../runtimecondition.cpp" line="889"/>
         <source>Syncthing is temporarily paused due to low battery</source>
-        <translation>Syncthing временно приостановлен из-за низкого заряда батареи</translation>
+        <translation type="vanished">Syncthing временно приостановлен из-за низкого заряда батареи</translation>
     </message>
     <message>
-        <location filename="../runtimecondition.cpp" line="892"/>
         <source>Syncthing is temporarily stopped manually</source>
-        <translation>Syncthing временно остановлен вручную</translation>
+        <translation type="vanished">Syncthing временно остановлен вручную</translation>
     </message>
     <message>
-        <location filename="../runtimecondition.cpp" line="892"/>
         <source>Syncthing is temporarily paused manually</source>
-        <translation>Syncthing временно приостановлен вручную</translation>
+        <translation type="vanished">Syncthing временно приостановлен вручную</translation>
     </message>
 </context>
 <context>

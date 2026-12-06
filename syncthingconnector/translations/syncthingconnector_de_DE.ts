@@ -54,54 +54,94 @@
         <translation>Akkustatus kann nicht ermittelt werden</translation>
     </message>
     <message>
-        <location filename="../runtimecondition.cpp" line="879"/>
-        <source>Syncthing is temporarily stopped due to metered connection</source>
-        <translation>Syncthing ist aufgrund einer getakteten Verbindung vorübergehend gestoppt</translation>
+        <location filename="../runtimecondition.cpp" line="878"/>
+        <source>Paused: metered connection</source>
+        <translation>Pausiert: getaktete Verbindung</translation>
     </message>
     <message>
         <location filename="../runtimecondition.cpp" line="878"/>
-        <source>Syncthing is temporarily paused due to metered connection</source>
-        <translation>Syncthing ist aufgrund einer getakteten Verbindung vorübergehend pausiert</translation>
+        <source>Stopped: metered connection</source>
+        <translation>Gestoppt: getaktete Verbindung</translation>
     </message>
     <message>
-        <location filename="../runtimecondition.cpp" line="882"/>
-        <source>Syncthing is temporarily stopped due to battery saving mode</source>
-        <translation>Syncthing ist aufgrund des Energiesparmodus vorübergehend gestoppt</translation>
+        <location filename="../runtimecondition.cpp" line="880"/>
+        <source>Paused: battery saving mode</source>
+        <translation>Pausiert: Energiesparmodus</translation>
     </message>
     <message>
-        <location filename="../runtimecondition.cpp" line="881"/>
-        <source>Syncthing is temporarily paused due to battery saving mode</source>
-        <translation>Syncthing ist aufgrund des Energiesparmodus vorübergehend pausiert</translation>
+        <location filename="../runtimecondition.cpp" line="880"/>
+        <source>Stopped: battery saving mode</source>
+        <translation>Gestoppt: Energiesparmodus</translation>
     </message>
     <message>
-        <location filename="../runtimecondition.cpp" line="887"/>
-        <source>Syncthing is temporarily stopped due to running on battery</source>
-        <translation>Syncthing ist aufgrund des Akkubetriebs vorübergehend gestoppt</translation>
+        <location filename="../runtimecondition.cpp" line="884"/>
+        <source>Paused: on battery</source>
+        <translation>Pausiert: im Akkubetrieb</translation>
+    </message>
+    <message>
+        <location filename="../runtimecondition.cpp" line="884"/>
+        <source>Stopped: on battery</source>
+        <translation>Gestoppt: im Akkubetrieb</translation>
     </message>
     <message>
         <location filename="../runtimecondition.cpp" line="886"/>
+        <source>Paused: low battery</source>
+        <translation>Pausiert: niedriger Akkustand</translation>
+    </message>
+    <message>
+        <location filename="../runtimecondition.cpp" line="886"/>
+        <source>Stopped: low battery</source>
+        <translation>Gestoppt: niedriger Akkustand</translation>
+    </message>
+    <message>
+        <location filename="../runtimecondition.cpp" line="889"/>
+        <source>Paused: by user</source>
+        <translation>Pausiert: manuell</translation>
+    </message>
+    <message>
+        <location filename="../runtimecondition.cpp" line="889"/>
+        <source>Stopped: by user</source>
+        <translation>Gestoppt: manuell</translation>
+    </message>
+    <message>
+        <source>Syncthing is temporarily stopped due to metered connection</source>
+        <translation type="vanished">Syncthing ist aufgrund einer getakteten Verbindung vorübergehend gestoppt</translation>
+    </message>
+    <message>
+        <source>Syncthing is temporarily paused due to metered connection</source>
+        <translation type="vanished">Syncthing ist aufgrund einer getakteten Verbindung vorübergehend pausiert</translation>
+    </message>
+    <message>
+        <source>Syncthing is temporarily stopped due to battery saving mode</source>
+        <translation type="vanished">Syncthing ist aufgrund des Energiesparmodus vorübergehend gestoppt</translation>
+    </message>
+    <message>
+        <source>Syncthing is temporarily paused due to battery saving mode</source>
+        <translation type="vanished">Syncthing ist aufgrund des Energiesparmodus vorübergehend pausiert</translation>
+    </message>
+    <message>
+        <source>Syncthing is temporarily stopped due to running on battery</source>
+        <translation type="vanished">Syncthing ist aufgrund des Akkubetriebs vorübergehend gestoppt</translation>
+    </message>
+    <message>
         <source>Syncthing is temporarily paused due to running on battery</source>
-        <translation>Syncthing ist aufgrund des Akkubetriebs vorübergehend pausiert</translation>
+        <translation type="vanished">Syncthing ist aufgrund des Akkubetriebs vorübergehend pausiert</translation>
     </message>
     <message>
-        <location filename="../runtimecondition.cpp" line="889"/>
         <source>Syncthing is temporarily stopped due to low battery</source>
-        <translation>Syncthing ist aufgrund des niedrigen Akkustands vorübergehend gestoppt</translation>
+        <translation type="vanished">Syncthing ist aufgrund des niedrigen Akkustands vorübergehend gestoppt</translation>
     </message>
     <message>
-        <location filename="../runtimecondition.cpp" line="889"/>
         <source>Syncthing is temporarily paused due to low battery</source>
-        <translation>Syncthing ist aufgrund des niedrigen Akkustands vorübergehend pausiert</translation>
+        <translation type="vanished">Syncthing ist aufgrund des niedrigen Akkustands vorübergehend pausiert</translation>
     </message>
     <message>
-        <location filename="../runtimecondition.cpp" line="892"/>
         <source>Syncthing is temporarily stopped manually</source>
-        <translation>Syncthing ist vorübergehend manuell gestoppt</translation>
+        <translation type="vanished">Syncthing ist vorübergehend manuell gestoppt</translation>
     </message>
     <message>
-        <location filename="../runtimecondition.cpp" line="892"/>
         <source>Syncthing is temporarily paused manually</source>
-        <translation>Syncthing ist vorübergehend manuell pausiert</translation>
+        <translation type="vanished">Syncthing ist vorübergehend manuell pausiert</translation>
     </message>
 </context>
 <context>

@@ -134,14 +134,14 @@ void SyncthingLauncher::setRunning(bool running, LibSyncthing::RuntimeOptions &&
 QString SyncthingLauncher::runningStatus() const
 {
     if (isRunning()) {
-        return tr("Syncthing is running");
+        return tr("Running");
     } else if (m_stoppedDueToRuntimeCond) {
         const auto msg = m_runtimeCondition.stopStatusMessage();
-        return msg.isEmpty() ? tr("Syncthing is temporarily stopped due to runtime condition") : msg;
+        return msg.isEmpty() ? tr("Stopped: runtime condition") : msg;
     } else if (m_lastExitStatus.has_value()) {
-        return tr("Syncthing exited with status %1").arg(m_lastExitStatus.value().code);
+        return tr("Exited with status %1").arg(m_lastExitStatus.value().code);
     } else {
-        return tr("Syncthing is not running");
+        return tr("Not running");
     }
 }
 

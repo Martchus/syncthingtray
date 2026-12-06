@@ -875,21 +875,18 @@ QString RuntimeCondition::stopStatusMessage(bool onlyPaused) const
 QString RuntimeCondition::stopStatusMessage(Conditions conditions, bool onlyPaused) const
 {
     if (conditions && Conditions::Metered && m_metered.value_or(false)) {
-        return onlyPaused ? tr("Syncthing is temporarily paused due to metered connection")
-                          : tr("Syncthing is temporarily stopped due to metered connection");
+        return onlyPaused ? tr("Paused: metered connection") : tr("Stopped: metered connection");
     } else if (conditions && Conditions::BatterySaving && m_batterySaving.value_or(false)) {
-        return onlyPaused ? tr("Syncthing is temporarily paused due to battery saving mode")
-                          : tr("Syncthing is temporarily stopped due to battery saving mode");
+        return onlyPaused ? tr("Paused: battery saving mode") : tr("Stopped: battery saving mode");
     } else if (conditions && Conditions::OnBattery && isOnBattery().value_or(false)
         && (batteryLevel().value_or(100) < m_batteryPercentage || m_batteryPercentage == 100)) {
         if (m_batteryPercentage == 100) {
-            return onlyPaused ? tr("Syncthing is temporarily paused due to running on battery")
-                              : tr("Syncthing is temporarily stopped due to running on battery");
+            return onlyPaused ? tr("Paused: on battery") : tr("Stopped: on battery");
         } else {
-            return onlyPaused ? tr("Syncthing is temporarily paused due to low battery") : tr("Syncthing is temporarily stopped due to low battery");
+            return onlyPaused ? tr("Paused: low battery") : tr("Stopped: low battery");
         }
     } else if (conditions && Conditions::ForceSuspend) {
-        return onlyPaused ? tr("Syncthing is temporarily paused manually") : tr("Syncthing is temporarily stopped manually");
+        return onlyPaused ? tr("Paused: by user") : tr("Stopped: by user");
     }
     return QString();
 }

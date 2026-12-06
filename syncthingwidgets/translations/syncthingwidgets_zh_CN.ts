@@ -763,28 +763,24 @@
 <context>
     <name>Data::SyncthingLauncher</name>
     <message>
-        <location filename="../misc/syncthinglauncher.cpp" line="137"/>
         <source>Syncthing is running</source>
-        <translation>Syncthing 正在运行</translation>
+        <translation type="vanished">Syncthing 正在运行</translation>
     </message>
     <message>
         <source>Syncthing is temporarily stopped due to metered connection</source>
         <translation type="vanished">Syncthing 因按流量计费连接而暂时停止</translation>
     </message>
     <message>
-        <location filename="../misc/syncthinglauncher.cpp" line="140"/>
         <source>Syncthing is temporarily stopped due to runtime condition</source>
-        <translation>由于运行时条件，Syncthing 已临时停止</translation>
+        <translation type="vanished">由于运行时条件，Syncthing 已临时停止</translation>
     </message>
     <message>
-        <location filename="../misc/syncthinglauncher.cpp" line="142"/>
         <source>Syncthing exited with status %1</source>
-        <translation>Syncthing 已退出，状态为 %1</translation>
+        <translation type="vanished">Syncthing 已退出，状态为 %1</translation>
     </message>
     <message>
-        <location filename="../misc/syncthinglauncher.cpp" line="144"/>
         <source>Syncthing is not running</source>
-        <translation>Syncthing 未运行</translation>
+        <translation type="vanished">Syncthing 未运行</translation>
     </message>
     <message>
         <source>Network connection is metered</source>
@@ -797,6 +793,26 @@
     <message>
         <source>State of network connection cannot be determined</source>
         <translation type="vanished">无法确定网络连接的状态</translation>
+    </message>
+    <message>
+        <location filename="../misc/syncthinglauncher.cpp" line="137"/>
+        <source>Running</source>
+        <translation>运行中</translation>
+    </message>
+    <message>
+        <location filename="../misc/syncthinglauncher.cpp" line="140"/>
+        <source>Stopped: runtime condition</source>
+        <translation>已停止：运行时条件</translation>
+    </message>
+    <message>
+        <location filename="../misc/syncthinglauncher.cpp" line="142"/>
+        <source>Exited with status %1</source>
+        <translation>已退出，状态为 %1</translation>
+    </message>
+    <message>
+        <location filename="../misc/syncthinglauncher.cpp" line="144"/>
+        <source>Not running</source>
+        <translation>未运行</translation>
     </message>
     <message>
         <location filename="../misc/syncthinglauncher.cpp" line="181"/>
@@ -3384,9 +3400,8 @@
 <context>
     <name>QtGui::AppBase</name>
     <message>
-        <location filename="../quick/appbase.cpp" line="72"/>
         <source>Not connected to backend.</source>
-        <translation>未连接到后台。</translation>
+        <translation type="vanished">未连接到后台。</translation>
     </message>
     <message>
         <location filename="../quick/appbase.cpp" line="74"/>
@@ -3394,17 +3409,34 @@
         <translation>正在等待后台 …</translation>
     </message>
     <message numerus="yes">
-        <location filename="../quick/appbase.cpp" line="77"/>
         <source>There are %n notification(s)/error(s).</source>
-        <translation>
+        <translation type="vanished">
             <numerusform>有 %n 个通知/错误。</numerusform>
         </translation>
     </message>
     <message numerus="yes">
-        <location filename="../quick/appbase.cpp" line="79"/>
         <source>There are %n Syncthing API error(s).</source>
-        <translation>
+        <translation type="vanished">
             <numerusform>有 %n 个 Syncthing API 错误。</numerusform>
+        </translation>
+    </message>
+    <message>
+        <location filename="../quick/appbase.cpp" line="72"/>
+        <source>Not connected to backend</source>
+        <translation>未连接到后端</translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../quick/appbase.cpp" line="77"/>
+        <source>%n notification(s)/error(s)</source>
+        <translation>
+            <numerusform>%n 个通知/错误</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../quick/appbase.cpp" line="79"/>
+        <source>%n Syncthing API error(s)</source>
+        <translation>
+            <numerusform>%n 个 Syncthing API 错误</numerusform>
         </translation>
     </message>
     <message>
@@ -5708,83 +5740,118 @@ You can try to select a different graphics backend in the appearance settings or
         <translation>点击以立即连接</translation>
     </message>
     <message>
-        <location filename="../misc/statusinfo.cpp" line="59"/>
         <source>Reconnecting …</source>
-        <translation>正在重新连接...</translation>
+        <translation type="vanished">正在重新连接...</translation>
     </message>
     <message>
-        <location filename="../misc/statusinfo.cpp" line="66"/>
-        <location filename="../misc/statusinfo.cpp" line="92"/>
         <source>Synchronization is ongoing</source>
-        <translation>同步正在进行中</translation>
+        <translation type="vanished">同步正在进行中</translation>
     </message>
     <message>
         <location filename="../misc/statusinfo.cpp" line="67"/>
-        <location filename="../misc/statusinfo.cpp" line="71"/>
+        <location filename="../misc/statusinfo.cpp" line="72"/>
         <source>At least one folder is out of sync</source>
         <translation>至少有一个目录未同步</translation>
     </message>
     <message>
-        <location filename="../misc/statusinfo.cpp" line="75"/>
+        <location filename="../misc/statusinfo.cpp" line="76"/>
         <source>Notifications available</source>
         <translation>通知可用</translation>
     </message>
     <message>
-        <location filename="../misc/statusinfo.cpp" line="80"/>
         <source>Syncthing is idling</source>
-        <translation>Syncthing 空闲中</translation>
+        <translation type="vanished">Syncthing 空闲中</translation>
     </message>
     <message>
-        <location filename="../misc/statusinfo.cpp" line="84"/>
         <source>Syncthing is scanning</source>
-        <translation>Syncthing 扫描中</translation>
+        <translation type="vanished">Syncthing 扫描中</translation>
     </message>
     <message>
-        <location filename="../misc/statusinfo.cpp" line="88"/>
+        <location filename="../misc/statusinfo.cpp" line="90"/>
         <source>At least one device is paused</source>
         <translation>至少有一个设备已暂停</translation>
     </message>
     <message>
-        <location filename="../misc/statusinfo.cpp" line="96"/>
+        <location filename="../misc/statusinfo.cpp" line="99"/>
         <source>At least one remote folder is not in sync</source>
         <translation>至少有一个远程目录未同步</translation>
     </message>
     <message>
-        <location filename="../misc/statusinfo.cpp" line="100"/>
+        <location filename="../misc/statusinfo.cpp" line="103"/>
         <source>No remote device connected</source>
         <translation>未连接远程设备</translation>
     </message>
     <message>
-        <location filename="../misc/statusinfo.cpp" line="104"/>
         <source>Status is unknown</source>
-        <translation>状态未知</translation>
+        <translation type="vanished">状态未知</translation>
     </message>
     <message>
-        <location filename="../misc/statusinfo.cpp" line="127"/>
+        <location filename="../misc/statusinfo.cpp" line="130"/>
         <source>Not connected to other devices</source>
         <translation>未连接到其他设备</translation>
     </message>
     <message numerus="yes">
-        <location filename="../misc/statusinfo.cpp" line="152"/>
+        <location filename="../misc/statusinfo.cpp" line="155"/>
         <source>Connected to %1 devices</source>
         <translation>
             <numerusform>已连接 %1 个设备</numerusform>
         </translation>
     </message>
     <message numerus="yes">
-        <location filename="../misc/statusinfo.cpp" line="156"/>
+        <location filename="../misc/statusinfo.cpp" line="159"/>
         <source>Connected to %1 and %2 other devices</source>
         <translation>
             <numerusform>已连接到 %1 和 %2 个其他设备</numerusform>
         </translation>
     </message>
     <message>
-        <location filename="../misc/statusinfo.cpp" line="154"/>
+        <location filename="../misc/statusinfo.cpp" line="157"/>
         <source>Connected to %1 and %2</source>
         <translation>已连接到 %1 和 %2</translation>
     </message>
     <message>
-        <location filename="../misc/statusinfo.cpp" line="161"/>
+        <location filename="../misc/statusinfo.cpp" line="59"/>
+        <source>Reconnecting to Syncthing …</source>
+        <translation>正在重新连接到 Syncthing …</translation>
+    </message>
+    <message>
+        <location filename="../misc/statusinfo.cpp" line="66"/>
+        <location filename="../misc/statusinfo.cpp" line="94"/>
+        <source>Synchronizing</source>
+        <translation>同步中</translation>
+    </message>
+    <message>
+        <location filename="../misc/statusinfo.cpp" line="71"/>
+        <source>Out of sync</source>
+        <translation>不同步</translation>
+    </message>
+    <message>
+        <location filename="../misc/statusinfo.cpp" line="81"/>
+        <source>Idling</source>
+        <translation>空闲中</translation>
+    </message>
+    <message>
+        <location filename="../misc/statusinfo.cpp" line="85"/>
+        <source>Scanning</source>
+        <translation>扫描</translation>
+    </message>
+    <message>
+        <location filename="../misc/statusinfo.cpp" line="89"/>
+        <source>Device paused</source>
+        <translation>设备已暂停</translation>
+    </message>
+    <message>
+        <location filename="../misc/statusinfo.cpp" line="98"/>
+        <source>Remote not in sync</source>
+        <translation>远程未同步</translation>
+    </message>
+    <message>
+        <location filename="../misc/statusinfo.cpp" line="107"/>
+        <source>Unknown</source>
+        <translation>未知</translation>
+    </message>
+    <message>
+        <location filename="../misc/statusinfo.cpp" line="164"/>
         <source>Connected to %1</source>
         <translation>已连接到 %1</translation>
     </message>

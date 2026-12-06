@@ -54,54 +54,94 @@
         <translation>无法确定电池状态</translation>
     </message>
     <message>
-        <location filename="../runtimecondition.cpp" line="879"/>
-        <source>Syncthing is temporarily stopped due to metered connection</source>
-        <translation>Syncthing 因按流量计费连接而暂时停止</translation>
+        <location filename="../runtimecondition.cpp" line="878"/>
+        <source>Paused: metered connection</source>
+        <translation>暂停：按流量计费的连接</translation>
     </message>
     <message>
         <location filename="../runtimecondition.cpp" line="878"/>
-        <source>Syncthing is temporarily paused due to metered connection</source>
-        <translation>Syncthing 因按流量计费连接而暂时暂停</translation>
+        <source>Stopped: metered connection</source>
+        <translation>已停止：按流量计费的连接</translation>
     </message>
     <message>
-        <location filename="../runtimecondition.cpp" line="882"/>
-        <source>Syncthing is temporarily stopped due to battery saving mode</source>
-        <translation>Syncthing 因省电模式而暂时停止</translation>
+        <location filename="../runtimecondition.cpp" line="880"/>
+        <source>Paused: battery saving mode</source>
+        <translation>暂停：省电模式</translation>
     </message>
     <message>
-        <location filename="../runtimecondition.cpp" line="881"/>
-        <source>Syncthing is temporarily paused due to battery saving mode</source>
-        <translation>Syncthing 因省电模式而暂时暂停</translation>
+        <location filename="../runtimecondition.cpp" line="880"/>
+        <source>Stopped: battery saving mode</source>
+        <translation>已停止：省电模式</translation>
     </message>
     <message>
-        <location filename="../runtimecondition.cpp" line="887"/>
-        <source>Syncthing is temporarily stopped due to running on battery</source>
-        <translation>Syncthing 因使用电池供电而暂时停止</translation>
+        <location filename="../runtimecondition.cpp" line="884"/>
+        <source>Paused: on battery</source>
+        <translation>暂停：使用电池</translation>
+    </message>
+    <message>
+        <location filename="../runtimecondition.cpp" line="884"/>
+        <source>Stopped: on battery</source>
+        <translation>已停止：使用电池</translation>
     </message>
     <message>
         <location filename="../runtimecondition.cpp" line="886"/>
+        <source>Paused: low battery</source>
+        <translation>暂停：电池电量低</translation>
+    </message>
+    <message>
+        <location filename="../runtimecondition.cpp" line="886"/>
+        <source>Stopped: low battery</source>
+        <translation>已停止：电池电量低</translation>
+    </message>
+    <message>
+        <location filename="../runtimecondition.cpp" line="889"/>
+        <source>Paused: by user</source>
+        <translation>暂停：由用户</translation>
+    </message>
+    <message>
+        <location filename="../runtimecondition.cpp" line="889"/>
+        <source>Stopped: by user</source>
+        <translation>已停止：由用户</translation>
+    </message>
+    <message>
+        <source>Syncthing is temporarily stopped due to metered connection</source>
+        <translation type="vanished">Syncthing 因按流量计费连接而暂时停止</translation>
+    </message>
+    <message>
+        <source>Syncthing is temporarily paused due to metered connection</source>
+        <translation type="vanished">Syncthing 因按流量计费连接而暂时暂停</translation>
+    </message>
+    <message>
+        <source>Syncthing is temporarily stopped due to battery saving mode</source>
+        <translation type="vanished">Syncthing 因省电模式而暂时停止</translation>
+    </message>
+    <message>
+        <source>Syncthing is temporarily paused due to battery saving mode</source>
+        <translation type="vanished">Syncthing 因省电模式而暂时暂停</translation>
+    </message>
+    <message>
+        <source>Syncthing is temporarily stopped due to running on battery</source>
+        <translation type="vanished">Syncthing 因使用电池供电而暂时停止</translation>
+    </message>
+    <message>
         <source>Syncthing is temporarily paused due to running on battery</source>
-        <translation>Syncthing 因使用电池供电而暂时暂停</translation>
+        <translation type="vanished">Syncthing 因使用电池供电而暂时暂停</translation>
     </message>
     <message>
-        <location filename="../runtimecondition.cpp" line="889"/>
         <source>Syncthing is temporarily stopped due to low battery</source>
-        <translation>Syncthing 因电量过低而暂时停止</translation>
+        <translation type="vanished">Syncthing 因电量过低而暂时停止</translation>
     </message>
     <message>
-        <location filename="../runtimecondition.cpp" line="889"/>
         <source>Syncthing is temporarily paused due to low battery</source>
-        <translation>Syncthing 因电量过低而暂时暂停</translation>
+        <translation type="vanished">Syncthing 因电量过低而暂时暂停</translation>
     </message>
     <message>
-        <location filename="../runtimecondition.cpp" line="892"/>
         <source>Syncthing is temporarily stopped manually</source>
-        <translation>Syncthing 已手动暂时停止</translation>
+        <translation type="vanished">Syncthing 已手动暂时停止</translation>
     </message>
     <message>
-        <location filename="../runtimecondition.cpp" line="892"/>
         <source>Syncthing is temporarily paused manually</source>
-        <translation>Syncthing 已手动暂时暂停</translation>
+        <translation type="vanished">Syncthing 已手动暂时暂停</translation>
     </message>
 </context>
 <context>

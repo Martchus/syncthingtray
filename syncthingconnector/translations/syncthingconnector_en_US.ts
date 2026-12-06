@@ -54,53 +54,53 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../runtimecondition.cpp" line="879"/>
-        <source>Syncthing is temporarily stopped due to metered connection</source>
+        <location filename="../runtimecondition.cpp" line="878"/>
+        <source>Paused: metered connection</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../runtimecondition.cpp" line="878"/>
-        <source>Syncthing is temporarily paused due to metered connection</source>
+        <source>Stopped: metered connection</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../runtimecondition.cpp" line="882"/>
-        <source>Syncthing is temporarily stopped due to battery saving mode</source>
+        <location filename="../runtimecondition.cpp" line="880"/>
+        <source>Paused: battery saving mode</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../runtimecondition.cpp" line="881"/>
-        <source>Syncthing is temporarily paused due to battery saving mode</source>
+        <location filename="../runtimecondition.cpp" line="880"/>
+        <source>Stopped: battery saving mode</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../runtimecondition.cpp" line="887"/>
-        <source>Syncthing is temporarily stopped due to running on battery</source>
+        <location filename="../runtimecondition.cpp" line="884"/>
+        <source>Paused: on battery</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../runtimecondition.cpp" line="884"/>
+        <source>Stopped: on battery</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../runtimecondition.cpp" line="886"/>
-        <source>Syncthing is temporarily paused due to running on battery</source>
+        <source>Paused: low battery</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../runtimecondition.cpp" line="886"/>
+        <source>Stopped: low battery</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../runtimecondition.cpp" line="889"/>
-        <source>Syncthing is temporarily stopped due to low battery</source>
+        <source>Paused: by user</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../runtimecondition.cpp" line="889"/>
-        <source>Syncthing is temporarily paused due to low battery</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../runtimecondition.cpp" line="892"/>
-        <source>Syncthing is temporarily stopped manually</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../runtimecondition.cpp" line="892"/>
-        <source>Syncthing is temporarily paused manually</source>
+        <source>Stopped: by user</source>
         <translation type="unfinished"></translation>
     </message>
 </context>

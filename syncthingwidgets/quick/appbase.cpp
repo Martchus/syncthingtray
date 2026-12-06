@@ -69,14 +69,14 @@ const QString &AppBase::status()
     }
     switch (m_data.connection()->status()) {
     case Data::SyncthingStatus::Disconnected:
-        return m_status.emplace(tr("Not connected to backend."));
+        return m_status.emplace(tr("Not connected to backend"));
     case Data::SyncthingStatus::Reconnecting:
         return m_status.emplace(tr("Waiting for backend …"));
     default:
         if (const auto errorCount = m_data.connection()->errors().size()) {
-            return m_status.emplace(tr("There are %n notification(s)/error(s).", nullptr, static_cast<int>(errorCount)));
+            return m_status.emplace(tr("%n notification(s)/error(s)", nullptr, static_cast<int>(errorCount)));
         } else if (const auto internalErrorCount = m_internalErrors.size()) {
-            return m_status.emplace(tr("There are %n Syncthing API error(s).", nullptr, static_cast<int>(internalErrorCount)));
+            return m_status.emplace(tr("%n Syncthing API error(s)", nullptr, static_cast<int>(internalErrorCount)));
         }
         return m_status.emplace();
     }
