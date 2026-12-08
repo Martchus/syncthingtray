@@ -28,7 +28,12 @@ const QVector<int> &SyncthingModel::colorRoles() const
 
 void SyncthingModel::invalidateTopLevelIndicies(const QVector<int> &affectedRoles)
 {
-    emit dataChanged(index(0, 0), index(rowCount() - 1, columnCount() - 1), affectedRoles);
+    const auto rows = rowCount();
+    const auto columns = columnCount();
+    if (rows <= 0 || columns <= 0) {
+        return;
+    }
+    emit dataChanged(index(0, 0), index(rows - 1, columns - 1), affectedRoles);
 }
 
 void SyncthingModel::invalidateNestedIndicies(const QVector<int> &affectedRoles)
@@ -130,11 +135,11 @@ void SyncthingModel::setSingleColumnMode(bool singleColumnModeEnabled)
     if (m_singleColumnMode != singleColumnModeEnabled) {
         if (m_singleColumnMode) {
             beginInsertColumns(QModelIndex(), 1, 1);
-            m_singleColumnMode = true;
+            m_singleColumnMode = false;
             endInsertColumns();
         } else {
             beginRemoveColumns(QModelIndex(), 1, 1);
-            m_singleColumnMode = false;
+            m_singleColumnMode = true;
             endRemoveColumns();
         }
     }
