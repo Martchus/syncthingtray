@@ -258,8 +258,9 @@ void SyncthingDownloadModel::downloadProgressChanged()
                 if (newPendingItemCount) {
                     static const QVector<int> roles({ Qt::DisplayRole, Qt::EditRole, Qt::DecorationRole, Qt::ForegroundRole, Qt::ToolTipRole,
                         ItemPercentage, ItemProgressLabel, ItemPath });
-                    emit dataChanged(parentIndex, index(row, 1), roles);
-                    emit dataChanged(index(0, 0, parentIndex), index(static_cast<int>(newPendingItemCount - 1), 1, parentIndex), roles);
+                    emit dataChanged(parentIndex, index(row, columnCount() - 1), roles);
+                    emit dataChanged(
+                        index(0, 0, parentIndex), index(static_cast<int>(newPendingItemCount - 1), columnCount(parentIndex) - 1, parentIndex), roles);
                 }
 
             } else {
@@ -268,7 +269,7 @@ void SyncthingDownloadModel::downloadProgressChanged()
                 m_pendingDirs.emplace_back(&dirInfo, 0);
                 endInsertRows();
                 // add new pending items
-                beginInsertRows(index(row, row), 0, static_cast<int>(dirInfo.downloadingItems.size() - 1));
+                beginInsertRows(index(row, 0), 0, static_cast<int>(dirInfo.downloadingItems.size() - 1));
                 m_pendingDirs.back().pendingItems = dirInfo.downloadingItems.size();
                 endInsertRows();
             }
