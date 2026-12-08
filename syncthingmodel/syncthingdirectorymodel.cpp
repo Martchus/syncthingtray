@@ -77,16 +77,16 @@ void SyncthingDirectoryModel::setSdCardPaths(const QStringList &sdCardPaths)
 
 QModelIndex SyncthingDirectoryModel::index(int row, int column, const QModelIndex &parent) const
 {
+    if (!hasIndex(row, column, parent)) {
+        return QModelIndex();
+    }
     if (!parent.isValid()) {
         // top-level: all dir labels/IDs
-        if (row < rowCount(parent)) {
-            return createIndex(row, column, static_cast<quintptr>(-1));
-        }
-    } else if (!parent.parent().isValid()) {
+        return createIndex(row, column, static_cast<quintptr>(-1));
+    }
+    if (!parent.parent().isValid()) {
         // dir-level: dir attributes
-        if (row < rowCount(parent)) {
-            return createIndex(row, column, static_cast<quintptr>(parent.row()));
-        }
+        return createIndex(row, column, static_cast<quintptr>(parent.row()));
     }
     return QModelIndex();
 }

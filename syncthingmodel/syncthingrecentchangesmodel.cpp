@@ -46,7 +46,7 @@ const QVector<int> &SyncthingRecentChangesModel::colorRoles() const
 
 QModelIndex SyncthingRecentChangesModel::index(int row, int column, const QModelIndex &parent) const
 {
-    if (static_cast<size_t>(row) >= m_changes.size() || parent.isValid()) {
+    if (!hasIndex(row, column, parent)) {
         return QModelIndex();
     }
     return createIndex(row, column, static_cast<quintptr>(-1));

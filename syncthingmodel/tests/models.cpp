@@ -79,7 +79,8 @@ void ModelTests::cleanupTestCase()
 
 void ModelTests::testDirectoryModel()
 {
-    const auto model = Data::SyncthingDirectoryModel(m_connection);
+    auto model = Data::SyncthingDirectoryModel(m_connection);
+    model.setSingleColumnMode(false);
     QCOMPARE(model.rowCount(QModelIndex()), 3);
     QCOMPARE(model.index(0, 0).data(), QStringLiteral("A folder"));
     QCOMPARE(model.index(1, 0).data(), QStringLiteral("Yet another folder"));
@@ -98,11 +99,19 @@ void ModelTests::testDirectoryModel()
     QCOMPARE(model.rowCount(folder2Idx), 11);
     QCOMPARE(model.index(0, 1, folder3Idx).data(), QStringLiteral("forever-alone"));
     QCOMPARE(model.index(1, 1, folder3Idx).data(), QStringLiteral("..."));
+
+    // test single column mode
+    model.setSingleColumnMode(true);
+    QCOMPARE(model.columnCount(QModelIndex()), 1);
+    const auto folder1SingleColIdx = model.index(0, 0);
+    QCOMPARE(model.index(0, 0, folder1SingleColIdx).data(Data::SyncthingDirectoryModel::DirectoryDetail), QStringLiteral("GXWxf-3zgnU"));
+    QCOMPARE(model.index(0, 1, folder1SingleColIdx).isValid(), false);
 }
 
 void ModelTests::testDevicesModel()
 {
-    const auto model = Data::SyncthingDeviceModel(m_connection);
+    auto model = Data::SyncthingDeviceModel(m_connection);
+    model.setSingleColumnMode(false);
     QCOMPARE(model.rowCount(QModelIndex()), 2);
     QCOMPARE(model.index(0, 0).data(), QStringLiteral("Myself"));
     QCOMPARE(model.index(0, 1).data(), QStringLiteral("This Device"));
@@ -136,6 +145,14 @@ void ModelTests::testDevicesModel()
     QCOMPARE(model.index(5, 1, dev2Idx).data(), QStringLiteral("none"));
     QCOMPARE(model.index(6, 0, dev2Idx).data(), QStringLiteral("Introducer"));
     QCOMPARE(model.index(6, 1, dev2Idx).data(), QStringLiteral("no"));
+
+    // test single column mode
+    model.setSingleColumnMode(true);
+    QCOMPARE(model.columnCount(QModelIndex()), 1);
+    const auto dev1SingleColIdx = model.index(0, 0);
+    QCOMPARE(model.index(0, 0, dev1SingleColIdx).data(Data::SyncthingDeviceModel::DeviceDetail),
+        QStringLiteral("P56IOI7-MZJNU2Y-IQGDREY-DM2MGTI-MGL3BXN-PQ6W5BM-TBBZ4TJ-XZWICQ2"));
+    QCOMPARE(model.index(0, 1, dev1SingleColIdx).isValid(), false);
 }
 
 void ModelTests::testFileModel()
