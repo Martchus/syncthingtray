@@ -39,7 +39,7 @@ const QVector<int> &SyncthingErrorModel::colorRoles() const
 
 QModelIndex SyncthingErrorModel::index(int row, int column, const QModelIndex &parent) const
 {
-    if (parent.isValid() || static_cast<std::size_t>(row) >= m_connection.errors().size()) {
+    if (!hasIndex(row, column, parent)) {
         return QModelIndex();
     }
     return createIndex(row, column, static_cast<quintptr>(-1));
@@ -152,7 +152,7 @@ void SyncthingErrorModel::handleNewErrors(const std::vector<Data::SyncthingError
     case SyncthingErrorModel::Change::None:
         if (!errors.empty()) {
             emit dataChanged(
-                index(0, 0), index(static_cast<int>(errors.size() - 1), 2), QVector<int>({ Qt::DisplayRole, Qt::EditRole, When, Message }));
+                index(0, 0), index(static_cast<int>(errors.size() - 1), 1), QVector<int>({ Qt::DisplayRole, Qt::EditRole, When, Message }));
         }
         break;
     case SyncthingErrorModel::Change::Reset:
@@ -161,7 +161,7 @@ void SyncthingErrorModel::handleNewErrors(const std::vector<Data::SyncthingError
     case SyncthingErrorModel::Change::Append:
         endInsertRows();
         if (auto changedRows = static_cast<int>(errors.size()) - 1 - m_currentAppendCount; changedRows >= 0) {
-            emit dataChanged(index(0, 0), index(changedRows, 2), QVector<int>({ Qt::DisplayRole, Qt::EditRole, When, Message }));
+            emit dataChanged(index(0, 0), index(changedRows, 1), QVector<int>({ Qt::DisplayRole, Qt::EditRole, When, Message }));
         }
         break;
     }
