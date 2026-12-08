@@ -401,9 +401,11 @@ void SyncthingDeviceModel::devStatusChanged(const SyncthingDev &dev, int index)
     static const QVector<int> modelRoles1({ Qt::DisplayRole, Qt::EditRole, Qt::DecorationRole, Qt::ForegroundRole, DevicePaused, DeviceStatus,
         DeviceStatusString, DeviceStatusColor, DeviceId, IsThisDevice, IsPinned, DeviceNeededItemsCount, Group });
     emit dataChanged(modelIndex1, modelIndex1, modelRoles1);
-    const QModelIndex modelIndex2(this->index(index, 1, QModelIndex()));
-    static const QVector<int> modelRoles2({ Qt::DisplayRole, Qt::EditRole, Qt::ForegroundRole });
-    emit dataChanged(modelIndex2, modelIndex2, modelRoles2);
+    if (!m_singleColumnMode) {
+        const QModelIndex modelIndex2(this->index(index, 1, QModelIndex()));
+        static const QVector<int> modelRoles2({ Qt::DisplayRole, Qt::EditRole, Qt::ForegroundRole });
+        emit dataChanged(modelIndex2, modelIndex2, modelRoles2);
+    }
 
     // remove/insert detail rows
     const auto oldRowCount = m_rowCount[static_cast<std::size_t>(index)];
@@ -422,10 +424,18 @@ void SyncthingDeviceModel::devStatusChanged(const SyncthingDev &dev, int index)
     }
 
     // update detail rows
-    static const QVector<int> modelRoles3({ Qt::DisplayRole, Qt::EditRole, Qt::ToolTipRole, DeviceDetailTooltip });
-    emit dataChanged(this->index(0, 1, modelIndex1), this->index(newLastRow, 1, modelIndex1), modelRoles3);
-    static const QVector<int> modelRoles4({ Qt::DisplayRole, Qt::EditRole, DeviceDetail, DeviceDetailIcon });
-    emit dataChanged(this->index(0, 0, modelIndex1), this->index(newLastRow, 0, modelIndex1), modelRoles4);
+    if (newLastRow >= 0) {
+        if (m_singleColumnMode) {
+            static const QVector<int> modelRolesDetail(
+                { Qt::DisplayRole, Qt::EditRole, Qt::ToolTipRole, DeviceDetailTooltip, DeviceDetail, DeviceDetailIcon });
+            emit dataChanged(this->index(0, 0, modelIndex1), this->index(newLastRow, 0, modelIndex1), modelRolesDetail);
+        } else {
+            static const QVector<int> modelRoles3({ Qt::DisplayRole, Qt::EditRole, Qt::ToolTipRole, DeviceDetailTooltip });
+            emit dataChanged(this->index(0, 1, modelIndex1), this->index(newLastRow, 1, modelIndex1), modelRoles3);
+            static const QVector<int> modelRoles4({ Qt::DisplayRole, Qt::EditRole, DeviceDetail, DeviceDetailIcon });
+            emit dataChanged(this->index(0, 0, modelIndex1), this->index(newLastRow, 0, modelIndex1), modelRoles4);
+        }
+    }
 }
 
 void SyncthingDeviceModel::handleConfigInvalidated()
