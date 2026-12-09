@@ -555,7 +555,9 @@ void WizardTests::testUiPreferences()
 
     auto *const styleGroupBox = uiPreferencesPage->findChild<QGroupBox *>(QStringLiteral("styleGroupBox"));
     QVERIFY(styleGroupBox != nullptr);
+#if defined(GUI_QTQUICK) && defined(SYNCTHINGWIDGETS_GUI_QTQUICK_MODE_DESKTOP)
     QVERIFY(!styleGroupBox->isHidden());
+#endif
 
     auto *const traditionalUiRadioButton = uiPreferencesPage->findChild<QRadioButton *>(QStringLiteral("traditionalUiRadioButton"));
     auto *const modernUiRadioButton = uiPreferencesPage->findChild<QRadioButton *>(QStringLiteral("modernUiRadioButton"));
@@ -563,14 +565,18 @@ void WizardTests::testUiPreferences()
     QVERIFY(modernUiRadioButton != nullptr);
 
     // verify initial state reflects current configuration
+#if defined(GUI_QTQUICK) && defined(SYNCTHINGWIDGETS_GUI_QTQUICK_MODE_DESKTOP)
     QVERIFY(traditionalUiRadioButton->isChecked());
     QVERIFY(!modernUiRadioButton->isChecked());
+#endif
 
     auto *const browserRadioButton = uiPreferencesPage->findChild<QRadioButton *>(QStringLiteral("browserRadioButton"));
     QVERIFY(browserRadioButton != nullptr);
 
     // select modern UI and default browser
+#if defined(GUI_QTQUICK) && defined(SYNCTHINGWIDGETS_GUI_QTQUICK_MODE_DESKTOP)
     modernUiRadioButton->setChecked(true);
+#endif
     browserRadioButton->setChecked(true);
 
     // review summary on apply page
@@ -580,7 +586,9 @@ void WizardTests::testUiPreferences()
 
     auto *const summaryTextBrowser = applyPage->findChild<QTextBrowser *>(QStringLiteral("summaryTextBrowser"));
     QVERIFY(summaryTextBrowser != nullptr);
+#if defined(GUI_QTQUICK) && defined(SYNCTHINGWIDGETS_GUI_QTQUICK_MODE_DESKTOP)
     QVERIFY(summaryTextBrowser->toPlainText().contains(QStringLiteral("Enable modern UI")));
+#endif
 
     // apply changes and advance to final page
     wizardDlg.next();
@@ -588,7 +596,9 @@ void WizardTests::testUiPreferences()
     QVERIFY(finalPage != nullptr);
 
     // verify settings have been applied
+#if defined(GUI_QTQUICK) && defined(SYNCTHINGWIDGETS_GUI_QTQUICK_MODE_DESKTOP)
     QCOMPARE(settings.appearance.style, 1);
+#endif
     QCOMPARE(settings.webView.mode, Settings::WebView::Mode::Browser);
 
     // open wizard a second time to verify current config is pre-selected and immediately complete
@@ -629,7 +639,9 @@ void WizardTests::testUiPreferences()
 
     auto *const modernUiRadioButton2 = uiPreferencesPage2->findChild<QRadioButton *>(QStringLiteral("modernUiRadioButton"));
     QVERIFY(modernUiRadioButton2 != nullptr);
+#if defined(GUI_QTQUICK) && defined(SYNCTHINGWIDGETS_GUI_QTQUICK_MODE_DESKTOP)
     QVERIFY(modernUiRadioButton2->isChecked());
+#endif
 
     auto *const browserRadioButton2 = uiPreferencesPage2->findChild<QRadioButton *>(QStringLiteral("browserRadioButton"));
     QVERIFY(browserRadioButton2 != nullptr);
