@@ -1004,8 +1004,8 @@ UiPreferencesWizardPage::~UiPreferencesWizardPage()
 
 void UiPreferencesWizardPage::initializePage()
 {
-    const auto &settings = Settings::values();
 #if defined(GUI_QTQUICK) && defined(SYNCTHINGWIDGETS_GUI_QTQUICK_MODE_DESKTOP)
+    const auto &settings = Settings::values();
     m_styleGroupBox->setVisible(!settings.isPlasmoid);
     if (settings.appearance.style == 1) {
         m_modernUiRadioButton->setChecked(true);
