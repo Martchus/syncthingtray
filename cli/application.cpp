@@ -576,8 +576,7 @@ bool Application::findPwd(bool waitForConfigArg)
 
     // find directory for working directory
     const QString pwd(QDir::currentPath());
-    int dummy;
-    m_pwd.dirObj = m_connection.findDirInfoByPath(pwd, m_pwd.subDir, dummy);
+    m_pwd.dirObj = m_connection.findDirInfoByPath(pwd, m_pwd.subDir);
     if (m_pwd) {
         return true;
     }
@@ -1231,7 +1230,6 @@ void Application::initDevCompletion(Argument &arg, const ArgumentOccurrence &)
 
 RelevantDir Application::findDirectory(const QString &dirIdentifier)
 {
-    int dummy;
     RelevantDir relevantDir;
 
     // check whether the specified identifier is a known Syncthing folder (matches a folder ID or label)
@@ -1239,6 +1237,7 @@ RelevantDir Application::findDirectory(const QString &dirIdentifier)
     if (isRelative) { // check this only for relative paths, otherwise e.g. "/foo" would rescan "foo" in the first Syncthing folder with an empty label
         // check for first slash to allow paths like "docs-misc/Notizen.txt" where "Notizen.txt" is an item within the Syncthing folder labeled "docs-misc"
         auto firstSlash = dirIdentifier.indexOf(QChar('/'));
+        auto dummy = int();
         relevantDir.dirObj = m_connection.findDirInfoConsideringLabels(firstSlash >= 0 ? dirIdentifier.mid(0, firstSlash) : dirIdentifier, dummy);
         if (relevantDir) {
             if (firstSlash >= 0) {
@@ -1250,7 +1249,7 @@ RelevantDir Application::findDirectory(const QString &dirIdentifier)
 
     // check whether the specified identifier is an absolute or relative path of an item inside a known Syncthing directory
     relevantDir.dirObj
-        = m_connection.findDirInfoByPath(isRelative ? QDir::currentPath() % QChar('/') % dirIdentifier : dirIdentifier, relevantDir.subDir, dummy);
+        = m_connection.findDirInfoByPath(isRelative ? QDir::currentPath() % QChar('/') % dirIdentifier : dirIdentifier, relevantDir.subDir);
     if (relevantDir) {
         return relevantDir;
     }

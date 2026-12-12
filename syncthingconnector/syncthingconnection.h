@@ -311,7 +311,7 @@ public:
     SyncthingDir *findDirInfoConsideringLabels(const QString &dirIdOrLabel, int &row);
     const SyncthingDir *findDirInfo(const QString &dirId, int &row) const;
     SyncthingDir *findDirInfo(QLatin1String key, const QJsonObject &object, int *row = nullptr);
-    SyncthingDir *findDirInfoByPath(const QString &path, QString &relativePath, int &row);
+    SyncthingDir *findDirInfoByPath(const QString &path, QString &relativePath);
     SyncthingDev *findDevInfo(const QString &devId, int &row);
     inline const SyncthingDev *findDevInfo(const QString &devId, int &row) const;
     SyncthingDev *findDevInfoByName(const QString &devName, int &row);
