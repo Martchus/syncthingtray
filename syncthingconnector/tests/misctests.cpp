@@ -15,9 +15,13 @@
 
 #include <cppunit/TestFixture.h>
 
+#include <QDir>
 #include <QFile>
+#include <QFileInfo>
+#include <QTemporaryDir>
 #include <QUrl>
 
+#include <filesystem>
 #include <iostream>
 
 using namespace std;
@@ -42,6 +46,7 @@ class MiscTests : public TestFixture {
     CPPUNIT_TEST(testConnectionSettingsAndLoadingSelfSignedCert);
     CPPUNIT_TEST(testSyncthingDir);
     CPPUNIT_TEST(testDirInsertion);
+    CPPUNIT_TEST(testFindDirInfoByPath);
     CPPUNIT_TEST(testDevInsertionWithoutMyId);
     CPPUNIT_TEST(testDevInsertionWithMyId);
     CPPUNIT_TEST(testRuntimeCondition);
@@ -62,6 +67,7 @@ public:
 #endif
     void testSyncthingDir();
     void testDirInsertion();
+    void testFindDirInfoByPath();
     void testDevInsertionWithoutMyId();
     void testDevInsertionWithMyId();
     void testRuntimeCondition();
@@ -423,6 +429,93 @@ void MiscTests::testDirInsertion()
     CPPUNIT_ASSERT_EQUAL(static_cast<SyncthingEventId>(0), dirs.at(0).lastStatisticsUpdateEvent);
     CPPUNIT_ASSERT_EQUAL(0, dirs.at(0).scanningPercentage);
     CPPUNIT_ASSERT_EQUAL(SyncthingDirStatus::Unknown, dirs.at(0).status);
+}
+
+/*!
+ * \brief Tests looking up Syncthing directory info objects by path.
+ */
+void MiscTests::testFindDirInfoByPath()
+{
+    auto connection = SyncthingConnection();
+    auto relativePath = QString();
+
+    // empty or non-matching paths
+    CPPUNIT_ASSERT(!connection.findDirInfoByPath(QString(), relativePath));
+    CPPUNIT_ASSERT(!connection.findDirInfoByPath(QStringLiteral("/some/path"), relativePath));
+
+    auto &dirs = connection.m_dirs;
+    dirs.emplace_back(QStringLiteral("dir1"), QStringLiteral("Dir 1"), QStringLiteral("/path/to/folder"));
+    dirs.emplace_back(QStringLiteral("dir2"), QStringLiteral("Dir 2"), QStringLiteral("/path/to/second_folder"));
+    dirs.emplace_back(QStringLiteral("empty"), QStringLiteral("Empty"), QString());
+
+    // exact matches
+    CPPUNIT_ASSERT_EQUAL(&dirs[0], connection.findDirInfoByPath(QStringLiteral("/path/to/folder"), relativePath));
+    CPPUNIT_ASSERT_EQUAL(QString(), relativePath);
+    CPPUNIT_ASSERT_EQUAL(&dirs[0], connection.findDirInfoByPath(QStringLiteral("/path/to/folder/"), relativePath));
+    CPPUNIT_ASSERT_EQUAL(QString(), relativePath);
+    CPPUNIT_ASSERT_EQUAL(&dirs[1], connection.findDirInfoByPath(QStringLiteral("/path/to/second_folder"), relativePath));
+    CPPUNIT_ASSERT_EQUAL(QString(), relativePath);
+
+    // subdirectories and files
+    CPPUNIT_ASSERT_EQUAL(&dirs[0], connection.findDirInfoByPath(QStringLiteral("/path/to/folder/sub"), relativePath));
+    CPPUNIT_ASSERT_EQUAL(QStringLiteral("sub"), relativePath);
+    CPPUNIT_ASSERT_EQUAL(&dirs[0], connection.findDirInfoByPath(QStringLiteral("/path/to/folder/sub/item.txt"), relativePath));
+    CPPUNIT_ASSERT_EQUAL(QStringLiteral("sub/item.txt"), relativePath);
+
+    // path normalization (. and .. and redundant slashes)
+    CPPUNIT_ASSERT_EQUAL(&dirs[0], connection.findDirInfoByPath(QStringLiteral("/path/to/../to/folder//sub/./item.txt"), relativePath));
+    CPPUNIT_ASSERT_EQUAL(QStringLiteral("sub/item.txt"), relativePath);
+
+    // prefix false-positive check: /path/to/folder_extra must not match /path/to/folder
+    CPPUNIT_ASSERT(!connection.findDirInfoByPath(QStringLiteral("/path/to/folder_extra"), relativePath));
+    CPPUNIT_ASSERT(!connection.findDirInfoByPath(QStringLiteral("/path/to/folder_extra/sub"), relativePath));
+
+    // empty path query or empty folder in m_dirs must not match
+    CPPUNIT_ASSERT(!connection.findDirInfoByPath(QString(), relativePath));
+
+    // symlink resolution
+    auto tempDir = QTemporaryDir();
+    CPPUNIT_ASSERT(tempDir.isValid());
+    const auto tempDirPath = QDir::cleanPath(tempDir.path());
+    const auto realPath = tempDirPath + QStringLiteral("/real_folder");
+    const auto symlinkPath = tempDirPath + QStringLiteral("/symlink_folder");
+    auto tempQDir = QDir(tempDirPath);
+    CPPUNIT_ASSERT(tempQDir.mkdir(QStringLiteral("real_folder")));
+    CPPUNIT_ASSERT(tempQDir.mkdir(QStringLiteral("real_folder/sub")));
+
+    auto testFile = QFile(realPath + QStringLiteral("/sub/file.txt"));
+    CPPUNIT_ASSERT(testFile.open(QIODevice::WriteOnly));
+    testFile.close();
+
+#ifdef Q_OS_WIN
+    const auto realFsPath = std::filesystem::path(realPath.toStdWString());
+    const auto symlinkFsPath = std::filesystem::path(symlinkPath.toStdWString());
+#else
+    const auto realFsPath = std::filesystem::path(realPath.toStdString());
+    const auto symlinkFsPath = std::filesystem::path(symlinkPath.toStdString());
+#endif
+    auto ec = std::error_code();
+    std::filesystem::create_directory_symlink(realFsPath, symlinkFsPath, ec);
+    if (ec || QFileInfo(symlinkPath).canonicalFilePath() != QFileInfo(realPath).canonicalFilePath()) {
+        std::cout << "\n - Skipping symlink test: symlink creation not supported or permitted (" << ec.message() << ")\n";
+        return;
+    }
+
+    dirs.clear();
+    // folder configured with symlink path, query with real path
+    dirs.emplace_back(QStringLiteral("sym"), QStringLiteral("Symlink"), symlinkPath);
+    CPPUNIT_ASSERT_EQUAL(&dirs[0], connection.findDirInfoByPath(realPath, relativePath));
+    CPPUNIT_ASSERT_EQUAL(QString(), relativePath);
+    CPPUNIT_ASSERT_EQUAL(&dirs[0], connection.findDirInfoByPath(realPath + QStringLiteral("/sub/file.txt"), relativePath));
+    CPPUNIT_ASSERT_EQUAL(QStringLiteral("sub/file.txt"), relativePath);
+
+    dirs.clear();
+    // folder configured with real path, query with symlink path
+    dirs.emplace_back(QStringLiteral("real"), QStringLiteral("Real"), realPath);
+    CPPUNIT_ASSERT_EQUAL(&dirs[0], connection.findDirInfoByPath(symlinkPath, relativePath));
+    CPPUNIT_ASSERT_EQUAL(QString(), relativePath);
+    CPPUNIT_ASSERT_EQUAL(&dirs[0], connection.findDirInfoByPath(symlinkPath + QStringLiteral("/sub/file.txt"), relativePath));
+    CPPUNIT_ASSERT_EQUAL(QStringLiteral("sub/file.txt"), relativePath);
 }
 
 void MiscTests::testDevInsertionWithoutMyId()

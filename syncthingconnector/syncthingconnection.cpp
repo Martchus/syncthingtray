@@ -838,6 +838,9 @@ SyncthingDir *SyncthingConnection::findDirInfo(QLatin1String key, const QJsonObj
  */
 SyncthingDir *SyncthingConnection::findDirInfoByPath(const QString &path, QString &relativePath)
 {
+    if (path.isEmpty()) {
+        return nullptr;
+    }
     const auto findDir = [&](const QString &searchPath, auto &&mapDirPath) -> SyncthingDir * {
         for (auto &dir : m_dirs) {
             const auto dirPath = mapDirPath(dir.path);
@@ -847,14 +850,17 @@ SyncthingDir *SyncthingConnection::findDirInfoByPath(const QString &path, QStrin
             if (searchPath == dirPath) {
                 relativePath.clear();
                 return &dir;
-            } else if (searchPath.startsWith(dirPath)) {
-                relativePath = searchPath.mid(dirPath.size());
+            }
+            const auto hasTrailingSlash = dirPath.endsWith(QLatin1Char('/'));
+            const auto prefix = hasTrailingSlash ? dirPath : dirPath + QLatin1Char('/');
+            if (searchPath.startsWith(prefix)) {
+                relativePath = searchPath.mid(prefix.size());
                 return &dir;
             }
         }
         return nullptr;
     };
-    if (auto *const dir = findDir(QDir::cleanPath(path), [](const QString &dirPath) { return QDir::cleanPath(dirPath); })) {
+    if (auto *const dir = findDir(QDir::cleanPath(path), [](const QString &dirPath) { return dirPath.isEmpty() ? QString() : QDir::cleanPath(dirPath); })) {
         return dir;
     }
     if (const auto canonicalPath = QFileInfo(path).canonicalFilePath(); !canonicalPath.isEmpty()) {
