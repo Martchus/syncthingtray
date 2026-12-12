@@ -25,8 +25,9 @@ namespace Data {
 
 /*!
  * \brief Locates the file with the specified \a fileName in Syncthing's config directory.
- * \remarks The lookup within QStandardPaths::RuntimeLocation is mainly for macOS where the full path
- *          is "$HOME/Library/Application Support/Syncthing/config.xml".
+ * \sa
+ * - https://docs.syncthing.net/users/config.html#configuration-file-locations
+ * - https://doc.qt.io/qt-6/qstandardpaths.html
  */
 QString SyncthingConfig::locateConfigFile(const QString &fileName)
 {
@@ -41,7 +42,14 @@ QString SyncthingConfig::locateConfigFile(const QString &fileName)
 
     // check usual standard locations
     static const QString casings[] = { QStringLiteral("syncthing/"), QStringLiteral("Syncthing/") };
-    static const QStandardPaths::StandardLocation locations[] = { QStandardPaths::GenericConfigLocation, QStandardPaths::RuntimeLocation };
+    static const QStandardPaths::StandardLocation locations[] = {
+        QStandardPaths::GenericConfigLocation,  // Windows, Linux/Unix systems before v1.27.0 (commit b5082f6af8b0a70afd3bc42977dad26920e72b68)
+#if QT_VERSION >= QT_VERSION_CHECK(6, 7, 0)
+        QStandardPaths::GenericStateLocation,   // Linux/Unix systems as of v1.27.0 (commit b5082f6af8b0a70afd3bc42977dad26920e72b68)
+#endif
+        QStandardPaths::GenericDataLocation,    // macOS
+        QStandardPaths::RuntimeLocation,        // macOS
+    };
     for (const auto location : locations) {
         for (const auto &casing : casings) {
             if (!(path = QStandardPaths::locate(location, casing + fileName)).isEmpty()) {
@@ -50,8 +58,8 @@ QString SyncthingConfig::locateConfigFile(const QString &fileName)
         }
     }
 
-    // check state dir used by Syncthing on Unix systems as of v1.27.0 (commit b5082f6af8b0a70afd3bc42977dad26920e72b68)
-#if defined(Q_OS_UNIX) && !defined(Q_OS_DARWIN)
+    // check state dir manually on Qt versions that don't support QStandardPaths::GenericStateLocation yet
+#if QT_VERSION < QT_VERSION_CHECK(6, 7, 0) && defined(Q_OS_UNIX) && !defined(Q_OS_DARWIN)
     if (!(path = qEnvironmentVariable("XDG_STATE_HOME")).isEmpty()) {
         if (QFile::exists(path = path % QStringLiteral("/syncthing/") % fileName)) {
             return path;
