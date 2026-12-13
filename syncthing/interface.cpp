@@ -282,6 +282,17 @@ long long runCommand(const std::vector<const char *> &arguments)
 /*!
  * \brief Verifies \a data with the specified \a pubKeyPEM and \a signature.
  * \returns Returns an empty string if \a data is valid and an error message otherwise.
+ * \remarks
+ * This function allows verifying signatures created with Syncthing's stsigtool. It does *not*
+ * allow verifying signatures created with basic OpenSSL commands as documented in the header file
+ * `misc/verification.h` found in the c++utilities repository. This is because it is not a plain
+ * "ECDSA + SHA-256" verifier. It has two non-standard conventions that break interop with OpenSSL
+ * (and CppUtilities::verifySignature() defined in `misc/verification.h`):
+ *
+ * 1. It signs the hex-encoded SHA-256 digest. (OpenSSL’s `dgst -sha256` instead feeds ECDSA the 32
+ *    raw bytes.)
+ * 2. Syncthing’s generated public key uses a non-standard PEM label `BEGIN EC PUBLIC KEY` which is
+ *    not recognized by OpenSSL. (OpenSSL only recognizes `BEGIN PUBLIC KEY`.)
  */
 std::string verify(std::string_view pubKeyPEM, std::string_view signature, std::string_view data)
 {
