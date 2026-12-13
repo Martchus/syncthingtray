@@ -299,4 +299,17 @@ std::string verify(std::string_view pubKeyPEM, std::string_view signature, std::
     return stdstr(::libst_verify(goslice(pubKeyPEM), goslice(signature), goslice(data)));
 }
 
+/*!
+ * \brief Verifies \a data with the specified \a pubKeyPEM and \a signature in OpenSSL format.
+ * \returns Returns an empty string if \a data is valid and an error message otherwise.
+ * \remarks
+ * This function allows verifying signatures created with basic OpenSSL commands as documented in the
+ * header file `misc/verification.h` found in the c++utilities repository. It supports ECDSA (using SHA-256)
+ * and post-quantum ML-DSA-87.
+ */
+std::string verifyPlain(std::string_view pubKeyPEM, std::string_view signature, std::string_view data)
+{
+    return stdstr(::libst_verify_plain(goslice(pubKeyPEM), goslice(signature), goslice(data)));
+}
+
 } // namespace LibSyncthing
