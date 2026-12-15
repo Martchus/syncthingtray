@@ -15,7 +15,7 @@ ObjectConfigPage {
             text: qsTr("Remove %1").arg(entryName)
             icon.source: QuickUI.faUrlBase + "trash-o"
             icon.name: "entry-delete"
-            enabled: advancedConfigPage.configObjectExists
+            enabled: advancedConfigPage.configObjectExists && advancedConfigPage.canRemove
             onTriggered: removeDialog.open()
         },
         Action {
@@ -47,6 +47,7 @@ ObjectConfigPage {
     required property string entryName
     required property string entriesKey
     required property var isEntry
+    property bool canRemove: true
     property bool configObjectInitialized: false
     property bool configObjectExists: false
     property bool isNew: false
@@ -111,6 +112,9 @@ ObjectConfigPage {
     }
 
     function removeConfigObject() {
+        if (!advancedConfigPage.canRemove) {
+            return false;
+        }
         const cfg = SyncthingData.connection.rawConfig;
         const entries = cfg !== undefined ? cfg[entriesKey] : undefined;
         if (!Array.isArray(entries)) {

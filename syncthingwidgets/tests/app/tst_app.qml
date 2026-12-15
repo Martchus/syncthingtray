@@ -288,10 +288,35 @@ Item {
                 return;
             }
             pageStack.showPage(2);
-            const model = pageStack.currentPage.model;
+            const devsPage = pageStack.currentPage;
+            const model = devsPage.model;
             tryVerify(() => model.rowCount() === 1, 5000, "this device present");
             const thisDeviceIndex = model.index(0, 0);
             compare(model.data(thisDeviceIndex, deviceStatusStringRole), "This Device", "device status present");
+
+            // test editing This Device: canRemove should be false and remove action disabled
+            const devsStackView = pageStack.currentChild;
+            QuickUI.editDev(SyncthingData.connection.myId, "This Device", devsStackView);
+            const devConfigPage = devsStackView.currentItem;
+            verify(devConfigPage.isThisDevice, "isThisDevice is true for This Device");
+            verify(!devConfigPage.canRemove, "canRemove is false for This Device");
+            compare(devConfigPage.actions[0].enabled, false, "remove action is disabled for This Device");
+            devsStackView.pop();
+
+            // test advanced config of This Device
+            QuickUI.editDev(SyncthingData.connection.myId, "This Device", devsStackView, true);
+            const advConfigPage = devsStackView.currentItem;
+            verify(advConfigPage.isThisDevice, "isThisDevice is true in advanced config for This Device");
+            verify(!advConfigPage.canRemove, "canRemove is false in advanced config for This Device");
+            compare(advConfigPage.actions[0].enabled, false, "remove action is disabled in advanced config for This Device");
+            devsStackView.pop();
+
+            // test config of a remote device (not This Device): canRemove should be true
+            QuickUI.editDev("REMOTE-DEVICE-ID", "Remote Device", devsStackView);
+            const remoteDevConfigPage = devsStackView.currentItem;
+            verify(!remoteDevConfigPage.isThisDevice, "isThisDevice is false for remote device");
+            verify(remoteDevConfigPage.canRemove, "canRemove is true for remote device");
+            devsStackView.pop();
         }
 
         function test_recentChangesPage() {

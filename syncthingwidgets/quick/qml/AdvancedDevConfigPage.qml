@@ -17,6 +17,8 @@ AdvancedConfigPage {
     ]
     required property string devName
     required property string devId
+    canRemove: !isThisDevice
+    readonly property bool isThisDevice: devId.length > 0 && devId === SyncthingData.connection?.myId
     function makeNewConfig() {
         const config = SyncthingData.connection.rawConfig?.defaults?.device;
         if (typeof config !== "object" || config.deviceID === undefined) {
