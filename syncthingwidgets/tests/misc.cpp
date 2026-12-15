@@ -64,6 +64,14 @@ void MiscTests::testStatusInfoAndLocalization()
     QCOMPARE(statusInfo.statusText(), QStringLiteral("Leerlauf"));
     QCOMPARE(statusInfo.additionalStatusText(), QStringLiteral("Nicht mit anderen Geräten verbunden"));
 
+    // test stop status message from runtime condition
+    connection.runtimeCondition()->modEnabledConditions(Data::RuntimeCondition::Conditions::ForceSuspend, true);
+    statusInfo.updateConnectionStatus(connection);
+    QCOMPARE(statusInfo.statusText(), QStringLiteral("Pausiert: manuell"));
+    connection.runtimeCondition()->modEnabledConditions(Data::RuntimeCondition::Conditions::ForceSuspend, false);
+    statusInfo.updateConnectionStatus(connection);
+    QCOMPARE(statusInfo.statusText(), QStringLiteral("Leerlauf"));
+
     connection.m_devs.reserve(10);
     auto addDev = [&connection](const QString &name, Data::SyncthingDevStatus status = Data::SyncthingDevStatus::Idle) -> Data::SyncthingDev & {
         auto &dev = connection.m_devs.emplace_back(QStringLiteral("id"), name);

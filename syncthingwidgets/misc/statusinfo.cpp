@@ -59,8 +59,12 @@ void StatusInfo::updateConnectionStatus(const SyncthingConnection &connection, c
         m_statusText = QCoreApplication::translate("QtGui::StatusInfo", "Reconnecting to Syncthing …");
         m_statusIcon = icons ? &icons->disconnected : nullptr;
         break;
-    default:
-        if ((connection.statusComputionFlags() && SyncthingStatusComputionFlags::OutOfSync) && connection.hasOutOfSyncDirs()) {
+    default: {
+        const auto pauseStatusMessage = connection.runtimeCondition()->stopStatusMessage(true);
+        if (!pauseStatusMessage.isEmpty()) {
+            m_statusText = pauseStatusMessage;
+            m_statusIcon = icons ? &icons->pause : nullptr;
+        } else if ((connection.statusComputionFlags() && SyncthingStatusComputionFlags::OutOfSync) && connection.hasOutOfSyncDirs()) {
             switch (connection.status()) {
             case SyncthingStatus::Synchronizing:
                 m_statusText = QCoreApplication::translate("QtGui::StatusInfo", "Synchronizing");
@@ -108,6 +112,8 @@ void StatusInfo::updateConnectionStatus(const SyncthingConnection &connection, c
                 m_statusIcon = icons ? &icons->disconnected : nullptr;
             }
         }
+        break;
+    }
     }
 
     if (!configurationName.isEmpty()) {

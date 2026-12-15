@@ -112,8 +112,6 @@ App::App(bool insecure, QQmlEngine *engine, QObject *parent)
     connect(m_data.connection(), &SyncthingConnection::error, this, &App::handleConnectionError);
     connect(m_data.connection(), &SyncthingConnection::statusChanged, this, &App::handleConnectionStatusChanged);
     connect(m_data.connection(), &SyncthingConnection::newDevices, this, &App::handleChangedDevices);
-    connect(m_data.connection(), &SyncthingConnection::autoReconnectIntervalChanged, this, &App::invalidateStatus);
-    connect(m_data.connection(), &SyncthingConnection::hasOutOfSyncDirsChanged, this, &App::invalidateStatus);
     connect(m_data.connection(), &SyncthingConnection::devStatusChanged, this, &App::handleChangedDevices);
     connect(m_data.connection(), &SyncthingConnection::newErrors, this, &App::handleNewErrors);
     connect(&m_models, &SyncthingModels::info, this, &App::info);
@@ -437,7 +435,6 @@ void App::invalidateStatus()
 {
     AppBase::invalidateStatus();
     m_closePreference.reset();
-    emit m_data.statusInfo()->statusInfoChanged();
     emit statusChanged();
 }
 

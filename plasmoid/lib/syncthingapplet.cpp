@@ -189,6 +189,8 @@ void SyncthingApplet::init()
     connect(notifier, &SyncthingNotifier::disconnected, &m_dbusNotifier, &DBusStatusNotifier::showDisconnect);
     connect(connection, &SyncthingConnection::autoReconnectIntervalChanged, this, &SyncthingApplet::updateStatusIconAndTooltip);
     connect(connection, &SyncthingConnection::hasOutOfSyncDirsChanged, this, &SyncthingApplet::updateStatusIconAndTooltip);
+    connect(connection->runtimeCondition(), &RuntimeCondition::enabledConditionsChanged, this, &SyncthingApplet::updateStatusIconAndTooltip);
+    connect(connection->runtimeCondition(), &RuntimeCondition::supposedToRunChanged, this, &SyncthingApplet::updateStatusIconAndTooltip);
     connect(connection, &SyncthingConnection::newDevices, this, &SyncthingApplet::handleDevicesChanged);
     connect(connection, &SyncthingConnection::devStatusChanged, this, &SyncthingApplet::handleDevicesChanged);
     connect(connection, &SyncthingConnection::error, this, &SyncthingApplet::handleInternalError);

@@ -56,6 +56,11 @@ AppBase::AppBase(bool insecure, bool textOnly, bool clickToConnect, QObject *par
     static constexpr auto n = SyncthingHighLevelNotification::ConnectedDisconnected;
 #endif
     m_data.notifier()->setEnabledNotifications(n);
+
+    connect(m_data.connection(), &SyncthingConnection::autoReconnectIntervalChanged, this, &AppBase::invalidateStatus);
+    connect(m_data.connection(), &SyncthingConnection::hasOutOfSyncDirsChanged, this, &AppBase::invalidateStatus);
+    connect(m_data.connection()->runtimeCondition(), &RuntimeCondition::enabledConditionsChanged, this, &AppBase::invalidateStatus);
+    connect(m_data.connection()->runtimeCondition(), &RuntimeCondition::supposedToRunChanged, this, &AppBase::invalidateStatus);
 }
 
 AppBase::~AppBase()
@@ -144,6 +149,7 @@ void AppBase::invalidateStatus()
     m_status.reset();
     m_data.updateStatusInfo();
     m_data.updateDeviceInfo();
+    emit m_data.statusInfo()->statusInfoChanged();
 }
 
 Data::IconManager &AppBase::initIconManager()

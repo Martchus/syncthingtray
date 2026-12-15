@@ -75,7 +75,6 @@ public:
 private Q_SLOTS:
     void handleConnectionError(const QString &errorMessage, Data::SyncthingErrorCategory category, int networkError, const QNetworkRequest &request,
         const QByteArray &response);
-    void invalidateStatus() override;
     void gatherLogsFromString(const QString &newOutput);
     void gatherLogsFromBytes(const QByteArray &newOutput);
     void limitLogSize();

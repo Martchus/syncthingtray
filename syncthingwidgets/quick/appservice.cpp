@@ -114,12 +114,11 @@ AppService::AppService(bool insecure, QObject *parent)
     connect(m_data.connection(), &SyncthingConnection::error, this, &AppService::handleConnectionError);
     connect(m_data.connection(), &SyncthingConnection::statusChanged, this, &AppService::handleConnectionStatusChanged);
     connect(m_data.connection(), &SyncthingConnection::newDevices, this, &AppService::handleChangedDevices);
-    connect(m_data.connection(), &SyncthingConnection::autoReconnectIntervalChanged, this, &AppService::invalidateStatus);
-    connect(m_data.connection(), &SyncthingConnection::hasOutOfSyncDirsChanged, this, &AppService::invalidateStatus);
     connect(m_data.connection(), &SyncthingConnection::devStatusChanged, this, &AppService::handleChangedDevices);
     connect(m_data.connection(), &SyncthingConnection::newErrors, this, &AppService::handleNewErrors);
-    connect(m_data.connection()->runtimeCondition(), &RuntimeCondition::enabledConditionsChanged, this, &AppService::invalidateStatus);
-    connect(m_data.connection()->runtimeCondition(), &RuntimeCondition::supposedToRunChanged, this, &AppService::invalidateStatus);
+#ifdef Q_OS_ANDROID
+    connect(m_data.statusInfo(), &StatusInfo::statusInfoChanged, this, &AppService::updateAndroidNotification);
+#endif
 
     m_launcher.setEmittingOutput(true);
     connect(&m_launcher, &SyncthingLauncher::outputAvailable, this, &AppService::gatherLogsFromBytes);
@@ -462,14 +461,6 @@ void AppService::handleConnectionError(
 #endif
 }
 
-void AppService::invalidateStatus()
-{
-    AppBase::invalidateStatus();
-#ifdef Q_OS_ANDROID
-    updateAndroidNotification();
-#endif
-}
-
 void AppService::gatherLogsFromString(const QString &newOutput)
 {
     replayLogString(newOutput);
@@ -513,9 +504,7 @@ void AppService::handleRunningChanged(bool isRunning)
 void AppService::handleChangedDevices()
 {
     m_data.updateDeviceInfo();
-#ifdef Q_OS_ANDROID
-    updateAndroidNotification();
-#endif
+    emit m_data.statusInfo()->statusInfoChanged();
 }
 
 void AppService::handleNewErrors(const std::vector<Data::SyncthingError> &errors)
@@ -548,7 +537,7 @@ void AppService::invalidateAndroidIconCache()
 {
     m_data.updateStatusInfo();
     m_androidIconCache.clear();
-    updateAndroidNotification();
+    emit m_data.statusInfo()->statusInfoChanged();
 }
 
 QJniObject &AppService::makeAndroidIcon(const QIcon &icon)
@@ -564,21 +553,16 @@ QJniObject &AppService::makeAndroidIcon(const QIcon &icon)
 void AppService::updateAndroidNotification()
 {
     const auto &statusInfo = *m_data.statusInfo();
-    const auto paused = m_data.connection()->isConnected();
-    const auto pauseStatusMessage = paused
-        ? m_data.connection()->runtimeCondition()->stopStatusMessage(true)
-        : QString();
-    const auto title = QJniObject::fromString(
-        !pauseStatusMessage.isEmpty() ? pauseStatusMessage : (paused ? statusInfo.statusText() : status()));
+    const auto title = QJniObject::fromString(statusInfo.statusText());
     const auto text = QJniObject::fromString(statusInfo.additionalStatusText());
     static const auto subText = QJniObject::fromString(QString());
 #ifdef SYNCTHINGTRAY_SERVICE_WITH_ICON_RENDERING
-    const auto &icon = makeAndroidIcon(m_statusInfo.statusIcon());
+    const auto &icon = makeAndroidIcon(statusInfo.statusIcon());
 #else
     static const auto icon = QJniObject();
 #endif
     const auto isForceSuspend = m_data.connection()->runtimeCondition()->enabledConditions() && Data::RuntimeCondition::Conditions::ForceSuspend;
-    const auto pauseResumeState = jint(isForceSuspend ? 2 : (paused ? 1 : 0));
+    const auto pauseResumeState = jint(isForceSuspend ? 2 : (m_data.connection()->isConnected() ? 1 : 0));
     QJniObject::callStaticMethod<void>("io/github/martchus/syncthingtray/SyncthingService", "updateNotification",
         "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Landroid/graphics/Bitmap;I)V", title.object(), text.object(), subText.object(),
         icon.object(), pauseResumeState);
