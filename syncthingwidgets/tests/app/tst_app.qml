@@ -237,7 +237,7 @@ Item {
                 const applyAction = pageStack.currentActions[3];
                 discardChangesDialog.close();
                 tryVerify(() => !discardChangesDialog.visible);
-                compare(applyAction.text, "Apply");
+                compare(applyAction.text, "Add");
                 applyAction.trigger();
                 foldersAdded += 1;
 
