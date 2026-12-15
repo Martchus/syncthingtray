@@ -326,8 +326,10 @@ void WizardTests::testConfiguringLauncher()
     wizardDlg.next();
     m_eventLoop.exec();
     QVERIFY(finalPage != nullptr);
-    QVERIFY(label->text().contains(QStringLiteral("changed successfully")));
-    QVERIFY(label->text().contains(QStringLiteral("open Syncthing")));
+    const auto labelText = label->text();
+    qDebug() << "label text: " << labelText;
+    QVERIFY(labelText.contains(QStringLiteral("changed successfully")));
+    QVERIFY(labelText.contains(QStringLiteral("open Syncthing")));
 
     // verify settings
     QVERIFY(settings.launcher.autostartEnabled);
