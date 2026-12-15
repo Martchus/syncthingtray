@@ -218,10 +218,15 @@ void TrayMenu::mousePressEvent(QMouseEvent *event)
     }
 
     // skip handling the mouse event if the QQuickWidget was clicked
+    // note: Starting a system move disturbs the handling of right clicks. Not needed when using QQuickView.
 #if defined(GUI_QTQUICK) && defined(SYNCTHINGWIDGETS_GUI_QTQUICK_MODE_DESKTOP)
-    if (const auto *const quickWidget = m_trayWidget->quickWidget();
-        quickWidget && QRectF(quickWidget->mapToGlobal(QPointF()), quickWidget->size()).contains(event->globalPosition())) {
-        return;
+    if (event->button() != Qt::LeftButton) {
+        const auto *const quickWidget = m_trayWidget->quickWidget();
+        const auto *const quickView = m_trayWidget->quickView();
+        if (!quickView && quickWidget && QRectF(quickWidget->mapToGlobal(QPointF()), quickWidget->size()).contains(event->globalPosition())) {
+            QMenu::mousePressEvent(event);
+            return;
+        }
     }
 #endif
 

@@ -164,8 +164,14 @@ set(QML_MAIN_FILES
     quick/qml/SectionLabel.qml
     quick/qml/Theming.qml
     quick/qml/Utils.qml)
-set(QML_MAIN_FILES_DESKTOP quick/qml/DesktopWindow.qml quick/qml/FilterField.qml quick/qml/PageWindow.qml
-                           quick/qml/PageWindowBackground.qml quick/qml/TrayView.qml)
+set(QML_MAIN_FILES_DESKTOP
+    quick/qml/DesktopWindow.qml
+    quick/qml/FilterField.qml
+    quick/qml/OverviewStatistics.qml
+    quick/qml/PageWindow.qml
+    quick/qml/PageWindowBackground.qml
+    quick/qml/TrafficRow.qml
+    quick/qml/TrayView.qml)
 set(QML_MAIN_FILES_APP_CONTROL quick/qml/AppControl.qml)
 set(QML_MAIN_SOURCE_FILES quick/quickicon.h quick/quickicon.cpp)
 set(QML_WIDGETS_DLGS_FILES quick/widgetsdialogs.h quick/widgetsdialogs.cpp)

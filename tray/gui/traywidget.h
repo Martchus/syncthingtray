@@ -24,6 +24,7 @@ QT_FORWARD_DECLARE_CLASS(QMenu)
 QT_FORWARD_DECLARE_CLASS(QActionGroup)
 QT_FORWARD_DECLARE_CLASS(QPushButton)
 QT_FORWARD_DECLARE_CLASS(QTreeView)
+QT_FORWARD_DECLARE_CLASS(QQuickItem)
 
 namespace CppUtilities {
 class QtConfigArguments;
@@ -39,7 +40,7 @@ class AboutDialog;
 
 QT_FORWARD_DECLARE_CLASS(QQmlEngine)
 QT_FORWARD_DECLARE_CLASS(QJSEngine)
-QT_FORWARD_DECLARE_CLASS(QQuickWidget)
+QT_FORWARD_DECLARE_CLASS(QQuickView)
 #endif
 
 #if defined(Q_OS_WINDOWS) && (QT_VERSION >= QT_VERSION_CHECK(6, 0, 0))
@@ -79,6 +80,8 @@ class TrayWidget : public QWidget {
 #if defined(GUI_QTQUICK) && defined(SYNCTHINGWIDGETS_GUI_QTQUICK_MODE_DESKTOP)
     Q_PROPERTY(bool startStopEnabled READ isStartStopEnabled NOTIFY startStopEnabledChanged)
     Q_PROPERTY(QObject *startStopButtonTarget READ startStopButtonTarget NOTIFY startStopButtonTargetChanged)
+    Q_PROPERTY(bool hasMultipleConnections READ hasMultipleConnections NOTIFY hasMultipleConnectionsChanged)
+    Q_PROPERTY(QString currentConnectionConfigName READ currentConnectionConfigName NOTIFY currentConnectionConfigNameChanged)
 #endif
 
 public:
@@ -97,9 +100,12 @@ public:
     SettingsDialog *settingsDialog();
 #if defined(GUI_QTQUICK) && defined(SYNCTHINGWIDGETS_GUI_QTQUICK_MODE_DESKTOP)
     QuickGuiEngine &quickGui();
-    inline QQuickWidget *quickWidget();
+    inline QWidget *quickWidget();
+    inline QQuickView *quickView();
     bool isStartStopEnabled() const;
     QObject *startStopButtonTarget();
+    bool hasMultipleConnections() const;
+    QString currentConnectionConfigName() const;
 #endif
     inline TrayMenu *menu();
     Data::SyncthingLauncher *launcher() const;
@@ -124,6 +130,8 @@ public Q_SLOTS:
     void showInternalErrorsDialog();
 #if defined(GUI_QTQUICK) && defined(SYNCTHINGWIDGETS_GUI_QTQUICK_MODE_DESKTOP)
     void showQtQuickGui();
+    void showConnectionsMenu(QQuickItem *parent);
+    void startSystemMove();
     bool showFileBrowser(const QString &dirId);
 #endif
     void restartSyncthing();
@@ -133,6 +141,7 @@ public Q_SLOTS:
     void saveSettings();
     void handleCurrentTabChanged(int index);
     void toggleRunning();
+    void closeMenu();
 #if defined(GUI_QTQUICK) && defined(SYNCTHINGWIDGETS_GUI_QTQUICK_MODE_DESKTOP)
     void handleMainWindowVisibleChanged(bool visible);
     void handleChangesWindowVisibleChanged(bool visible);
@@ -142,6 +151,8 @@ Q_SIGNALS:
 #if defined(GUI_QTQUICK) && defined(SYNCTHINGWIDGETS_GUI_QTQUICK_MODE_DESKTOP)
     void startStopEnabledChanged();
     void startStopButtonTargetChanged();
+    void hasMultipleConnectionsChanged();
+    void currentConnectionConfigNameChanged();
 #endif
 
 protected:
@@ -177,7 +188,6 @@ private Q_SLOTS:
     void handleConnectionSelected(QAction *connectionAction);
     void handleNewErrors();
     void concludeWizard(const QString &errorMessage = QString());
-    void closeMenu();
     void showDialog(QWidget *dlg, bool maximized = false);
     void showCenteredDialog(QWidget *dlg, const QSize &size);
     void setBrightColorsOfModelsAccordingToPalette();
@@ -191,13 +201,15 @@ private:
 #if defined(GUI_QTQUICK) && defined(SYNCTHINGWIDGETS_GUI_QTQUICK_MODE_DESKTOP)
     void setupQuickGui();
     void switchGuiStyle(Settings::Settings &settings);
+    void handleSceneGraphError(QQuickWindow::SceneGraphError error, const QString &message);
 #endif
 
     TrayMenu *m_menu;
     std::unique_ptr<Ui::TrayWidget> m_ui;
 #if defined(GUI_QTQUICK) && defined(SYNCTHINGWIDGETS_GUI_QTQUICK_MODE_DESKTOP)
     std::optional<QuickGuiEngine> m_quickUI;
-    QQuickWidget *m_quickWidget;
+    QWidget *m_quickWidget;
+    QQuickView *m_quickView;
 #endif
     static SettingsDialog *s_settingsDlg;
     static Wizard *s_wizard;
@@ -224,6 +236,8 @@ private:
     } m_trafficIcons;
     bool m_tabTextsShown;
     bool m_applyingSettingsForWizard;
+    bool m_showStartStopButton = false;
+    bool m_hasMultipleConnections = false;
 #ifdef TRAY_WIDGET_HANDLE_WINDOWS11_STYLE
     bool m_isWindows11Style;
 #endif
@@ -256,9 +270,14 @@ inline TrayMenu *TrayWidget::menu()
 }
 
 #if defined(GUI_QTQUICK) && defined(SYNCTHINGWIDGETS_GUI_QTQUICK_MODE_DESKTOP)
-inline QQuickWidget *TrayWidget::quickWidget()
+inline QWidget *TrayWidget::quickWidget()
 {
     return m_quickWidget;
+}
+
+inline QQuickView *TrayWidget::quickView()
+{
+    return m_quickView;
 }
 #endif
 

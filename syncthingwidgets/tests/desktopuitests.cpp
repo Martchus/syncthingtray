@@ -26,9 +26,18 @@ using namespace QtGui;
 
 class MockTrayWidget : public QObject {
     Q_OBJECT
+    Q_PROPERTY(bool startStopEnabled MEMBER m_startStopEnabled CONSTANT)
+    Q_PROPERTY(QObject *startStopButtonTarget MEMBER m_startStopButtonTarget CONSTANT)
+    Q_PROPERTY(bool hasMultipleConnections MEMBER m_hasMultipleConnections CONSTANT)
+    Q_PROPERTY(QString currentConnectionConfigName MEMBER m_currentConnectionConfigName CONSTANT)
+
 public:
     explicit MockTrayWidget(QObject *parent = nullptr)
         : QObject(parent)
+        , m_startStopEnabled(true)
+        , m_startStopButtonTarget(nullptr)
+        , m_hasMultipleConnections(false)
+        , m_currentConnectionConfigName(QStringLiteral("Primary"))
     {
     }
 
@@ -61,6 +70,18 @@ public Q_SLOTS:
     {
         qDebug() << "MockTrayWidget::showWizard";
     }
+    void showNotifications()
+    {
+        qDebug() << "MockTrayWidget::showNotifications";
+    }
+    void toggleRunning()
+    {
+        qDebug() << "MockTrayWidget::toggleRunning";
+    }
+    void showConnectionsMenu()
+    {
+        qDebug() << "MockTrayWidget::showConnectionsMenu";
+    }
     void handleCurrentTabChanged(int index)
     {
         qDebug() << "MockTrayWidget::handleCurrentTabChanged" << index;
@@ -78,6 +99,12 @@ public Q_SLOTS:
 
 Q_SIGNALS:
     void currentTabChanged(int index);
+
+private:
+    bool m_startStopEnabled;
+    QObject *m_startStopButtonTarget;
+    bool m_hasMultipleConnections;
+    QString m_currentConnectionConfigName;
 };
 
 class Setup : public QObject {

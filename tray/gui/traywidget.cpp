@@ -59,7 +59,18 @@
 #include <QTextBrowser>
 
 #if defined(GUI_QTQUICK) && defined(SYNCTHINGWIDGETS_GUI_QTQUICK_MODE_DESKTOP)
+// uncomment "TRAY_WIDGET_USE_QUICK_VIEW" to experiment with QQuickView
+// - QQuickView has better performance and would be preferable if there were no problems with it.
+// - Initial focus for keyboard events does not work with QQuickView, at least under Wayland. (Keyboard events only work after clicking once
+//   into the QQuickView.
+// - Triggering a system move only works on every 2nd attempt with QQuickView, at least under Wayland.
+// - QQuickView has only been tested under Wayland so far.
+//#define TRAY_WIDGET_USE_QUICK_VIEW
+#ifdef TRAY_WIDGET_USE_QUICK_VIEW
+#include <QQuickView>
+#else
 #include <QQuickWidget>
+#endif
 #endif
 
 #ifdef TRAY_WIDGET_HANDLE_WINDOWS11_STYLE
@@ -102,6 +113,7 @@ TrayWidget::TrayWidget(TrayMenu *parent)
     , m_ui(new Ui::TrayWidget)
 #if defined(GUI_QTQUICK) && defined(SYNCTHINGWIDGETS_GUI_QTQUICK_MODE_DESKTOP)
     , m_quickWidget(nullptr)
+    , m_quickView(nullptr)
 #endif
     , m_webViewDlg(nullptr)
     , m_notificationsDlg(nullptr)
@@ -393,9 +405,41 @@ QuickGuiEngine &TrayWidget::quickGui()
 
 bool TrayWidget::isStartStopEnabled() const
 {
-    return !m_ui->startStopPushButton->isHidden();
+    return m_showStartStopButton;
+}
+
+bool TrayWidget::hasMultipleConnections() const
+{
+    return m_hasMultipleConnections;
+}
+
+QString TrayWidget::currentConnectionConfigName() const
+{
+    return m_selectedConnection ? m_selectedConnection->label : QString();
+}
+
+void TrayWidget::showConnectionsMenu(QQuickItem *parent)
+{
+    if (m_connectionsMenu) {
+        m_connectionsMenu->popup(parent ? parent->mapToGlobal(parent->boundingRect().bottomLeft()).toPoint() : QCursor::pos());
+    }
+}
+
+/*!
+ * \brief Starts a system move of the window.
+ * \remarks Used by the Qt Quick GUI:
+ * - When using QQuickView, no events end up in TrayMenu and we rely on this function being called from QML code.
+ * - When using QQuickWidget, the TapHandler in QML code ends up triggering this function depending on the focus. It still does not seem to
+ *   interfere with the handling in TrayMenu.
+ */
+void TrayWidget::startSystemMove()
+{
+    if (auto *const window = m_menu ? m_menu->windowHandle() : windowHandle()) {
+        window->startSystemMove();
+    }
 }
 #endif
+
 
 void TrayWidget::showSettingsDialog()
 {
@@ -623,19 +667,24 @@ void TrayWidget::quitTray()
 
 void TrayWidget::handleStatusChanged(SyncthingStatus status)
 {
+    const auto updateButton = !m_ui->buttonsFrame->isHidden();
     switch (status) {
     case SyncthingStatus::Disconnected:
     case SyncthingStatus::Reconnecting:
         if (status == SyncthingStatus::Reconnecting || m_data.connection()->isConnecting()) {
-            m_ui->statusPushButton->setText(tr("Connecting …"));
-            m_ui->statusPushButton->setToolTip(tr("Establishing connection to Syncthing …"));
-            m_ui->statusPushButton->setIcon(QIcon(QStringLiteral("refresh.fa")));
-            m_ui->statusPushButton->setEnabled(false);
+            if (updateButton) {
+                m_ui->statusPushButton->setText(tr("Connecting …"));
+                m_ui->statusPushButton->setToolTip(tr("Establishing connection to Syncthing …"));
+                m_ui->statusPushButton->setIcon(QIcon(QStringLiteral("refresh.fa")));
+                m_ui->statusPushButton->setEnabled(false);
+            }
         } else {
-            m_ui->statusPushButton->setText(tr("Connect"));
-            m_ui->statusPushButton->setToolTip(tr("Not connected to Syncthing, click to connect"));
-            m_ui->statusPushButton->setIcon(QIcon(QStringLiteral("refresh.fa")));
-            m_ui->statusPushButton->setEnabled(true);
+            if (updateButton) {
+                m_ui->statusPushButton->setText(tr("Connect"));
+                m_ui->statusPushButton->setToolTip(tr("Not connected to Syncthing, click to connect"));
+                m_ui->statusPushButton->setIcon(QIcon(QStringLiteral("refresh.fa")));
+                m_ui->statusPushButton->setEnabled(true);
+            }
             updateTraffic(); // ensure previous traffic statistics are no longer shown
             if (m_applyingSettingsForWizard) {
                 concludeWizard(tr("Unable to establish connection to Syncthing."));
@@ -643,17 +692,19 @@ void TrayWidget::handleStatusChanged(SyncthingStatus status)
         }
         return;
     default: {
-        const bool isForceSuspend = m_data.connection()->runtimeCondition()->enabledConditions() && RuntimeCondition::Conditions::ForceSuspend;
-        if (isForceSuspend) {
-            m_ui->statusPushButton->setText(tr("Continue"));
-            m_ui->statusPushButton->setToolTip(tr("Syncthing is force-paused, click to resume"));
-            m_ui->statusPushButton->setIcon(QIcon(QStringLiteral("play.fa")));
-            m_ui->statusPushButton->setEnabled(true);
-        } else {
-            m_ui->statusPushButton->setText(tr("Pause"));
-            m_ui->statusPushButton->setToolTip(tr("Syncthing is running, click to pause all devices, discovery and relaying"));
-            m_ui->statusPushButton->setIcon(QIcon(QStringLiteral("pause.fa")));
-            m_ui->statusPushButton->setEnabled(true);
+        if (updateButton) {
+            const bool isForceSuspend = m_data.connection()->runtimeCondition()->enabledConditions() && RuntimeCondition::Conditions::ForceSuspend;
+            if (isForceSuspend) {
+                m_ui->statusPushButton->setText(tr("Continue"));
+                m_ui->statusPushButton->setToolTip(tr("Syncthing is force-paused, click to resume"));
+                m_ui->statusPushButton->setIcon(QIcon(QStringLiteral("play.fa")));
+                m_ui->statusPushButton->setEnabled(true);
+            } else {
+                m_ui->statusPushButton->setText(tr("Pause"));
+                m_ui->statusPushButton->setToolTip(tr("Syncthing is running, click to pause all devices, discovery and relaying"));
+                m_ui->statusPushButton->setIcon(QIcon(QStringLiteral("pause.fa")));
+                m_ui->statusPushButton->setEnabled(true);
+            }
         }
         break;
     }
@@ -700,8 +751,20 @@ void TrayWidget::applySettings(const QString &connectionConfig)
         m_selectedConnection = &primaryConnectionSettings;
         m_connectionsMenu->actions().at(0)->setChecked(true);
     }
-    m_ui->connectionsPushButton->setText(m_selectedConnection->label);
-    m_ui->connectionsPushButton->setHidden(secondaryConnectionSettings.empty());
+#if defined(GUI_QTQUICK) && defined(SYNCTHINGWIDGETS_GUI_QTQUICK_MODE_DESKTOP)
+    emit currentConnectionConfigNameChanged();
+#endif
+    const auto hasMultipleConnections = !secondaryConnectionSettings.empty();
+    if (m_hasMultipleConnections != hasMultipleConnections) {
+        m_hasMultipleConnections = hasMultipleConnections;
+#if defined(GUI_QTQUICK) && defined(SYNCTHINGWIDGETS_GUI_QTQUICK_MODE_DESKTOP)
+        emit hasMultipleConnectionsChanged();
+#endif
+    }
+    if (!m_ui->buttonsFrame->isHidden()) {
+        m_ui->connectionsPushButton->setText(m_selectedConnection->label);
+        m_ui->connectionsPushButton->setHidden(secondaryConnectionSettings.empty());
+    }
     const bool reconnectRequired = m_data.connection()->applySettings(*m_selectedConnection);
 
     // apply notification settings
@@ -718,7 +781,10 @@ void TrayWidget::applySettings(const QString &connectionConfig)
     const auto showStartStopButton = launcherStatus.showStartStopButton;
     const auto systemdOrLauncherRelevantForReconnect = launcherStatus.relevant;
 #endif
-    m_ui->startStopPushButton->setVisible(showStartStopButton);
+    m_showStartStopButton = showStartStopButton;
+    if (!m_ui->buttonsFrame->isHidden()) {
+        m_ui->startStopPushButton->setVisible(showStartStopButton);
+    }
 #if defined(GUI_QTQUICK) && defined(SYNCTHINGWIDGETS_GUI_QTQUICK_MODE_DESKTOP)
     emit startStopEnabledChanged();
 #endif
@@ -838,24 +904,15 @@ void TrayWidget::showEvent(QShowEvent *event)
     QtGui::handleRelevantControlsChanged(m_visibleControls += VisibleControls::TrayWidget, m_ui->tabWidget->currentIndex(), *m_data.connection());
 #if defined(GUI_QTQUICK) && defined(SYNCTHINGWIDGETS_GUI_QTQUICK_MODE_DESKTOP)
     if (m_quickWidget) {
-        if (const auto *const quickWindow = m_quickWidget->quickWindow(); !quickWindow || !quickWindow->isSceneGraphInitialized()) {
-            auto messageBox = QMessageBox(QMessageBox::Critical, QCoreApplication::applicationName(),
-                tr("Failed to initialize graphics backend for the modern UI. "
-                   "You can try to select a different graphics backend in the appearance settings or switch back to the traditional UI."));
-            connect(messageBox.addButton(tr("Appearance settings"), QMessageBox::AcceptRole), &QPushButton::clicked, this,
-                &TrayWidget::showAppearanceSettings);
-            connect(messageBox.addButton(tr("Restart with traditional UI"), QMessageBox::AcceptRole), &QPushButton::clicked, this, [] {
-                Settings::values().appearance.style = static_cast<int>(Style::Traditional);
-                Settings::save();
-                SettingsDialog::restartProcess();
-            });
-            messageBox.addButton(QMessageBox::Cancel);
-            messageBox.exec();
-            closeMenu();
-            return;
-        }
         m_quickWidget->setFocus();
-        if (auto *const rootObject = m_quickWidget->rootObject()) {
+        auto *const rootObject =
+#ifdef TRAY_WIDGET_USE_QUICK_VIEW
+            m_quickView ? m_quickView->rootObject() : nullptr
+#else
+            static_cast<QQuickWidget *>(m_quickWidget)->rootObject()
+#endif
+            ;
+        if (rootObject) {
             rootObject->forceActiveFocus();
         }
     }
@@ -1013,7 +1070,7 @@ void TrayWidget::updateTraffic()
 
 bool TrayWidget::updateTrafficText()
 {
-    if (m_ui->trafficFormWidget->isHidden()) {
+    if (m_ui->infoFrame->isHidden() || m_ui->trafficFormWidget->isHidden()) {
         return false;
     }
 
@@ -1025,6 +1082,9 @@ bool TrayWidget::updateTrafficText()
 
 void TrayWidget::updateOverallStatistics()
 {
+    if (m_ui->infoFrame->isHidden()) {
+        return;
+    }
     const auto overallStats = m_data.connection()->computeOverallDirStatistics();
     m_ui->globalStatisticsLabel->setText(directoryStatusString(overallStats.global));
     m_ui->localStatisticsLabel->setText(directoryStatusString(overallStats.local));
@@ -1095,7 +1155,10 @@ Settings::Launcher::LauncherStatus TrayWidget::handleLauncherStatusChanged()
     const auto launcherStatus = applyLauncherSettings(false);
     const auto showStartStopButton = launcherStatus.showStartStopButton;
 #endif
-    m_ui->startStopPushButton->setVisible(showStartStopButton);
+    m_showStartStopButton = showStartStopButton;
+    if (!m_ui->buttonsFrame->isHidden()) {
+        m_ui->startStopPushButton->setVisible(showStartStopButton);
+    }
 #if defined(GUI_QTQUICK) && defined(SYNCTHINGWIDGETS_GUI_QTQUICK_MODE_DESKTOP)
     emit startStopEnabledChanged();
 #endif
@@ -1125,14 +1188,16 @@ Settings::Launcher::LauncherStatus TrayWidget::applyLauncherSettings(bool reconn
 
     // update start/stop button
     m_startStopButtonTarget = StartStopButtonTarget::Launcher;
-    if (launcherStatus.running) {
-        m_ui->startStopPushButton->setText(tr("Stop"));
-        m_ui->startStopPushButton->setToolTip(tr("Stop Syncthing instance launched via tray icon"));
-        m_ui->startStopPushButton->setIcon(QIcon(QStringLiteral("stop.fa")));
-    } else {
-        m_ui->startStopPushButton->setText(tr("Start"));
-        m_ui->startStopPushButton->setToolTip(tr("Start Syncthing with the built-in launcher configured in the settings"));
-        m_ui->startStopPushButton->setIcon(QIcon(QStringLiteral("play.fa")));
+    if (!m_ui->buttonsFrame->isHidden()) {
+        if (launcherStatus.running) {
+            m_ui->startStopPushButton->setText(tr("Stop"));
+            m_ui->startStopPushButton->setToolTip(tr("Stop Syncthing instance launched via tray icon"));
+            m_ui->startStopPushButton->setIcon(QIcon(QStringLiteral("stop.fa")));
+        } else {
+            m_ui->startStopPushButton->setText(tr("Start"));
+            m_ui->startStopPushButton->setToolTip(tr("Start Syncthing with the built-in launcher configured in the settings"));
+            m_ui->startStopPushButton->setIcon(QIcon(QStringLiteral("play.fa")));
+        }
     }
     return launcherStatus;
 }
@@ -1142,7 +1207,10 @@ Settings::Service::ServiceStatus TrayWidget::handleServiceStatusChanged()
 {
     const auto serviceStatus = applyServiceSettings();
     if (serviceStatus.showStartStopButton) {
-        m_ui->startStopPushButton->setVisible(true);
+        m_showStartStopButton = true;
+        if (!m_ui->buttonsFrame->isHidden()) {
+            m_ui->startStopPushButton->setVisible(true);
+        }
 #if defined(GUI_QTQUICK) && defined(SYNCTHINGWIDGETS_GUI_QTQUICK_MODE_DESKTOP)
         emit startStopEnabledChanged();
 #endif
@@ -1151,7 +1219,10 @@ Settings::Service::ServiceStatus TrayWidget::handleServiceStatusChanged()
 
     // update the start/stop button which might now control the internal launcher
     const auto launcherStatus = applyLauncherSettings(false, true, false);
-    m_ui->startStopPushButton->setVisible(launcherStatus.showStartStopButton);
+    m_showStartStopButton = launcherStatus.showStartStopButton;
+    if (!m_ui->buttonsFrame->isHidden()) {
+        m_ui->startStopPushButton->setVisible(launcherStatus.showStartStopButton);
+    }
 #if defined(GUI_QTQUICK) && defined(SYNCTHINGWIDGETS_GUI_QTQUICK_MODE_DESKTOP)
     emit startStopEnabledChanged();
 #endif
@@ -1171,18 +1242,20 @@ Settings::Service::ServiceStatus TrayWidget::applyServiceSettings(bool reconnect
 
     // update start/stop button
     m_startStopButtonTarget = StartStopButtonTarget::Service;
-    if (serviceStatus.running) {
-        m_ui->startStopPushButton->setText(tr("Stop"));
-        m_ui->startStopPushButton->setToolTip(
-            (serviceStatus.userService ? QStringLiteral("systemctl --user stop ") : QStringLiteral("systemctl stop "))
-            + serviceSettings.syncthingUnit);
-        m_ui->startStopPushButton->setIcon(QIcon(QStringLiteral("stop.fa")));
-    } else {
-        m_ui->startStopPushButton->setText(tr("Start"));
-        m_ui->startStopPushButton->setToolTip(
-            (serviceStatus.userService ? QStringLiteral("systemctl --user start ") : QStringLiteral("systemctl start "))
-            + serviceSettings.syncthingUnit);
-        m_ui->startStopPushButton->setIcon(QIcon(QStringLiteral("play.fa")));
+    if (!m_ui->buttonsFrame->isHidden()) {
+        if (serviceStatus.running) {
+            m_ui->startStopPushButton->setText(tr("Stop"));
+            m_ui->startStopPushButton->setToolTip(
+                (serviceStatus.userService ? QStringLiteral("systemctl --user stop ") : QStringLiteral("systemctl stop "))
+                + serviceSettings.syncthingUnit);
+            m_ui->startStopPushButton->setIcon(QIcon(QStringLiteral("stop.fa")));
+        } else {
+            m_ui->startStopPushButton->setText(tr("Start"));
+            m_ui->startStopPushButton->setToolTip(
+                (serviceStatus.userService ? QStringLiteral("systemctl --user start ") : QStringLiteral("systemctl start "))
+                + serviceSettings.syncthingUnit);
+            m_ui->startStopPushButton->setIcon(QIcon(QStringLiteral("play.fa")));
+        }
     }
     return serviceStatus;
 }
@@ -1204,7 +1277,12 @@ void TrayWidget::handleConnectionSelected(QAction *connectionAction)
     if (index >= 0) {
         m_selectedConnection
             = (index == 0) ? &Settings::values().connection.primary : &Settings::values().connection.secondary[static_cast<size_t>(index - 1)];
-        m_ui->connectionsPushButton->setText(m_selectedConnection->label);
+        if (!m_ui->buttonsFrame->isHidden()) {
+            m_ui->connectionsPushButton->setText(m_selectedConnection->label);
+        }
+#if defined(GUI_QTQUICK) && defined(SYNCTHINGWIDGETS_GUI_QTQUICK_MODE_DESKTOP)
+        emit currentConnectionConfigNameChanged();
+#endif
         m_data.connection()->reconnect(*m_selectedConnection);
 #ifdef LIB_SYNCTHING_CONNECTOR_SUPPORT_SERVICE
         handleServiceStatusChanged();
@@ -1219,7 +1297,9 @@ void TrayWidget::handleConnectionSelected(QAction *connectionAction)
 
 void TrayWidget::handleNewErrors()
 {
-    m_ui->notificationsPushButton->setVisible(m_data.connection()->hasErrors());
+    if (!m_ui->infoFrame->isHidden()) {
+        m_ui->notificationsPushButton->setVisible(m_data.connection()->hasErrors());
+    }
     updateIconAndTooltip();
 }
 
@@ -1273,12 +1353,18 @@ void TrayWidget::setBrightColorsOfModelsAccordingToPalette()
 
 void TrayWidget::setLabelPixmaps()
 {
+    if (m_ui->infoFrame->isHidden()) {
+        return;
+    }
     m_ui->globalTextLabel->setPixmap(QIcon(QStringLiteral("globe.fa")).pixmap(16));
     m_ui->localTextLabel->setPixmap(QIcon(QStringLiteral("home.fa")).pixmap(16));
 }
 
 void TrayWidget::setTrafficPixmaps(bool recompute)
 {
+    if (m_ui->infoFrame->isHidden()) {
+        return;
+    }
     if (recompute) {
         const auto size = QSize(16, 13);
         const auto &palette = m_ui->trafficFormWidget->palette();
@@ -1340,12 +1426,23 @@ void TrayWidget::setupWidgetsGui()
  */
 void TrayWidget::setupQuickGui()
 {
-    auto &quickGui = this->quickGui();
-    m_quickWidget = new QQuickWidget(&quickGui.engine, this);
+#ifdef TRAY_WIDGET_USE_QUICK_VIEW
+    auto *const quickWindow = m_quickView = new QQuickView(&quickGui().engine, windowHandle());
+    auto *const quickWrapper = m_quickView;
+    m_quickWidget = QWidget::createWindowContainer(m_quickView);
+#else
+    auto *const quickWrapper = new QQuickWidget(&quickGui().engine, this);
+    auto *const quickWindow = quickWrapper->quickWindow();
+    m_quickView = nullptr;
+    m_quickWidget = quickWrapper;
+#endif
+    connect(quickWindow, &QQuickWindow::sceneGraphError, this, &TrayWidget::handleSceneGraphError);
     m_quickWidget->setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Expanding);
     m_quickWidget->setContextMenuPolicy(Qt::NoContextMenu);
     m_quickWidget->setFocusPolicy(Qt::StrongFocus);
-    m_quickWidget->loadFromModule("Main", "TrayView");
+    quickWrapper->loadFromModule("Main", "TrayView");
+    m_ui->buttonsFrame->hide();
+    m_ui->infoFrame->hide();
     m_ui->tabWidget->hide();
     m_ui->verticalLayout->addWidget(m_quickWidget);
 }
@@ -1368,15 +1465,57 @@ void TrayWidget::switchGuiStyle(Settings::Settings &settings)
         if (m_quickWidget) {
             m_ui->verticalLayout->removeWidget(m_quickWidget);
             delete m_quickWidget;
+            m_quickView = nullptr;
             m_quickWidget = nullptr;
         }
         if (m_quickUI.has_value() && settings.webView.mode != Settings::WebView::Mode::QuickUI) {
             m_quickUI.reset();
         }
         setupWidgetsGui();
+        m_ui->buttonsFrame->setHidden(false);
+        m_ui->infoFrame->setHidden(false);
         m_ui->tabWidget->setHidden(false);
+        setLabelPixmaps();
+        handleStatusChanged(m_data.connection()->status());
+        updateOverallStatistics();
+        updateTrafficText();
+        setTrafficPixmaps(true);
+        handleNewErrors();
+        m_ui->startStopPushButton->setVisible(m_showStartStopButton);
+        if (m_selectedConnection) {
+            m_ui->connectionsPushButton->setText(m_selectedConnection->label);
+            m_ui->connectionsPushButton->setHidden(settings.connection.secondary.empty());
+        }
+#ifdef LIB_SYNCTHING_CONNECTOR_SUPPORT_SERVICE
+        handleServiceStatusChanged();
+#else
+        handleLauncherStatusChanged();
+#endif
     }
+}
+
+void TrayWidget::handleSceneGraphError(QQuickWindow::SceneGraphError error, const QString &message)
+{
+    Q_UNUSED(error)
+    auto messageBox = QMessageBox(QMessageBox::Critical, QCoreApplication::applicationName(),
+        tr("Failed to initialize graphics backend for the modern UI. "
+           "You can try to select a different graphics backend in the appearance settings or switch back to the traditional UI."));
+    connect(messageBox.addButton(tr("Appearance settings"), QMessageBox::AcceptRole), &QPushButton::clicked, this,
+        &TrayWidget::showAppearanceSettings);
+    connect(messageBox.addButton(tr("Restart with traditional UI"), QMessageBox::AcceptRole), &QPushButton::clicked, this, [] {
+        Settings::values().appearance.style = static_cast<int>(TrayWidget::Style::Traditional);
+        Settings::save();
+        SettingsDialog::restartProcess();
+    });
+    messageBox.addButton(QMessageBox::Cancel);
+    messageBox.setDetailedText(message);
+    messageBox.exec();
+    closeMenu();
 }
 #endif
 
 } // namespace QtGui
+
+#if defined(GUI_QTQUICK) && defined(SYNCTHINGWIDGETS_GUI_QTQUICK_MODE_DESKTOP)
+#include "traywidget.moc"
+#endif
