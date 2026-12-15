@@ -550,42 +550,42 @@
         <translation>Закрыть</translation>
     </message>
     <message>
-        <location filename="../gui/trayicon.cpp" line="213"/>
+        <location filename="../gui/trayicon.cpp" line="215"/>
         <source>Error</source>
         <translation>Ошибки</translation>
     </message>
     <message>
-        <location filename="../gui/trayicon.cpp" line="233"/>
+        <location filename="../gui/trayicon.cpp" line="235"/>
         <source>Launcher error</source>
         <translation>Ошибка запуска</translation>
     </message>
     <message>
-        <location filename="../gui/trayicon.cpp" line="249"/>
+        <location filename="../gui/trayicon.cpp" line="251"/>
         <source>Syncthing notification - click to dismiss</source>
         <translation>Уведомление о синхронизации — нажмите, чтобы закрыть</translation>
     </message>
     <message>
-        <location filename="../gui/trayicon.cpp" line="284"/>
+        <location filename="../gui/trayicon.cpp" line="286"/>
         <source>Syncthing device wants to connect - click for web UI</source>
         <translation>Устройство Syncthing хочет подключиться — нажмите для веб-интерфейса</translation>
     </message>
     <message>
-        <location filename="../gui/trayicon.cpp" line="301"/>
+        <location filename="../gui/trayicon.cpp" line="303"/>
         <source>New Syncthing folder - click for web UI</source>
         <translation>Новая папка Syncthing — нажмите для веб-интерфейса</translation>
     </message>
     <message>
-        <location filename="../gui/trayicon.cpp" line="316"/>
+        <location filename="../gui/trayicon.cpp" line="318"/>
         <source>New version - click to open updater</source>
         <translation>Новая версия — нажмите, чтобы открыть средство обновления</translation>
     </message>
     <message>
-        <location filename="../gui/trayicon.cpp" line="316"/>
+        <location filename="../gui/trayicon.cpp" line="318"/>
         <source>Version %1 is available</source>
         <translation>Доступна версия %1</translation>
     </message>
     <message>
-        <location filename="../gui/trayicon.cpp" line="174"/>
+        <location filename="../gui/trayicon.cpp" line="176"/>
         <source>Disconnected from Syncthing</source>
         <translation>Отключено от Syncthing</translation>
     </message>
@@ -599,20 +599,20 @@
     </message>
     <message>
         <location filename="../gui/traywidget.ui" line="99"/>
-        <location filename="../gui/traywidget.cpp" line="490"/>
+        <location filename="../gui/traywidget.cpp" line="534"/>
         <source>About</source>
         <translation>О программе</translation>
     </message>
     <message>
         <location filename="../gui/traywidget.ui" line="58"/>
-        <location filename="../gui/traywidget.cpp" line="635"/>
+        <location filename="../gui/traywidget.cpp" line="683"/>
         <source>Connect</source>
         <translation>Подключиться</translation>
     </message>
     <message>
         <location filename="../gui/traywidget.ui" line="72"/>
-        <location filename="../gui/traywidget.cpp" line="1133"/>
-        <location filename="../gui/traywidget.cpp" line="1181"/>
+        <location filename="../gui/traywidget.cpp" line="1197"/>
+        <location filename="../gui/traywidget.cpp" line="1253"/>
         <source>Start</source>
         <translation>Старт</translation>
     </message>
@@ -683,7 +683,7 @@ For &lt;i&gt;all&lt;/i&gt; notifications, check out the log</source>
     </message>
     <message>
         <location filename="../gui/traywidget.ui" line="357"/>
-        <location filename="../gui/traywidget.cpp" line="209"/>
+        <location filename="../gui/traywidget.cpp" line="221"/>
         <source>New notifications</source>
         <translation>Новые уведомления</translation>
     </message>
@@ -718,82 +718,82 @@ For &lt;i&gt;all&lt;/i&gt; notifications, check out the log</source>
         <translation>Отклонить</translation>
     </message>
     <message>
-        <location filename="../gui/traywidget.cpp" line="181"/>
+        <location filename="../gui/traywidget.cpp" line="193"/>
         <source>View own device ID</source>
         <translation>Просмотреть собственный идентификатор устройства</translation>
     </message>
     <message>
-        <location filename="../gui/traywidget.cpp" line="186"/>
+        <location filename="../gui/traywidget.cpp" line="198"/>
         <source>Restart Syncthing</source>
         <translation>Перезагрузить Syncthing</translation>
     </message>
     <message>
-        <location filename="../gui/traywidget.cpp" line="191"/>
+        <location filename="../gui/traywidget.cpp" line="203"/>
         <source>Show Syncthing log</source>
         <translation>Показать журнал Syncthing</translation>
     </message>
     <message>
-        <location filename="../gui/traywidget.cpp" line="196"/>
+        <location filename="../gui/traywidget.cpp" line="208"/>
         <source>Rescan all folders</source>
         <translation>Повторно сканировать все папки</translation>
     </message>
     <message>
-        <location filename="../gui/traywidget.cpp" line="203"/>
+        <location filename="../gui/traywidget.cpp" line="215"/>
         <source>Connection</source>
         <translation>Соединение</translation>
     </message>
     <message>
-        <location filename="../gui/traywidget.cpp" line="226"/>
+        <location filename="../gui/traywidget.cpp" line="238"/>
         <source>Show internal errors</source>
         <translation>Показать внутренние ошибки</translation>
     </message>
     <message>
-        <location filename="../gui/traywidget.cpp" line="241"/>
+        <location filename="../gui/traywidget.cpp" line="253"/>
         <source>Quit Syncthing Tray</source>
         <translation>Выйти из Syncthing Tray</translation>
     </message>
     <message>
-        <location filename="../gui/traywidget.cpp" line="603"/>
+        <location filename="../gui/traywidget.cpp" line="647"/>
         <source>Do you really want to restart Syncthing?</source>
         <translation>Вы действительно хотите перезапустить Syncthing?</translation>
     </message>
     <message>
-        <location filename="../gui/traywidget.cpp" line="630"/>
+        <location filename="../gui/traywidget.cpp" line="676"/>
         <source>Connecting …</source>
         <translation>Подключение…</translation>
     </message>
     <message>
-        <location filename="../gui/traywidget.cpp" line="631"/>
+        <location filename="../gui/traywidget.cpp" line="677"/>
         <source>Establishing connection to Syncthing …</source>
         <translation>Установка соединения с Syncthing…</translation>
     </message>
     <message>
-        <location filename="../gui/traywidget.cpp" line="636"/>
+        <location filename="../gui/traywidget.cpp" line="684"/>
         <source>Not connected to Syncthing, click to connect</source>
         <translation>Не подключено к Syncthing, нажмите, чтобы подключиться</translation>
     </message>
     <message>
-        <location filename="../gui/traywidget.cpp" line="641"/>
+        <location filename="../gui/traywidget.cpp" line="690"/>
         <source>Unable to establish connection to Syncthing.</source>
         <translation>Не удалось установить соединение с Syncthing.</translation>
     </message>
     <message>
-        <location filename="../gui/traywidget.cpp" line="649"/>
+        <location filename="../gui/traywidget.cpp" line="699"/>
         <source>Syncthing is force-paused, click to resume</source>
         <translation>Syncthing принудительно приостановлен, нажмите для возобновления</translation>
     </message>
     <message>
-        <location filename="../gui/traywidget.cpp" line="653"/>
+        <location filename="../gui/traywidget.cpp" line="703"/>
         <source>Pause</source>
         <translation>Пауза</translation>
     </message>
     <message>
-        <location filename="../gui/traywidget.cpp" line="654"/>
+        <location filename="../gui/traywidget.cpp" line="704"/>
         <source>Syncthing is running, click to pause all devices, discovery and relaying</source>
         <translation>Syncthing работает, нажмите для приостановки всех устройств, обнаружения и ретрансляции</translation>
     </message>
     <message>
-        <location filename="../gui/traywidget.cpp" line="843"/>
+        <location filename="../gui/traywidget.cpp" line="1501"/>
         <source>Failed to initialize graphics backend for the modern UI. You can try to select a different graphics backend in the appearance settings or switch back to the traditional UI.</source>
         <translation>Не удалось инициализировать графический бэкенд для современного интерфейса. Вы можете попробовать выбрать другой графический бэкенд в</translation>
     </message>
@@ -802,7 +802,7 @@ For &lt;i&gt;all&lt;/i&gt; notifications, check out the log</source>
         <translation type="vanished">Синхронизация запущена, нажмите, чтобы приостановить все устройства</translation>
     </message>
     <message>
-        <location filename="../gui/traywidget.cpp" line="648"/>
+        <location filename="../gui/traywidget.cpp" line="698"/>
         <source>Continue</source>
         <translation>Продолжить</translation>
     </message>
@@ -811,63 +811,63 @@ For &lt;i&gt;all&lt;/i&gt; notifications, check out the log</source>
         <translation type="vanished">По крайней мере одно устройство приостановлено, нажмите, чтобы возобновить</translation>
     </message>
     <message>
-        <location filename="../gui/traywidget.cpp" line="788"/>
+        <location filename="../gui/traywidget.cpp" line="854"/>
         <source>The specified connection configuration &lt;em&gt;%1&lt;/em&gt; is not defined and hence ignored.</source>
         <translation>Указанная конфигурация соединения &lt;em&gt;%1&lt;/em&gt; не определена и поэтому игнорируется.</translation>
     </message>
     <message>
-        <location filename="../gui/traywidget.cpp" line="845"/>
+        <location filename="../gui/traywidget.cpp" line="1503"/>
         <source>Appearance settings</source>
         <translation>Настройки внешнего вида</translation>
     </message>
     <message>
-        <location filename="../gui/traywidget.cpp" line="847"/>
+        <location filename="../gui/traywidget.cpp" line="1505"/>
         <source>Restart with traditional UI</source>
         <translation>Перезапустить с традиционным интерфейсом</translation>
     </message>
     <message>
-        <location filename="../gui/traywidget.cpp" line="890"/>
+        <location filename="../gui/traywidget.cpp" line="947"/>
         <source>The folder &lt;i&gt;%1&lt;/i&gt; does not exist on the local machine.</source>
         <translation>Папка &lt;i&gt;%1&lt;/i&gt; не существует на локальном компьютере.</translation>
     </message>
     <message>
-        <location filename="../gui/traywidget.cpp" line="901"/>
+        <location filename="../gui/traywidget.cpp" line="958"/>
         <source>The containing folder &lt;i&gt;%1&lt;/i&gt; does not exist on the local machine.</source>
         <translation>Содержащая его папка &lt;i&gt;%1&lt;/i&gt; не существует на локальном компьютере.</translation>
     </message>
     <message>
-        <location filename="../gui/traywidget.cpp" line="970"/>
+        <location filename="../gui/traywidget.cpp" line="1027"/>
         <source>Open item</source>
         <translation>Открыть элемент</translation>
     </message>
     <message>
-        <location filename="../gui/traywidget.cpp" line="976"/>
+        <location filename="../gui/traywidget.cpp" line="1033"/>
         <source>Copy path</source>
         <translation>Копировать путь</translation>
     </message>
     <message>
-        <location filename="../gui/traywidget.cpp" line="980"/>
+        <location filename="../gui/traywidget.cpp" line="1037"/>
         <source>Copy device ID</source>
         <translation>Копировать идентификатор устройства</translation>
     </message>
     <message>
-        <location filename="../gui/traywidget.cpp" line="983"/>
+        <location filename="../gui/traywidget.cpp" line="1040"/>
         <source>Copy folder ID</source>
         <translation>Копировать идентификатор папки</translation>
     </message>
     <message>
-        <location filename="../gui/traywidget.cpp" line="1129"/>
-        <location filename="../gui/traywidget.cpp" line="1175"/>
+        <location filename="../gui/traywidget.cpp" line="1193"/>
+        <location filename="../gui/traywidget.cpp" line="1247"/>
         <source>Stop</source>
         <translation>Стоп</translation>
     </message>
     <message>
-        <location filename="../gui/traywidget.cpp" line="1130"/>
+        <location filename="../gui/traywidget.cpp" line="1194"/>
         <source>Stop Syncthing instance launched via tray icon</source>
         <translation>Остановить экземпляр Syncthing, запущенный через значок в трее</translation>
     </message>
     <message>
-        <location filename="../gui/traywidget.cpp" line="1134"/>
+        <location filename="../gui/traywidget.cpp" line="1198"/>
         <source>Start Syncthing with the built-in launcher configured in the settings</source>
         <translation>Запустите Syncthing с помощью встроенного лаунчера, настроенного в настройках</translation>
     </message>

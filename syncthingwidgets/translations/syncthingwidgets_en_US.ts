@@ -68,12 +68,12 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../quick/qml/AdvancedConfigPage.qml" line="90"/>
+        <location filename="../quick/qml/AdvancedConfigPage.qml" line="91"/>
         <source>The ID must not be empty.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../quick/qml/AdvancedConfigPage.qml" line="100"/>
+        <location filename="../quick/qml/AdvancedConfigPage.qml" line="101"/>
         <source>Can&apos;t apply, ID is already used.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -812,7 +812,7 @@
     <message>
         <location filename="../quick/qml/DesktopWindow.qml" line="90"/>
         <location filename="../quick/qml/DesktopWindow.qml" line="410"/>
-        <location filename="../quick/qml/DesktopWindow.qml" line="607"/>
+        <location filename="../quick/qml/DesktopWindow.qml" line="544"/>
         <source>Statistics</source>
         <translation type="unfinished"></translation>
     </message>
@@ -926,7 +926,7 @@
     </message>
     <message>
         <location filename="../quick/qml/DesktopWindow.qml" line="334"/>
-        <location filename="../quick/qml/DesktopWindow.qml" line="614"/>
+        <location filename="../quick/qml/DesktopWindow.qml" line="551"/>
         <source>Folders</source>
         <translation type="unfinished"></translation>
     </message>
@@ -937,13 +937,13 @@
     </message>
     <message>
         <location filename="../quick/qml/DesktopWindow.qml" line="350"/>
-        <location filename="../quick/qml/DesktopWindow.qml" line="559"/>
+        <location filename="../quick/qml/DesktopWindow.qml" line="496"/>
         <source>Pause all</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../quick/qml/DesktopWindow.qml" line="358"/>
-        <location filename="../quick/qml/DesktopWindow.qml" line="567"/>
+        <location filename="../quick/qml/DesktopWindow.qml" line="504"/>
         <source>Resume all</source>
         <translation type="unfinished"></translation>
     </message>
@@ -978,38 +978,28 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../quick/qml/DesktopWindow.qml" line="485"/>
-        <source>Global state</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../quick/qml/DesktopWindow.qml" line="493"/>
-        <source>Local state</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../quick/qml/DesktopWindow.qml" line="542"/>
-        <location filename="../quick/qml/DesktopWindow.qml" line="621"/>
+        <location filename="../quick/qml/DesktopWindow.qml" line="479"/>
+        <location filename="../quick/qml/DesktopWindow.qml" line="558"/>
         <source>Devices</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../quick/qml/DesktopWindow.qml" line="551"/>
+        <location filename="../quick/qml/DesktopWindow.qml" line="488"/>
         <source>Add device</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../quick/qml/DesktopWindow.qml" line="575"/>
+        <location filename="../quick/qml/DesktopWindow.qml" line="512"/>
         <source>Filter devices</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../quick/qml/DesktopWindow.qml" line="653"/>
+        <location filename="../quick/qml/DesktopWindow.qml" line="590"/>
         <source>Save support bundle</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../quick/qml/DesktopWindow.qml" line="654"/>
+        <location filename="../quick/qml/DesktopWindow.qml" line="591"/>
         <source>Zip archives (*.zip)</source>
         <translation type="unfinished"></translation>
     </message>
@@ -2683,6 +2673,19 @@
     </message>
 </context>
 <context>
+    <name>OverviewStatistics</name>
+    <message>
+        <location filename="../quick/qml/OverviewStatistics.qml" line="29"/>
+        <source>Global state</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../quick/qml/OverviewStatistics.qml" line="37"/>
+        <source>Local state</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
     <name>PageWindow</name>
     <message>
         <location filename="../quick/qml/PageWindow.qml" line="49"/>
@@ -2842,324 +2845,324 @@
 <context>
     <name>QtGui::App</name>
     <message>
-        <location filename="../quick/app.cpp" line="163"/>
+        <location filename="../quick/app.cpp" line="161"/>
         <source>Checking for data to import …</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../quick/app.cpp" line="165"/>
+        <location filename="../quick/app.cpp" line="163"/>
         <source>Importing configuration …</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../quick/app.cpp" line="167"/>
+        <location filename="../quick/app.cpp" line="165"/>
         <source>Exporting configuration …</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../quick/app.cpp" line="169"/>
+        <location filename="../quick/app.cpp" line="167"/>
         <source>Checking locations to move home directory …</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../quick/app.cpp" line="171"/>
+        <location filename="../quick/app.cpp" line="169"/>
         <source>Moving home directory …</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../quick/app.cpp" line="173"/>
+        <location filename="../quick/app.cpp" line="171"/>
         <source>Cleaning home directory …</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../quick/app.cpp" line="175"/>
+        <location filename="../quick/app.cpp" line="173"/>
         <source>Saving support bundle …</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../quick/app.cpp" line="181"/>
+        <location filename="../quick/app.cpp" line="179"/>
         <source>Backend is starting …</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../quick/app.cpp" line="190"/>
+        <location filename="../quick/app.cpp" line="188"/>
         <source>Saving configuration …</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../quick/app.cpp" line="687"/>
+        <location filename="../quick/app.cpp" line="684"/>
         <source>Unable to minimize app.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../quick/app.cpp" line="718"/>
+        <location filename="../quick/app.cpp" line="715"/>
         <source>Unable to save settings: </source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../quick/app.cpp" line="785"/>
+        <location filename="../quick/app.cpp" line="782"/>
         <source>App settings saved</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../quick/app.cpp" line="811"/>
+        <location filename="../quick/app.cpp" line="808"/>
         <source>No logfile present anyway</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../quick/app.cpp" line="817"/>
+        <location filename="../quick/app.cpp" line="814"/>
         <source>Waiting for backend to terminate before clearing logs …</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../quick/app.cpp" line="826"/>
+        <location filename="../quick/app.cpp" line="823"/>
         <source>Persistent logging disabled and logfile removed</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../quick/app.cpp" line="828"/>
+        <location filename="../quick/app.cpp" line="825"/>
         <source>Unable to remove logfile</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../quick/app.cpp" line="848"/>
+        <location filename="../quick/app.cpp" line="845"/>
         <source>Flush triggered</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../quick/app.cpp" line="871"/>
+        <location filename="../quick/app.cpp" line="868"/>
         <source>Another import/export still pending</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../quick/app.cpp" line="911"/>
+        <location filename="../quick/app.cpp" line="908"/>
         <source>Settings directory was not located.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../quick/app.cpp" line="931"/>
+        <location filename="../quick/app.cpp" line="928"/>
         <source>Unable to extract archive: %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../quick/app.cpp" line="936"/>
+        <location filename="../quick/app.cpp" line="933"/>
         <source>Unable to create temp dir: %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../quick/app.cpp" line="940"/>
+        <location filename="../quick/app.cpp" line="937"/>
         <source>archiving is only supported on Android.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../quick/app.cpp" line="964"/>
+        <location filename="../quick/app.cpp" line="961"/>
         <source>The Syncthing home directory under &quot;%1&quot; is empty.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../quick/app.cpp" line="977"/>
+        <location filename="../quick/app.cpp" line="974"/>
         <source>No Syncthing configuration file found under &quot;%1&quot;.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../quick/app.cpp" line="1065"/>
+        <location filename="../quick/app.cpp" line="1062"/>
         <source>Triggered re-connect with Syncthing backend</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../quick/app.cpp" line="1085"/>
+        <location filename="../quick/app.cpp" line="1082"/>
         <source>Unable to import settings: settings directory was not located.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../quick/app.cpp" line="1092"/>
+        <location filename="../quick/app.cpp" line="1089"/>
         <source>Waiting for backend to terminate before importing settings …</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../quick/app.cpp" line="1136"/>
+        <location filename="../quick/app.cpp" line="1133"/>
         <source>Imported app config from &quot;%1&quot;.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../quick/app.cpp" line="1149"/>
+        <location filename="../quick/app.cpp" line="1146"/>
         <source>Imported Syncthing config and database from &quot;%1&quot;.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../quick/app.cpp" line="1167"/>
+        <location filename="../quick/app.cpp" line="1164"/>
         <source>Unable to find folders/devices in current Syncthing config.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../quick/app.cpp" line="1183"/>
+        <location filename="../quick/app.cpp" line="1180"/>
         <source>Merging %1 folders and %2 devices</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../quick/app.cpp" line="1185"/>
+        <location filename="../quick/app.cpp" line="1182"/>
         <source>Unable to import folders/devices.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../quick/app.cpp" line="1194"/>
+        <location filename="../quick/app.cpp" line="1191"/>
         <source>Unable to remove temp dir: %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../quick/app.cpp" line="1200"/>
+        <location filename="../quick/app.cpp" line="1197"/>
         <source>Nothing has been imported.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../quick/app.cpp" line="1210"/>
+        <location filename="../quick/app.cpp" line="1207"/>
         <source>Unable to import settings: %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../quick/app.cpp" line="1255"/>
+        <location filename="../quick/app.cpp" line="1252"/>
         <source>Waiting for backend to terminate before exporting settings …</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../quick/app.cpp" line="1271"/>
+        <location filename="../quick/app.cpp" line="1268"/>
         <source>settings directory was not located.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../quick/app.cpp" line="1277"/>
+        <location filename="../quick/app.cpp" line="1274"/>
         <source>no destination or file or directory specified/configured.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../quick/app.cpp" line="1289"/>
+        <location filename="../quick/app.cpp" line="1286"/>
         <source>Settings have been archived to &quot;%1&quot;.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../quick/app.cpp" line="1291"/>
+        <location filename="../quick/app.cpp" line="1288"/>
         <source>Archiving is only supported on Android.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../quick/app.cpp" line="1297"/>
+        <location filename="../quick/app.cpp" line="1294"/>
         <source>unable to create export directory under &quot;%1&quot;</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../quick/app.cpp" line="1310"/>
+        <location filename="../quick/app.cpp" line="1307"/>
         <source>Settings have been exported to &quot;%1&quot;.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../quick/app.cpp" line="1317"/>
+        <location filename="../quick/app.cpp" line="1314"/>
         <source>Unable to export settings: %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../quick/app.cpp" line="1379"/>
+        <location filename="../quick/app.cpp" line="1376"/>
         <source>Default directory</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../quick/app.cpp" line="1395"/>
+        <location filename="../quick/app.cpp" line="1392"/>
         <source>External storage %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../quick/app.cpp" line="1404"/>
+        <location filename="../quick/app.cpp" line="1401"/>
         <source>Current home directory</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../quick/app.cpp" line="1434"/>
+        <location filename="../quick/app.cpp" line="1431"/>
         <source>Unable to move Syncthing home: settings directory was not located.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../quick/app.cpp" line="1440"/>
+        <location filename="../quick/app.cpp" line="1437"/>
         <source>Waiting for backend to terminate before moving home …</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../quick/app.cpp" line="1463"/>
+        <location filename="../quick/app.cpp" line="1460"/>
         <source>Home directory stays the same.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../quick/app.cpp" line="1474"/>
+        <location filename="../quick/app.cpp" line="1471"/>
         <source>Cleaned up new home directory &quot;%1&quot;.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../quick/app.cpp" line="1480"/>
+        <location filename="../quick/app.cpp" line="1477"/>
         <source>Copied data from previous home directory &quot;%1&quot; to new one.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../quick/app.cpp" line="1483"/>
+        <location filename="../quick/app.cpp" line="1480"/>
         <source>Cleaned up previous home directory.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../quick/app.cpp" line="1486"/>
+        <location filename="../quick/app.cpp" line="1483"/>
         <source>Configured &quot;%1&quot; as new/empty Syncthing home.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../quick/app.cpp" line="1488"/>
+        <location filename="../quick/app.cpp" line="1485"/>
         <source>Configured &quot;%1&quot; as Syncthing home.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../quick/app.cpp" line="1492"/>
+        <location filename="../quick/app.cpp" line="1489"/>
         <source>Unable to move home directory: %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../quick/app.cpp" line="1530"/>
+        <location filename="../quick/app.cpp" line="1527"/>
         <location filename="../misc/syncthingmodels.cpp" line="366"/>
         <source>Debugging needs to be enabled under advanced GUI settings first.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../quick/app.cpp" line="1537"/>
+        <location filename="../quick/app.cpp" line="1534"/>
         <location filename="../misc/syncthingmodels.cpp" line="371"/>
         <source>No destination or file or directory specified/configured.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../quick/app.cpp" line="1577"/>
+        <location filename="../quick/app.cpp" line="1574"/>
         <source>Removed old database directory.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../quick/app.cpp" line="1579"/>
+        <location filename="../quick/app.cpp" line="1576"/>
         <source>Unable to remove old database directory.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../quick/app.cpp" line="1594"/>
+        <location filename="../quick/app.cpp" line="1591"/>
         <source>Unable to remove all support bundles.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../quick/app.cpp" line="1598"/>
+        <location filename="../quick/app.cpp" line="1595"/>
         <source>Support bundles have been removed.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../quick/app.cpp" line="1614"/>
+        <location filename="../quick/app.cpp" line="1611"/>
         <source>Unable to remove leftovers from import under &quot;%1&quot;.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../quick/app.cpp" line="1619"/>
+        <location filename="../quick/app.cpp" line="1616"/>
         <source>Removed leftovers from import.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../quick/app.cpp" line="1624"/>
+        <location filename="../quick/app.cpp" line="1621"/>
         <source>There was nothing to clean up.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -3179,7 +3182,7 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../quick/app.cpp" line="1547"/>
+        <location filename="../quick/app.cpp" line="1544"/>
         <location filename="../misc/syncthingmodels.cpp" line="377"/>
         <source>Support bundle saved</source>
         <translation type="unfinished"></translation>
@@ -3188,7 +3191,7 @@
 <context>
     <name>QtGui::AppBase</name>
     <message>
-        <location filename="../quick/appbase.cpp" line="74"/>
+        <location filename="../quick/appbase.cpp" line="79"/>
         <source>Waiting for backend …</source>
         <translation type="unfinished"></translation>
     </message>
@@ -3207,12 +3210,12 @@
         </translation>
     </message>
     <message>
-        <location filename="../quick/appbase.cpp" line="72"/>
+        <location filename="../quick/appbase.cpp" line="77"/>
         <source>Not connected to backend</source>
         <translation type="unfinished"></translation>
     </message>
     <message numerus="yes">
-        <location filename="../quick/appbase.cpp" line="77"/>
+        <location filename="../quick/appbase.cpp" line="82"/>
         <source>%n notification(s)/error(s)</source>
         <translation>
             <numerusform>%n notification/error</numerusform>
@@ -3220,7 +3223,7 @@
         </translation>
     </message>
     <message numerus="yes">
-        <location filename="../quick/appbase.cpp" line="79"/>
+        <location filename="../quick/appbase.cpp" line="84"/>
         <source>%n Syncthing API error(s)</source>
         <translation>
             <numerusform>%n Syncthing API error</numerusform>
@@ -3228,32 +3231,32 @@
         </translation>
     </message>
     <message>
-        <location filename="../quick/appbase.cpp" line="91"/>
+        <location filename="../quick/appbase.cpp" line="96"/>
         <source>Unable to open settings under &quot;%1&quot;: </source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../quick/appbase.cpp" line="114"/>
+        <location filename="../quick/appbase.cpp" line="119"/>
         <source>Unable to create settings directory under &quot;%1&quot;.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../quick/appbase.cpp" line="162"/>
+        <location filename="../quick/appbase.cpp" line="168"/>
         <source>Unable to read settings: </source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../quick/appbase.cpp" line="171"/>
+        <location filename="../quick/appbase.cpp" line="177"/>
         <source>Unable to restore settings: </source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../quick/appbase.cpp" line="172"/>
+        <location filename="../quick/appbase.cpp" line="178"/>
         <source>JSON document contains no object</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../quick/appbase.cpp" line="215"/>
+        <location filename="../quick/appbase.cpp" line="221"/>
         <source>Unable to load HTTPs certificate</source>
         <translation type="unfinished"></translation>
     </message>
@@ -3261,69 +3264,69 @@
 <context>
     <name>QtGui::AppService</name>
     <message>
-        <location filename="../quick/appservice.cpp" line="182"/>
+        <location filename="../quick/appservice.cpp" line="181"/>
         <source>Backend is starting …</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../quick/appservice.cpp" line="243"/>
+        <location filename="../quick/appservice.cpp" line="242"/>
         <source>Unable to open persistent log file for Syncthing under &quot;%1&quot;: %2</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../quick/appservice.cpp" line="254"/>
+        <location filename="../quick/appservice.cpp" line="253"/>
         <source>This build of the app cannot launch Syncthing.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../quick/appservice.cpp" line="362"/>
+        <location filename="../quick/appservice.cpp" line="361"/>
         <source>Unable to flush log file: %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../quick/appservice.cpp" line="379"/>
+        <location filename="../quick/appservice.cpp" line="378"/>
         <source>Syncthing App ran into error</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../quick/appservice.cpp" line="503"/>
+        <location filename="../quick/appservice.cpp" line="494"/>
         <source>An error occurred when running Syncthing: %2
 </source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../quick/appservice.cpp" line="613"/>
+        <location filename="../quick/appservice.cpp" line="597"/>
         <source>Syncthing error/notification</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../quick/appservice.cpp" line="613"/>
+        <location filename="../quick/appservice.cpp" line="597"/>
         <source>%1 Syncthing errors/notifications</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../quick/appservice.cpp" line="614"/>
-        <location filename="../quick/appservice.cpp" line="642"/>
+        <location filename="../quick/appservice.cpp" line="598"/>
+        <location filename="../quick/appservice.cpp" line="626"/>
         <source>Most recent: </source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../quick/appservice.cpp" line="641"/>
+        <location filename="../quick/appservice.cpp" line="625"/>
         <source>Syncthing API error</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../quick/appservice.cpp" line="641"/>
+        <location filename="../quick/appservice.cpp" line="625"/>
         <source>%1 Syncthing API errors</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../quick/appservice.cpp" line="656"/>
+        <location filename="../quick/appservice.cpp" line="640"/>
         <source>Syncthing device wants to connect</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../quick/appservice.cpp" line="670"/>
+        <location filename="../quick/appservice.cpp" line="654"/>
         <source>Syncthing device wants to share folder</source>
         <translation type="unfinished"></translation>
     </message>
@@ -5418,54 +5421,54 @@ You can try to select a different graphics backend in the appearance settings or
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../misc/statusinfo.cpp" line="66"/>
-        <location filename="../misc/statusinfo.cpp" line="94"/>
+        <location filename="../misc/statusinfo.cpp" line="70"/>
+        <location filename="../misc/statusinfo.cpp" line="98"/>
         <source>Synchronizing</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../misc/statusinfo.cpp" line="67"/>
-        <location filename="../misc/statusinfo.cpp" line="72"/>
+        <location filename="../misc/statusinfo.cpp" line="71"/>
+        <location filename="../misc/statusinfo.cpp" line="76"/>
         <source>At least one folder is out of sync</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../misc/statusinfo.cpp" line="71"/>
+        <location filename="../misc/statusinfo.cpp" line="75"/>
         <source>Out of sync</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../misc/statusinfo.cpp" line="76"/>
+        <location filename="../misc/statusinfo.cpp" line="80"/>
         <source>Notifications available</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../misc/statusinfo.cpp" line="90"/>
+        <location filename="../misc/statusinfo.cpp" line="94"/>
         <source>At least one device is paused</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../misc/statusinfo.cpp" line="98"/>
+        <location filename="../misc/statusinfo.cpp" line="102"/>
         <source>Remote not in sync</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../misc/statusinfo.cpp" line="99"/>
+        <location filename="../misc/statusinfo.cpp" line="103"/>
         <source>At least one remote folder is not in sync</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../misc/statusinfo.cpp" line="103"/>
+        <location filename="../misc/statusinfo.cpp" line="107"/>
         <source>No remote device connected</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../misc/statusinfo.cpp" line="107"/>
+        <location filename="../misc/statusinfo.cpp" line="111"/>
         <source>Unknown</source>
         <translation type="unfinished"></translation>
     </message>
     <message numerus="yes">
-        <location filename="../misc/statusinfo.cpp" line="155"/>
+        <location filename="../misc/statusinfo.cpp" line="161"/>
         <source>Connected to %1 devices</source>
         <translation>
             <numerusform>Connected to %1 device</numerusform>
@@ -5473,7 +5476,7 @@ You can try to select a different graphics backend in the appearance settings or
         </translation>
     </message>
     <message numerus="yes">
-        <location filename="../misc/statusinfo.cpp" line="159"/>
+        <location filename="../misc/statusinfo.cpp" line="165"/>
         <source>Connected to %1 and %2 other devices</source>
         <translation>
             <numerusform>Connected to %1 and %2 other device</numerusform>
@@ -5481,27 +5484,27 @@ You can try to select a different graphics backend in the appearance settings or
         </translation>
     </message>
     <message>
-        <location filename="../misc/statusinfo.cpp" line="157"/>
+        <location filename="../misc/statusinfo.cpp" line="163"/>
         <source>Connected to %1 and %2</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../misc/statusinfo.cpp" line="81"/>
+        <location filename="../misc/statusinfo.cpp" line="85"/>
         <source>Idling</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../misc/statusinfo.cpp" line="85"/>
+        <location filename="../misc/statusinfo.cpp" line="89"/>
         <source>Scanning</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../misc/statusinfo.cpp" line="89"/>
+        <location filename="../misc/statusinfo.cpp" line="93"/>
         <source>Device paused</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../misc/statusinfo.cpp" line="164"/>
+        <location filename="../misc/statusinfo.cpp" line="170"/>
         <source>Connected to %1</source>
         <translation type="unfinished"></translation>
     </message>
@@ -5526,7 +5529,7 @@ You can try to select a different graphics backend in the appearance settings or
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../misc/statusinfo.cpp" line="130"/>
+        <location filename="../misc/statusinfo.cpp" line="136"/>
         <source>Not connected to other devices</source>
         <translation type="unfinished"></translation>
     </message>
@@ -6804,47 +6807,122 @@ This can happen due to graphics driver incompatibility. You can try to reload or
 <context>
     <name>TrayView</name>
     <message>
-        <location filename="../quick/qml/TrayView.qml" line="83"/>
-        <source>Folders</source>
+        <location filename="../quick/qml/TrayView.qml" line="45"/>
+        <source>Connect to Syncthing</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../quick/qml/TrayView.qml" line="91"/>
-        <source>Devices</source>
+        <location filename="../quick/qml/TrayView.qml" line="55"/>
+        <source>Connecting …</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../quick/qml/TrayView.qml" line="98"/>
-        <source>Recent changes</source>
+        <location filename="../quick/qml/TrayView.qml" line="65"/>
+        <source>Resume</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../quick/qml/TrayView.qml" line="75"/>
+        <source>Pause</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../quick/qml/TrayView.qml" line="102"/>
+        <source>Stop</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../quick/qml/TrayView.qml" line="111"/>
+        <source>Start</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../quick/qml/TrayView.qml" line="120"/>
+        <source>Shutdown</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../quick/qml/TrayView.qml" line="140"/>
+        <source>Show notifications/errors</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../quick/qml/TrayView.qml" line="153"/>
+        <source>Show notifications</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../quick/qml/TrayView.qml" line="157"/>
+        <source>Dismiss notifications</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../quick/qml/TrayView.qml" line="168"/>
+        <source>Open Syncthing</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../quick/qml/TrayView.qml" line="179"/>
+        <source>Settings</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../quick/qml/TrayView.qml" line="190"/>
+        <source>About</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../quick/qml/TrayView.qml" line="211"/>
+        <source>Global state</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../quick/qml/TrayView.qml" line="228"/>
+        <source>Local state</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../quick/qml/TrayView.qml" line="308"/>
+        <source>Folders</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../quick/qml/TrayView.qml" line="316"/>
+        <source>Devices</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../quick/qml/TrayView.qml" line="323"/>
+        <source>Recent changes</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../quick/qml/TrayView.qml" line="336"/>
         <source>Add folder</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../quick/qml/TrayView.qml" line="118"/>
+        <location filename="../quick/qml/TrayView.qml" line="343"/>
         <source>Add device</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../quick/qml/TrayView.qml" line="124"/>
+        <location filename="../quick/qml/TrayView.qml" line="349"/>
         <source>Rescan all</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../quick/qml/TrayView.qml" line="130"/>
+        <location filename="../quick/qml/TrayView.qml" line="355"/>
         <source>Show ID</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../quick/qml/TrayView.qml" line="136"/>
+        <location filename="../quick/qml/TrayView.qml" line="361"/>
         <source>Show logs</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../quick/qml/TrayView.qml" line="142"/>
+        <location filename="../quick/qml/TrayView.qml" line="367"/>
         <source>Filter</source>
         <translation type="unfinished"></translation>
     </message>
