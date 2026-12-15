@@ -1176,12 +1176,12 @@
         <translation>Пауза</translation>
     </message>
     <message>
-        <location filename="../quick/qml/DesktopWindow.qml" line="204"/>
+        <location filename="../quick/qml/DesktopWindow.qml" line="207"/>
         <source>Stop</source>
         <translation>Стоп</translation>
     </message>
     <message>
-        <location filename="../quick/qml/DesktopWindow.qml" line="212"/>
+        <location filename="../quick/qml/DesktopWindow.qml" line="215"/>
         <source>Start</source>
         <translation>Старт</translation>
     </message>
@@ -1220,8 +1220,8 @@
     </message>
     <message>
         <location filename="../quick/qml/DesktopWindow.qml" line="90"/>
-        <location filename="../quick/qml/DesktopWindow.qml" line="404"/>
-        <location filename="../quick/qml/DesktopWindow.qml" line="601"/>
+        <location filename="../quick/qml/DesktopWindow.qml" line="410"/>
+        <location filename="../quick/qml/DesktopWindow.qml" line="607"/>
         <source>Statistics</source>
         <translation>Статистика</translation>
     </message>
@@ -1238,7 +1238,7 @@
     </message>
     <message>
         <location filename="../quick/qml/DesktopWindow.qml" line="108"/>
-        <location filename="../quick/qml/DesktopWindow.qml" line="278"/>
+        <location filename="../quick/qml/DesktopWindow.qml" line="284"/>
         <source>Syncthing Tray</source>
         <translation>Syncthing Tray</translation>
     </message>
@@ -1268,142 +1268,142 @@
         <translation>Возобновить</translation>
     </message>
     <message>
-        <location filename="../quick/qml/DesktopWindow.qml" line="220"/>
+        <location filename="../quick/qml/DesktopWindow.qml" line="223"/>
         <source>Shutdown</source>
         <translation>Неисправность</translation>
     </message>
     <message>
-        <location filename="../quick/qml/DesktopWindow.qml" line="228"/>
+        <location filename="../quick/qml/DesktopWindow.qml" line="234"/>
         <source>Restart</source>
         <translation>Перезапустить</translation>
     </message>
     <message>
-        <location filename="../quick/qml/DesktopWindow.qml" line="233"/>
-        <location filename="../quick/qml/DesktopWindow.qml" line="282"/>
+        <location filename="../quick/qml/DesktopWindow.qml" line="239"/>
+        <location filename="../quick/qml/DesktopWindow.qml" line="288"/>
         <source>&amp;Settings</source>
         <translation>&amp;Настройки</translation>
     </message>
     <message>
-        <location filename="../quick/qml/DesktopWindow.qml" line="239"/>
+        <location filename="../quick/qml/DesktopWindow.qml" line="245"/>
         <source>&amp;Web-based UI</source>
         <translation>&amp;Веб-интерфейс</translation>
     </message>
     <message>
-        <location filename="../quick/qml/DesktopWindow.qml" line="245"/>
+        <location filename="../quick/qml/DesktopWindow.qml" line="251"/>
         <source>&amp;Recent changes</source>
         <translation>&amp;Недавние изменения</translation>
     </message>
     <message>
-        <location filename="../quick/qml/DesktopWindow.qml" line="251"/>
+        <location filename="../quick/qml/DesktopWindow.qml" line="257"/>
         <source>Show &amp;ID</source>
         <translation>Показать &amp;ID</translation>
     </message>
     <message>
-        <location filename="../quick/qml/DesktopWindow.qml" line="257"/>
+        <location filename="../quick/qml/DesktopWindow.qml" line="263"/>
         <source>&amp;Logs</source>
         <translation>&amp;Журналы</translation>
     </message>
     <message>
-        <location filename="../quick/qml/DesktopWindow.qml" line="263"/>
+        <location filename="../quick/qml/DesktopWindow.qml" line="269"/>
         <source>&amp;Statistics</source>
         <translation>&amp;Статистика</translation>
     </message>
     <message>
-        <location filename="../quick/qml/DesktopWindow.qml" line="269"/>
+        <location filename="../quick/qml/DesktopWindow.qml" line="275"/>
         <source>&amp;Support Bundle</source>
         <translation>&amp;Пакет поддержки</translation>
     </message>
     <message>
-        <location filename="../quick/qml/DesktopWindow.qml" line="288"/>
+        <location filename="../quick/qml/DesktopWindow.qml" line="294"/>
         <source>&amp;Wizard</source>
         <translation>&amp;Мастер настройки</translation>
     </message>
     <message>
-        <location filename="../quick/qml/DesktopWindow.qml" line="328"/>
-        <location filename="../quick/qml/DesktopWindow.qml" line="608"/>
+        <location filename="../quick/qml/DesktopWindow.qml" line="334"/>
+        <location filename="../quick/qml/DesktopWindow.qml" line="614"/>
         <source>Folders</source>
         <translation>Папки</translation>
     </message>
     <message>
-        <location filename="../quick/qml/DesktopWindow.qml" line="336"/>
+        <location filename="../quick/qml/DesktopWindow.qml" line="342"/>
         <source>Add folder</source>
         <translation>Добавить папку</translation>
     </message>
     <message>
-        <location filename="../quick/qml/DesktopWindow.qml" line="344"/>
-        <location filename="../quick/qml/DesktopWindow.qml" line="553"/>
+        <location filename="../quick/qml/DesktopWindow.qml" line="350"/>
+        <location filename="../quick/qml/DesktopWindow.qml" line="559"/>
         <source>Pause all</source>
         <translation>Приостановить все</translation>
     </message>
     <message>
-        <location filename="../quick/qml/DesktopWindow.qml" line="352"/>
-        <location filename="../quick/qml/DesktopWindow.qml" line="561"/>
+        <location filename="../quick/qml/DesktopWindow.qml" line="358"/>
+        <location filename="../quick/qml/DesktopWindow.qml" line="567"/>
         <source>Resume all</source>
         <translation>Возобновить все</translation>
     </message>
     <message>
-        <location filename="../quick/qml/DesktopWindow.qml" line="360"/>
+        <location filename="../quick/qml/DesktopWindow.qml" line="366"/>
         <source>Rescan all</source>
         <translation>Пересканировать все</translation>
     </message>
     <message>
-        <location filename="../quick/qml/DesktopWindow.qml" line="367"/>
+        <location filename="../quick/qml/DesktopWindow.qml" line="373"/>
         <source>Filter folders</source>
         <translation>Фильтровать папки</translation>
     </message>
     <message>
-        <location filename="../quick/qml/DesktopWindow.qml" line="413"/>
+        <location filename="../quick/qml/DesktopWindow.qml" line="419"/>
         <source>Recent changes</source>
         <translation>Последние изменения</translation>
     </message>
     <message>
-        <location filename="../quick/qml/DesktopWindow.qml" line="421"/>
+        <location filename="../quick/qml/DesktopWindow.qml" line="427"/>
         <source>Show ID</source>
         <translation>Показать ID</translation>
     </message>
     <message>
-        <location filename="../quick/qml/DesktopWindow.qml" line="429"/>
+        <location filename="../quick/qml/DesktopWindow.qml" line="435"/>
         <source>Show logs</source>
         <translation>Показать журналы</translation>
     </message>
     <message>
-        <location filename="../quick/qml/DesktopWindow.qml" line="437"/>
+        <location filename="../quick/qml/DesktopWindow.qml" line="443"/>
         <source>Show statistics</source>
         <translation>Показать статистику</translation>
     </message>
     <message>
-        <location filename="../quick/qml/DesktopWindow.qml" line="479"/>
+        <location filename="../quick/qml/DesktopWindow.qml" line="485"/>
         <source>Global state</source>
         <translation>Глобально</translation>
     </message>
     <message>
-        <location filename="../quick/qml/DesktopWindow.qml" line="487"/>
+        <location filename="../quick/qml/DesktopWindow.qml" line="493"/>
         <source>Local state</source>
         <translation>Локально</translation>
     </message>
     <message>
-        <location filename="../quick/qml/DesktopWindow.qml" line="536"/>
-        <location filename="../quick/qml/DesktopWindow.qml" line="615"/>
+        <location filename="../quick/qml/DesktopWindow.qml" line="542"/>
+        <location filename="../quick/qml/DesktopWindow.qml" line="621"/>
         <source>Devices</source>
         <translation>Устройства</translation>
     </message>
     <message>
-        <location filename="../quick/qml/DesktopWindow.qml" line="545"/>
+        <location filename="../quick/qml/DesktopWindow.qml" line="551"/>
         <source>Add device</source>
         <translation>Добавить устройство</translation>
     </message>
     <message>
-        <location filename="../quick/qml/DesktopWindow.qml" line="569"/>
+        <location filename="../quick/qml/DesktopWindow.qml" line="575"/>
         <source>Filter devices</source>
         <translation>Фильтр устройств</translation>
     </message>
     <message>
-        <location filename="../quick/qml/DesktopWindow.qml" line="647"/>
+        <location filename="../quick/qml/DesktopWindow.qml" line="653"/>
         <source>Save support bundle</source>
         <translation>Сохранить пакет поддержки</translation>
     </message>
     <message>
-        <location filename="../quick/qml/DesktopWindow.qml" line="648"/>
+        <location filename="../quick/qml/DesktopWindow.qml" line="654"/>
         <source>Zip archives (*.zip)</source>
         <translation>Архивы Zip (*.zip)</translation>
     </message>

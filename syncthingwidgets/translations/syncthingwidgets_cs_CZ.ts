@@ -834,8 +834,8 @@
     </message>
     <message>
         <location filename="../quick/qml/DesktopWindow.qml" line="90"/>
-        <location filename="../quick/qml/DesktopWindow.qml" line="404"/>
-        <location filename="../quick/qml/DesktopWindow.qml" line="601"/>
+        <location filename="../quick/qml/DesktopWindow.qml" line="410"/>
+        <location filename="../quick/qml/DesktopWindow.qml" line="607"/>
         <source>Statistics</source>
         <translation>Statistiky</translation>
     </message>
@@ -852,7 +852,7 @@
     </message>
     <message>
         <location filename="../quick/qml/DesktopWindow.qml" line="108"/>
-        <location filename="../quick/qml/DesktopWindow.qml" line="278"/>
+        <location filename="../quick/qml/DesktopWindow.qml" line="284"/>
         <source>Syncthing Tray</source>
         <translation>Syncthing Tray</translation>
     </message>
@@ -887,152 +887,152 @@
         <translation>Pozastavit</translation>
     </message>
     <message>
-        <location filename="../quick/qml/DesktopWindow.qml" line="204"/>
+        <location filename="../quick/qml/DesktopWindow.qml" line="207"/>
         <source>Stop</source>
         <translation>Zastavit</translation>
     </message>
     <message>
-        <location filename="../quick/qml/DesktopWindow.qml" line="212"/>
+        <location filename="../quick/qml/DesktopWindow.qml" line="215"/>
         <source>Start</source>
         <translation>Spustit</translation>
     </message>
     <message>
-        <location filename="../quick/qml/DesktopWindow.qml" line="220"/>
+        <location filename="../quick/qml/DesktopWindow.qml" line="223"/>
         <source>Shutdown</source>
         <translation>Ukončit</translation>
     </message>
     <message>
-        <location filename="../quick/qml/DesktopWindow.qml" line="228"/>
+        <location filename="../quick/qml/DesktopWindow.qml" line="234"/>
         <source>Restart</source>
         <translation>Restartovat</translation>
     </message>
     <message>
-        <location filename="../quick/qml/DesktopWindow.qml" line="233"/>
-        <location filename="../quick/qml/DesktopWindow.qml" line="282"/>
+        <location filename="../quick/qml/DesktopWindow.qml" line="239"/>
+        <location filename="../quick/qml/DesktopWindow.qml" line="288"/>
         <source>&amp;Settings</source>
         <translation>&amp;Nastavení</translation>
     </message>
     <message>
-        <location filename="../quick/qml/DesktopWindow.qml" line="239"/>
+        <location filename="../quick/qml/DesktopWindow.qml" line="245"/>
         <source>&amp;Web-based UI</source>
         <translation>&amp;Webové rozhraní</translation>
     </message>
     <message>
-        <location filename="../quick/qml/DesktopWindow.qml" line="245"/>
+        <location filename="../quick/qml/DesktopWindow.qml" line="251"/>
         <source>&amp;Recent changes</source>
         <translation>&amp;Nedávné změny</translation>
     </message>
     <message>
-        <location filename="../quick/qml/DesktopWindow.qml" line="251"/>
+        <location filename="../quick/qml/DesktopWindow.qml" line="257"/>
         <source>Show &amp;ID</source>
         <translation>Zobrazit &amp;ID</translation>
     </message>
     <message>
-        <location filename="../quick/qml/DesktopWindow.qml" line="257"/>
+        <location filename="../quick/qml/DesktopWindow.qml" line="263"/>
         <source>&amp;Logs</source>
         <translation>&amp;Protokoly</translation>
     </message>
     <message>
-        <location filename="../quick/qml/DesktopWindow.qml" line="263"/>
+        <location filename="../quick/qml/DesktopWindow.qml" line="269"/>
         <source>&amp;Statistics</source>
         <translation>&amp;Statistiky</translation>
     </message>
     <message>
-        <location filename="../quick/qml/DesktopWindow.qml" line="269"/>
+        <location filename="../quick/qml/DesktopWindow.qml" line="275"/>
         <source>&amp;Support Bundle</source>
         <translation>&amp;Balíček podpory</translation>
     </message>
     <message>
-        <location filename="../quick/qml/DesktopWindow.qml" line="288"/>
+        <location filename="../quick/qml/DesktopWindow.qml" line="294"/>
         <source>&amp;Wizard</source>
         <translation>&amp;Průvodce</translation>
     </message>
     <message>
-        <location filename="../quick/qml/DesktopWindow.qml" line="328"/>
-        <location filename="../quick/qml/DesktopWindow.qml" line="608"/>
+        <location filename="../quick/qml/DesktopWindow.qml" line="334"/>
+        <location filename="../quick/qml/DesktopWindow.qml" line="614"/>
         <source>Folders</source>
         <translation>Složky</translation>
     </message>
     <message>
-        <location filename="../quick/qml/DesktopWindow.qml" line="336"/>
+        <location filename="../quick/qml/DesktopWindow.qml" line="342"/>
         <source>Add folder</source>
         <translation>Přidat složku</translation>
     </message>
     <message>
-        <location filename="../quick/qml/DesktopWindow.qml" line="344"/>
-        <location filename="../quick/qml/DesktopWindow.qml" line="553"/>
+        <location filename="../quick/qml/DesktopWindow.qml" line="350"/>
+        <location filename="../quick/qml/DesktopWindow.qml" line="559"/>
         <source>Pause all</source>
         <translation>Pozastavit vše</translation>
     </message>
     <message>
-        <location filename="../quick/qml/DesktopWindow.qml" line="352"/>
-        <location filename="../quick/qml/DesktopWindow.qml" line="561"/>
+        <location filename="../quick/qml/DesktopWindow.qml" line="358"/>
+        <location filename="../quick/qml/DesktopWindow.qml" line="567"/>
         <source>Resume all</source>
         <translation>Obnovit vše</translation>
     </message>
     <message>
-        <location filename="../quick/qml/DesktopWindow.qml" line="360"/>
+        <location filename="../quick/qml/DesktopWindow.qml" line="366"/>
         <source>Rescan all</source>
         <translation>Znovu proskenovat vše</translation>
     </message>
     <message>
-        <location filename="../quick/qml/DesktopWindow.qml" line="367"/>
+        <location filename="../quick/qml/DesktopWindow.qml" line="373"/>
         <source>Filter folders</source>
         <translation>Filtrovat složky</translation>
     </message>
     <message>
-        <location filename="../quick/qml/DesktopWindow.qml" line="413"/>
+        <location filename="../quick/qml/DesktopWindow.qml" line="419"/>
         <source>Recent changes</source>
         <translation>Nedávné změny</translation>
     </message>
     <message>
-        <location filename="../quick/qml/DesktopWindow.qml" line="421"/>
+        <location filename="../quick/qml/DesktopWindow.qml" line="427"/>
         <source>Show ID</source>
         <translation>Zobrazit ID</translation>
     </message>
     <message>
-        <location filename="../quick/qml/DesktopWindow.qml" line="429"/>
+        <location filename="../quick/qml/DesktopWindow.qml" line="435"/>
         <source>Show logs</source>
         <translation>Zobrazit protokoly</translation>
     </message>
     <message>
-        <location filename="../quick/qml/DesktopWindow.qml" line="437"/>
+        <location filename="../quick/qml/DesktopWindow.qml" line="443"/>
         <source>Show statistics</source>
         <translation>Zobrazit statistiky</translation>
     </message>
     <message>
-        <location filename="../quick/qml/DesktopWindow.qml" line="479"/>
+        <location filename="../quick/qml/DesktopWindow.qml" line="485"/>
         <source>Global state</source>
         <translation>Globální stav</translation>
     </message>
     <message>
-        <location filename="../quick/qml/DesktopWindow.qml" line="487"/>
+        <location filename="../quick/qml/DesktopWindow.qml" line="493"/>
         <source>Local state</source>
         <translation>Místní stav</translation>
     </message>
     <message>
-        <location filename="../quick/qml/DesktopWindow.qml" line="536"/>
-        <location filename="../quick/qml/DesktopWindow.qml" line="615"/>
+        <location filename="../quick/qml/DesktopWindow.qml" line="542"/>
+        <location filename="../quick/qml/DesktopWindow.qml" line="621"/>
         <source>Devices</source>
         <translation>Zařízení</translation>
     </message>
     <message>
-        <location filename="../quick/qml/DesktopWindow.qml" line="545"/>
+        <location filename="../quick/qml/DesktopWindow.qml" line="551"/>
         <source>Add device</source>
         <translation>Přidat zařízení</translation>
     </message>
     <message>
-        <location filename="../quick/qml/DesktopWindow.qml" line="569"/>
+        <location filename="../quick/qml/DesktopWindow.qml" line="575"/>
         <source>Filter devices</source>
         <translation>Filtrovat zařízení</translation>
     </message>
     <message>
-        <location filename="../quick/qml/DesktopWindow.qml" line="647"/>
+        <location filename="../quick/qml/DesktopWindow.qml" line="653"/>
         <source>Save support bundle</source>
         <translation>Uložit balíček podpory</translation>
     </message>
     <message>
-        <location filename="../quick/qml/DesktopWindow.qml" line="648"/>
+        <location filename="../quick/qml/DesktopWindow.qml" line="654"/>
         <source>Zip archives (*.zip)</source>
         <translation>Archivy ZIP (*.zip)</translation>
     </message>

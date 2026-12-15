@@ -157,27 +157,27 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../syncthingconnection.cpp" line="1007"/>
+        <location filename="../syncthingconnection.cpp" line="1027"/>
         <source>Unable to parse timestamp &quot;%1&quot; (%2): %3</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../syncthingconnection.cpp" line="1087"/>
+        <location filename="../syncthingconnection.cpp" line="1107"/>
         <source>Unable to locate certificate to access &quot;%1&quot;.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../syncthingconnection.cpp" line="1114"/>
+        <location filename="../syncthingconnection.cpp" line="1134"/>
         <source>SSL support is not available</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../syncthingconnection.cpp" line="1114"/>
+        <location filename="../syncthingconnection.cpp" line="1134"/>
         <source>file contains no supported PEM certificates</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../syncthingconnection.cpp" line="1116"/>
+        <location filename="../syncthingconnection.cpp" line="1136"/>
         <source>Unable to load certificate &quot;%1&quot; to access &quot;%2&quot;: %3</source>
         <translation type="unfinished"></translation>
     </message>
@@ -414,7 +414,7 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../syncthingconnection.cpp" line="1336"/>
+        <location filename="../syncthingconnection.cpp" line="1356"/>
         <source>at offset %1</source>
         <translation type="unfinished"></translation>
     </message>

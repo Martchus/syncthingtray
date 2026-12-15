@@ -197,27 +197,27 @@
         <translation>La configuration de la connexion est insuffisante.</translation>
     </message>
     <message>
-        <location filename="../syncthingconnection.cpp" line="1007"/>
+        <location filename="../syncthingconnection.cpp" line="1027"/>
         <source>Unable to parse timestamp &quot;%1&quot; (%2): %3</source>
         <translation>Impossible d&apos;analyser l&apos;horodatage &quot;%1&quot; (%2): %3</translation>
     </message>
     <message>
-        <location filename="../syncthingconnection.cpp" line="1087"/>
+        <location filename="../syncthingconnection.cpp" line="1107"/>
         <source>Unable to locate certificate to access &quot;%1&quot;.</source>
         <translation>Impossible de localiser le certificat pour accéder à «&#xa0;%1&#xa0;».</translation>
     </message>
     <message>
-        <location filename="../syncthingconnection.cpp" line="1114"/>
+        <location filename="../syncthingconnection.cpp" line="1134"/>
         <source>SSL support is not available</source>
         <translation>La prise en charge SSL n&apos;est pas disponible</translation>
     </message>
     <message>
-        <location filename="../syncthingconnection.cpp" line="1114"/>
+        <location filename="../syncthingconnection.cpp" line="1134"/>
         <source>file contains no supported PEM certificates</source>
         <translation>le fichier ne contient aucun certificat PEM pris en charge</translation>
     </message>
     <message>
-        <location filename="../syncthingconnection.cpp" line="1116"/>
+        <location filename="../syncthingconnection.cpp" line="1136"/>
         <source>Unable to load certificate &quot;%1&quot; to access &quot;%2&quot;: %3</source>
         <translation>Impossible de charger le certificat « %1 » pour accéder à « %2 » : %3</translation>
     </message>
@@ -462,7 +462,7 @@
         <translation>Impossible de demander les événements disque : </translation>
     </message>
     <message>
-        <location filename="../syncthingconnection.cpp" line="1336"/>
+        <location filename="../syncthingconnection.cpp" line="1356"/>
         <source>at offset %1</source>
         <translation>à l&apos;emplacement %1</translation>
     </message>
