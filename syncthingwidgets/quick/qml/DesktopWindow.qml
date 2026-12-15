@@ -181,6 +181,9 @@ ApplicationWindow {
                             }
                         ]
                         onTriggered: SyncthingData.connection.changeStatus()
+                        action: Action {
+                            shortcut: "Ctrl+P"
+                        }
                     }
                     MenuItem {
                         id: startStopButton
@@ -223,6 +226,9 @@ ApplicationWindow {
                             }
                         ]
                         onTriggered: state === "remote-only" ? SyncthingData.connection.shutdown() : TrayWidget.toggleRunning()
+                        action: Action {
+                            shortcut: "Ctrl+Z"
+                        }
                     }
                     Action {
                         text: qsTr("Restart")
@@ -263,7 +269,7 @@ ApplicationWindow {
                         text: qsTr("&Statistics")
                         icon.source: QuickUI.faUrlBase + "area-chart"
                         onTriggered: QuickUI.showStats()
-                        shortcut: "Ctrl+L"
+                        shortcut: "Ctrl+E"
                     }
                     Action {
                         text: qsTr("&Support Bundle")
