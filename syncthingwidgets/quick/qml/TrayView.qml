@@ -131,6 +131,11 @@ Pane {
                     }
                     IconOnlyButton {
                         id: notificationsButton
+                        Layout.fillHeight: true
+                        Layout.preferredWidth: height
+                        icon.width: width - 16
+                        icon.height: height - 16
+                        scale: 1.0
                         visible: SyncthingData.connection.hasErrors
                         text: qsTr("Show notifications/errors")
                         icon.source: QuickUI.faUrlBase + "exclamation-triangle"
@@ -155,18 +160,33 @@ Pane {
                         }
                     }
                     IconOnlyButton {
+                        Layout.fillHeight: true
+                        Layout.preferredWidth: height
+                        icon.width: width - 16
+                        icon.height: height - 16
+                        scale: 1.0
                         text: qsTr("Open Syncthing")
                         icon.source: QuickUI.faUrlBase + "syncthing"
                         icon.name: Utils.fallbackIconName("applications-internet-symbolic")
                         onClicked: TrayWidget.showSyncthingUI()
                     }
                     IconOnlyButton {
+                        Layout.fillHeight: true
+                        Layout.preferredWidth: height
+                        icon.width: width - 16
+                        icon.height: height - 16
+                        scale: 1.0
                         text: qsTr("Settings")
                         icon.source: QuickUI.faUrlBase + "cog"
                         icon.name: Utils.fallbackIconName("preferences-system-symbolic")
                         onClicked: TrayWidget.showSettingsDialog()
                     }
                     IconOnlyButton {
+                        Layout.fillHeight: true
+                        Layout.preferredWidth: height
+                        icon.width: width - 16
+                        icon.height: height - 16
+                        scale: 1.0
                         text: qsTr("About")
                         icon.source: QuickUI.faUrlBase + "info-circle"
                         icon.name: Utils.fallbackIconName("help-about-symbolic")
