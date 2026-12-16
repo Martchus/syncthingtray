@@ -29,12 +29,17 @@ tools, and newest stable Android platform available. The Android target SDK is c
 Android cross-compilation packages declare SDK dependencies which are not available in the Arch repositories;
 CI satisfies those package metadata dependencies while installing the actual SDK components with `sdkmanager`.
 The generated APK artifacts are signed with Qt's default debug key, not a production release key.
-The uploaded Linux and Windows bundles contain runtime files only; static and import libraries (`.a`) are removed
-because they are only needed when linking other programs, not to run Syncthing Tray or `syncthingctl`. Linux
-artifacts preserve the install tree layout, and Windows artifacts contain runtime files at the archive root and the
-bundled third-party license notices for Syncthing Tray. Both platforms upload these files directly because GitHub
-already packages each artifact as a ZIP; this avoids an extra archive inside the downloaded artifact. Tray bundles
-omit `syncthingctl`; it is included only in the separate CLI bundles.
+The uploaded archives match the filenames and flat file layout of the official release archives: Linux
+x86_64 tarballs (`syncthingtray-<version>-x86_64-pc-linux-gnu.tar.xz` and
+`syncthingctl-<version>-x86_64-pc-linux-gnu.tar.xz`), Windows ZIPs
+(`syncthingtray[-qt5]-<version>-<arch>.exe.zip` and `syncthingctl[-qt5]-<version>-<arch>.exe.zip`),
+and Android ZIPs (`syncthingtray-<version>-<arch>-linux-android28.apk.zip`). Linux targets are built as
+static binaries using the `static-compat` packages, and Windows targets use the static MinGW presets so
+the archives contain standalone executables rather than runtime DLLs. Windows tray archives include the
+CLI wrapper (`<binary>-cli.exe`) and the bundled third-party license notices; all binaries are accompanied
+by `.stsigtool.sig` and `.openssl.sig` files. Because CI does not have the release signing keys, those
+signature files are empty placeholders. Each job also uploads a `SHA256SUMS` file next to the archive.
+Tray bundles omit `syncthingctl`; it is included only in the separate CLI bundles.
 
 The job token is limited to read-only repository contents; completed builds and checksums are uploaded as workflow
 artifacts.

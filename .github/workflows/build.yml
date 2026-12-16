@@ -21,52 +21,69 @@ jobs:
           - target: linux-x86_64
             product: syncthingtray
             kind: linux
+            archive_arch: x86_64-pc-linux-gnu
             packages: >-
-              boost boost-libs extra-cmake-modules
-              qt6-base qt6-declarative qt6-shadertools qt6-svg qt6-tools
+              static-compat-cmake static-compat-environment
+              static-compat-boost static-compat-openssl
+              static-compat-qt6-base static-compat-qt6-declarative
+              static-compat-qt6-shadertools static-compat-qt6-svg
+              static-compat-qt6-tools static-compat-qt6-translations
+              static-compat-qt6-wayland static-compat-vulkan-headers
+              breeze-icons clang extra-cmake-modules
           - target: windows-i686-qt5
             product: syncthingtray
             kind: mingw
-            preset: arch-i686-w64-mingw32
+            preset: arch-i686-w64-mingw32-static
+            archive_arch: i686-w64-mingw32
             packages: >-
-              mingw-w64-cmake mingw-w64-gcc
-              mingw-w64-qt5-base mingw-w64-qt5-declarative
-              mingw-w64-qt5-svg mingw-w64-qt5-tools
-              qt5-base qt5-tools
+              mingw-w64-cmake mingw-w64-cmake-static mingw-w64-gcc
+              mingw-w64-openssl mingw-w64-sqlite
+              mingw-w64-qt5-base-static mingw-w64-qt5-declarative-static
+              mingw-w64-qt5-svg-static mingw-w64-qt5-translations
+              mingw-w64-qt5-tools qt5-base qt5-tools
           - target: windows-x86_64-qt5
             product: syncthingtray
             kind: mingw
-            preset: arch-x86_64-w64-mingw32
+            preset: arch-x86_64-w64-mingw32-static
+            archive_arch: x86_64-w64-mingw32
             packages: >-
-              mingw-w64-cmake mingw-w64-gcc
-              mingw-w64-qt5-base mingw-w64-qt5-declarative
-              mingw-w64-qt5-svg mingw-w64-qt5-tools
-              qt5-base qt5-tools
+              mingw-w64-cmake mingw-w64-cmake-static mingw-w64-gcc
+              mingw-w64-openssl mingw-w64-sqlite
+              mingw-w64-qt5-base-static mingw-w64-qt5-declarative-static
+              mingw-w64-qt5-svg-static mingw-w64-qt5-translations
+              mingw-w64-qt5-tools qt5-base qt5-tools
           - target: windows-x86_64-qt6
             product: syncthingtray
             kind: mingw
-            preset: arch-x86_64-w64-mingw32-qt6
+            preset: arch-x86_64-w64-mingw32-static-qt6
+            archive_arch: x86_64-w64-mingw32
             packages: >-
-              mingw-w64-cmake mingw-w64-gcc
-              mingw-w64-qt6-base mingw-w64-qt6-declarative
-              mingw-w64-qt6-svg mingw-w64-qt6-tools
-              qt6-base qt6-declarative qt6-shadertools qt6-tools
+              mingw-w64-cmake mingw-w64-cmake-static mingw-w64-gcc
+              mingw-w64-openssl mingw-w64-sqlite
+              mingw-w64-qt6-base-static mingw-w64-qt6-declarative-static
+              mingw-w64-qt6-svg-static mingw-w64-qt6-translations
+              mingw-w64-qt6-tools qt6-base qt6-declarative qt6-shadertools qt6-tools
           - target: windows-aarch64-qt6
             product: syncthingtray
             kind: mingw-clang
-            preset: arch-mingw-w64-clang
+            preset: arch-mingw-w64-clang-static
+            archive_arch: aarch64-w64-mingw32
             packages: >-
-              mingw-w64-clang-environment mingw-w64-clang-aarch64-cmake
+              mingw-w64-clang-environment
+              mingw-w64-clang-aarch64-cmake mingw-w64-clang-aarch64-cmake-static
+              mingw-w64-clang-aarch64-openssl mingw-w64-clang-aarch64-sqlite
               mingw-w64-clang-aarch64-boost
-              mingw-w64-clang-aarch64-qt6-base
-              mingw-w64-clang-aarch64-qt6-declarative
-              mingw-w64-clang-aarch64-qt6-svg
+              mingw-w64-clang-aarch64-qt6-base-static
+              mingw-w64-clang-aarch64-qt6-declarative-static
+              mingw-w64-clang-aarch64-qt6-svg-static
+              mingw-w64-clang-aarch64-qt6-translations
               mingw-w64-clang-aarch64-qt6-tools
               qt6-base qt6-declarative qt6-shadertools qt6-tools
           - target: android-aarch64
             product: syncthingtray
             kind: android
             android_arch: aarch64
+            archive_arch: aarch64
             packages: >-
               android-cmake android-environment jdk17-openjdk
               ant
@@ -78,6 +95,7 @@ jobs:
             product: syncthingtray
             kind: android
             android_arch: x86-64
+            archive_arch: x86_64
             packages: >-
               android-cmake android-environment jdk17-openjdk
               ant
@@ -88,46 +106,62 @@ jobs:
           - target: linux-x86_64
             product: syncthingctl
             kind: linux
+            archive_arch: x86_64-pc-linux-gnu
             packages: >-
-              boost boost-libs extra-cmake-modules
-              qt6-base qt6-declarative qt6-shadertools qt6-svg qt6-tools
+              static-compat-cmake static-compat-environment
+              static-compat-boost static-compat-openssl
+              static-compat-qt6-base static-compat-qt6-declarative
+              static-compat-qt6-shadertools static-compat-qt6-svg
+              static-compat-qt6-tools static-compat-qt6-translations
+              static-compat-qt6-wayland static-compat-vulkan-headers
+              breeze-icons clang extra-cmake-modules
           - target: windows-i686-qt5
             product: syncthingctl
             kind: mingw
-            preset: arch-i686-w64-mingw32
+            preset: arch-i686-w64-mingw32-static
+            archive_arch: i686-w64-mingw32
             packages: >-
-              mingw-w64-cmake mingw-w64-gcc
-              mingw-w64-qt5-base mingw-w64-qt5-declarative
-              mingw-w64-qt5-svg mingw-w64-qt5-tools
-              qt5-base qt5-tools
+              mingw-w64-cmake mingw-w64-cmake-static mingw-w64-gcc
+              mingw-w64-openssl mingw-w64-sqlite
+              mingw-w64-qt5-base-static mingw-w64-qt5-declarative-static
+              mingw-w64-qt5-svg-static mingw-w64-qt5-translations
+              mingw-w64-qt5-tools qt5-base qt5-tools
           - target: windows-x86_64-qt5
             product: syncthingctl
             kind: mingw
-            preset: arch-x86_64-w64-mingw32
+            preset: arch-x86_64-w64-mingw32-static
+            archive_arch: x86_64-w64-mingw32
             packages: >-
-              mingw-w64-cmake mingw-w64-gcc
-              mingw-w64-qt5-base mingw-w64-qt5-declarative
-              mingw-w64-qt5-svg mingw-w64-qt5-tools
-              qt5-base qt5-tools
+              mingw-w64-cmake mingw-w64-cmake-static mingw-w64-gcc
+              mingw-w64-openssl mingw-w64-sqlite
+              mingw-w64-qt5-base-static mingw-w64-qt5-declarative-static
+              mingw-w64-qt5-svg-static mingw-w64-qt5-translations
+              mingw-w64-qt5-tools qt5-base qt5-tools
           - target: windows-x86_64-qt6
             product: syncthingctl
             kind: mingw
-            preset: arch-x86_64-w64-mingw32-qt6
+            preset: arch-x86_64-w64-mingw32-static-qt6
+            archive_arch: x86_64-w64-mingw32
             packages: >-
-              mingw-w64-cmake mingw-w64-gcc
-              mingw-w64-qt6-base mingw-w64-qt6-declarative
-              mingw-w64-qt6-svg mingw-w64-qt6-tools
-              qt6-base qt6-declarative qt6-shadertools qt6-tools
+              mingw-w64-cmake mingw-w64-cmake-static mingw-w64-gcc
+              mingw-w64-openssl mingw-w64-sqlite
+              mingw-w64-qt6-base-static mingw-w64-qt6-declarative-static
+              mingw-w64-qt6-svg-static mingw-w64-qt6-translations
+              mingw-w64-qt6-tools qt6-base qt6-declarative qt6-shadertools qt6-tools
           - target: windows-aarch64-qt6
             product: syncthingctl
             kind: mingw-clang
-            preset: arch-mingw-w64-clang
+            preset: arch-mingw-w64-clang-static
+            archive_arch: aarch64-w64-mingw32
             packages: >-
-              mingw-w64-clang-environment mingw-w64-clang-aarch64-cmake
+              mingw-w64-clang-environment
+              mingw-w64-clang-aarch64-cmake mingw-w64-clang-aarch64-cmake-static
+              mingw-w64-clang-aarch64-openssl mingw-w64-clang-aarch64-sqlite
               mingw-w64-clang-aarch64-boost
-              mingw-w64-clang-aarch64-qt6-base
-              mingw-w64-clang-aarch64-qt6-declarative
-              mingw-w64-clang-aarch64-qt6-svg
+              mingw-w64-clang-aarch64-qt6-base-static
+              mingw-w64-clang-aarch64-qt6-declarative-static
+              mingw-w64-clang-aarch64-qt6-svg-static
+              mingw-w64-clang-aarch64-qt6-translations
               mingw-w64-clang-aarch64-qt6-tools
               qt6-base qt6-declarative qt6-shadertools qt6-tools
 
@@ -137,6 +171,7 @@ jobs:
       BUILD_PRODUCT: ${{ matrix.product }}
       BUILD_KIND: ${{ matrix.kind }}
       BUILD_PRESET: ${{ matrix.preset }}
+      ARCHIVE_ARCH: ${{ matrix.archive_arch }}
       ANDROID_ARCH: ${{ matrix.android_arch }}
       REQUIRED_PACKAGES: ${{ matrix.packages }}
 
@@ -311,8 +346,22 @@ jobs:
           fi
           icon_definitions="$forkawesome/src/icons/icons.yml"
           build_jobs="$(nproc)"
-          mkdir -p "$GITHUB_WORKSPACE/artifacts"
+          artifacts_dir="$GITHUB_WORKSPACE/artifacts"
+          bundle_dir="$GITHUB_WORKSPACE/package"
+          mkdir -p "$artifacts_dir"
+          rm -rf -- "$bundle_dir"
+          mkdir -p "$bundle_dir"
           cd "$cmake_source"
+
+          version_file="$source_dir/syncthingtray/CMakeLists.txt"
+          major="$(sed -n 's/^set(META_VERSION_MAJOR[[:space:]]\{1,\}\([0-9]\{1,\}\)).*/\1/p' "$version_file" | head -n 1)"
+          minor="$(sed -n 's/^set(META_VERSION_MINOR[[:space:]]\{1,\}\([0-9]\{1,\}\)).*/\1/p' "$version_file" | head -n 1)"
+          patch="$(sed -n 's/^set(META_VERSION_PATCH[[:space:]]\{1,\}\([0-9]\{1,\}\)).*/\1/p' "$version_file" | head -n 1)"
+          if [[ -z "$major" || -z "$minor" || -z "$patch" ]]; then
+            echo "Unable to determine project version from $version_file" >&2
+            exit 1
+          fi
+          version="$major.$minor.$patch"
 
           common_options=(
             -DAPPEND_GIT_REVISION:BOOL=OFF
@@ -336,24 +385,59 @@ jobs:
               -DWIDGETS_GUI:BOOL=ON
             )
           fi
-          asset_base="$BUILD_PRODUCT"
+          if [[ "$BUILD_PRODUCT" == syncthingtray && "$BUILD_KIND" =~ ^mingw ]]; then
+            common_options+=(-DBUILD_CLI_WRAPPER:BOOL=ON)
+          fi
+          if [[ "$BUILD_KIND" =~ ^mingw && "$BUILD_TARGET" == *-qt5 ]]; then
+            common_options+=(
+              -DQT_PACKAGE_PREFIX:STRING=StaticQt5
+              -DKF_PACKAGE_PREFIX:STRING=StaticKF5
+            )
+          fi
 
           case "$BUILD_KIND" in
             linux)
-              cmake -S "$cmake_source" -B "$BUILD_DIR/native" -G Ninja \
+              export CXXFLAGS="${CXXFLAGS:-} -static-libgcc -static-libstdc++"
+              export LDFLAGS="${LDFLAGS:-} -static-libgcc -static-libstdc++"
+              set +u
+              source static-compat-environment
+              set -u
+              tool_bin="$BUILD_DIR/tool-bin"
+              mkdir -p "$tool_bin"
+              printf '#!/usr/bin/bash\nexec /usr/bin/pkg-config --static "$@"\n' > "$tool_bin/pkg-config"
+              chmod +x "$tool_bin/pkg-config"
+              export PATH="$tool_bin:$PATH"
+              static-compat-cmake -S "$cmake_source" -B "$BUILD_DIR/native" -G Ninja \
                 -DCMAKE_BUILD_TYPE:STRING=Release \
-                -DCMAKE_INSTALL_PREFIX:PATH=/usr \
-                -DBUILD_SHARED_LIBS:BOOL=ON \
+                -DCMAKE_SKIP_INSTALL_RPATH:ON \
                 -DQT_PACKAGE_PREFIX:STRING=Qt6 \
-                -DKF_PACKAGE_PREFIX:STRING=KF6 \
+                -DBoost_USE_STATIC_RUNTIME:BOOL=ON \
+                -DGLIB2_USE_PKG_CONFIG:BOOL=ON \
+                -DWAYLAND_USE_PKG_CONFIG:BOOL=ON \
+                -DCMAKE_DISABLE_FIND_PACKAGE_harfbuzz:BOOL=TRUE \
+                -DINJECT_ENV_LIST:STRING=OPENSSL_CONF= \
                 "${common_options[@]}"
+              if [[ -f "$BUILD_DIR/native/build.ninja" ]]; then
+                sed -i -e 's|/usr/static-compat/lib/libharfbuzz.a|/usr/static-compat/lib/libharfbuzz.a /usr/static-compat/lib/libfreetype.a /usr/static-compat/lib/libbz2.a|g' \
+                  "$BUILD_DIR/native/build.ninja"
+              fi
               cmake --build "$BUILD_DIR/native" --parallel "$build_jobs"
               DESTDIR="$GITHUB_WORKSPACE/stage" cmake --install "$BUILD_DIR/native"
-              find "$GITHUB_WORKSPACE/stage" -type f -name '*.a' -delete
-              if [[ "$BUILD_PRODUCT" == syncthingtray ]]; then
-                find "$GITHUB_WORKSPACE/stage" -type f -name 'syncthingctl*' -delete
+              binary="$(find "$GITHUB_WORKSPACE/stage" -type f -path "*/bin/$BUILD_PRODUCT" -print -quit)"
+              if [[ -z "$binary" ]]; then
+                echo "No installed $BUILD_PRODUCT binary found under $GITHUB_WORKSPACE/stage" >&2
+                exit 1
               fi
-              cp -a "$GITHUB_WORKSPACE/stage/." "$GITHUB_WORKSPACE/artifacts/"
+              cp "$binary" "$bundle_dir/$BUILD_PRODUCT"
+              chmod 755 "$bundle_dir/$BUILD_PRODUCT"
+              : > "$bundle_dir/$BUILD_PRODUCT.stsigtool.sig"
+              : > "$bundle_dir/$BUILD_PRODUCT.openssl.sig"
+              archive_name="${BUILD_PRODUCT}-${version}-${ARCHIVE_ARCH}.tar.xz"
+              XZ_OPT='-T0 -1' tar -cJf "$artifacts_dir/$archive_name" \
+                -C "$bundle_dir" \
+                "$BUILD_PRODUCT" \
+                "$BUILD_PRODUCT.stsigtool.sig" \
+                "$BUILD_PRODUCT.openssl.sig"
               ;;
             mingw|mingw-clang)
               if [[ "$BUILD_KIND" == mingw-clang ]]; then
@@ -367,23 +451,49 @@ jobs:
               DESTDIR="$GITHUB_WORKSPACE/stage" \
                 cmake --build --preset "$BUILD_PRESET" \
                   --target install-mingw-w64-strip --parallel "$build_jobs"
-              find "$GITHUB_WORKSPACE/stage" -type f -name '*.a' -delete
-              if [[ "$BUILD_PRODUCT" == syncthingtray ]]; then
-                find "$GITHUB_WORKSPACE/stage" -type f -name 'syncthingctl*' -delete
-              fi
-              install_bin="$(find "$GITHUB_WORKSPACE/stage" -type d -name bin -print -quit)"
-              if [[ -z "$install_bin" ]]; then
-                echo "No installed bin directory found under $GITHUB_WORKSPACE/stage" >&2
+              main_exe="$(find "$GITHUB_WORKSPACE/stage" -type f -name "${BUILD_PRODUCT}.exe" -print -quit)"
+              if [[ -z "$main_exe" ]]; then
+                echo "No installed ${BUILD_PRODUCT}.exe found under $GITHUB_WORKSPACE/stage" >&2
                 exit 1
               fi
-              bundle_dir="$GITHUB_WORKSPACE/package"
-              mkdir -p "$bundle_dir"
-              cp -a "$install_bin/." "$bundle_dir/"
-              if [[ "$BUILD_PRODUCT" == syncthingtray ]]; then
-                cp "$source_dir/syncthingtray/LICENSES-windows-distribution.md" \
-                  "$bundle_dir/${asset_base}-${BUILD_TARGET}-LICENSES.md"
+              base_name="$BUILD_PRODUCT"
+              if [[ "$BUILD_TARGET" == *-qt5 ]]; then
+                base_name="${base_name}-qt5"
               fi
-              cp -a "$bundle_dir/." "$GITHUB_WORKSPACE/artifacts/"
+              packaged_main="${base_name}.exe"
+              cp "$main_exe" "$bundle_dir/$packaged_main"
+              : > "$bundle_dir/$packaged_main.stsigtool.sig"
+              : > "$bundle_dir/$packaged_main.openssl.sig"
+              license_name="syncthingtray-${version}-${ARCHIVE_ARCH}-LICENSES.md"
+              cp "$source_dir/syncthingtray/LICENSES-windows-distribution.md" \
+                "$bundle_dir/$license_name"
+              zip_files=(
+                "$packaged_main"
+                "$license_name"
+                "$packaged_main.stsigtool.sig"
+                "$packaged_main.openssl.sig"
+              )
+              if [[ "$BUILD_PRODUCT" == syncthingtray ]]; then
+                cli_exe="$(find "$GITHUB_WORKSPACE/stage" -type f -name "${BUILD_PRODUCT}-cli.exe" -print -quit)"
+                if [[ -z "$cli_exe" ]]; then
+                  echo "No installed ${BUILD_PRODUCT}-cli.exe found under $GITHUB_WORKSPACE/stage" >&2
+                  exit 1
+                fi
+                packaged_cli="${base_name}-cli.exe"
+                cp "$cli_exe" "$bundle_dir/$packaged_cli"
+                : > "$bundle_dir/$packaged_cli.stsigtool.sig"
+                : > "$bundle_dir/$packaged_cli.openssl.sig"
+                zip_files+=(
+                  "$packaged_cli"
+                  "$packaged_cli.stsigtool.sig"
+                  "$packaged_cli.openssl.sig"
+                )
+              fi
+              archive_name="${base_name}-${version}-${ARCHIVE_ARCH}.exe.zip"
+              (
+                cd "$bundle_dir"
+                zip -qr "$artifacts_dir/$archive_name" "${zip_files[@]}"
+              )
               ;;
             android)
               export PATH="/usr/lib/jvm/java-17-openjdk/bin:$PATH"
@@ -404,7 +514,17 @@ jobs:
                 echo "No signed APK was produced under $apk_dir" >&2
                 exit 1
               fi
-              cp "$apk" "$GITHUB_WORKSPACE/artifacts/${asset_base}-${BUILD_TARGET}.apk"
+              cp "$apk" "$bundle_dir/syncthingtray.apk"
+              : > "$bundle_dir/syncthingtray.apk.stsigtool.sig"
+              : > "$bundle_dir/syncthingtray.apk.openssl.sig"
+              archive_name="${BUILD_PRODUCT}-${version}-${ARCHIVE_ARCH}-linux-android28.apk.zip"
+              (
+                cd "$bundle_dir"
+                zip -qr "$artifacts_dir/$archive_name" \
+                  syncthingtray.apk \
+                  syncthingtray.apk.stsigtool.sig \
+                  syncthingtray.apk.openssl.sig
+              )
               ;;
             *)
               echo "Unknown build kind: $BUILD_KIND" >&2
@@ -413,7 +533,7 @@ jobs:
           esac
 
           (
-            cd "$GITHUB_WORKSPACE/artifacts"
+            cd "$artifacts_dir"
             find . -type f ! -name SHA256SUMS -print0 \
               | sort -z \
               | xargs -0 sha256sum > SHA256SUMS
