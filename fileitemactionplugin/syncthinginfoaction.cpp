@@ -14,6 +14,7 @@ SyncthingInfoWidget::SyncthingInfoWidget(const SyncthingInfoAction *action, QWid
     layout->setSpacing(5);
     m_iconLabel->setFixedWidth(16);
     m_iconLabel->setSizePolicy(QSizePolicy::Fixed, QSizePolicy::Minimum);
+    m_textLabel->setTextFormat(Qt::PlainText);
     layout->addWidget(m_iconLabel);
     layout->addWidget(m_textLabel);
     setLayout(layout);

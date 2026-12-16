@@ -18,6 +18,7 @@ IconOnlyButton {
         standardButtons: Dialog.NoButton
         contentItem: Label {
             text: helpButton.desc
+            textFormat: Text.RichText
             wrapMode: Text.WordWrap
         }
         footer: DialogButtonBox {

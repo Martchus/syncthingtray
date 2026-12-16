@@ -1778,13 +1778,16 @@ QWidget *ServiceOptionPage::setupWidget()
     QObject::connect(ui()->disablePushButton, &QPushButton::clicked, m_service, &SyncthingService::disable);
     QObject::connect(ui()->openLogsPushButton, &QPushButton::clicked, m_service, &SyncthingService::openLogs);
     QObject::connect(m_service, &SyncthingService::serviceInstalled, widget, [widget] {
-        QMessageBox::information(widget, QCoreApplication::translate("QtGui::ServiceOptionPage", "Service installed"),
+        auto msgBox = QMessageBox(QMessageBox::Information, QCoreApplication::translate("QtGui::ServiceOptionPage", "Service installed"),
             QCoreApplication::translate("QtGui::ServiceOptionPage",
                 "<p>The Syncthing service has been installed successfully.</p>"
                 "<p><b>Security note:</b> By default, the service runs under the Local System account to access user folders without requiring a "
                 "password. "
                 "Since Syncthing is exposed to the network, for enhanced security you can configure the service to run under a specific user account "
-                "in the Windows Services management console (<em>Properties &rarr; Log On</em>).</p>"));
+                "in the Windows Services management console (<em>Properties &rarr; Log On</em>).</p>"),
+            QMessageBox::Ok, widget);
+        msgBox.setTextFormat(Qt::RichText);
+        msgBox.exec();
     });
 
     const auto updateOpenLogsEnabled = [this, openLogsAction] {
@@ -2156,6 +2159,9 @@ void GeneralWebViewOptionPage::showCustomCommandPrompt()
     dlg.setLabelText(QCoreApplication::translate("QtGui::GeneralWebViewOptionPage",
         "<p>Enter a custom command to launch Syncthing's UI. The expression <code>%SYNCTHING_URL%</code> will be replaced with the "
         "Syncthing-URL.</p><p>Leave the command empty to use the auto-detection.</p>"));
+    if (auto *const label = dlg.findChild<QLabel *>()) {
+        label->setTextFormat(Qt::RichText);
+    }
     dlg.setTextValue(m_customCommand);
     if (dlg.exec() == QDialog::Accepted) {
         m_customCommand = dlg.textValue();
@@ -2178,6 +2184,7 @@ QWidget *BuiltinWebViewOptionPage::setupWidget()
     auto *label = new QLabel;
     label->setWindowTitle(QCoreApplication::translate("QtGui::BuiltinWebViewOptionPage", "Built-in web view"));
     label->setAlignment(Qt::AlignCenter);
+    label->setTextFormat(Qt::PlainText);
     label->setText(QCoreApplication::translate("QtGui::BuiltinWebViewOptionPage",
         "Syncthing Tray has not been built with vieb view support utilizing either Qt WebKit "
         "or Qt WebEngine."));
@@ -2231,6 +2238,7 @@ void SettingsDialog::replaceProcess(const QString &program)
         messageBox.setWindowTitle(QStringLiteral("Syncthing"));
         messageBox.setWindowIcon(QIcon(QStringLiteral(":/icons/hicolor/scalable/app/syncthingtray.svg")));
         messageBox.setIcon(QMessageBox::Critical);
+        messageBox.setTextFormat(Qt::PlainText);
         messageBox.setText(QCoreApplication::translate("QtGui", "Unable to restart via \"%1\": %2").arg(process->program(), process->errorString()));
         messageBox.exec();
     });

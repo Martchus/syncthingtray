@@ -851,7 +851,8 @@ void TrayWidget::applySettings(const QString &connectionConfig)
     // show warning when explicitly specified connection configuration was not found
     if (!specifiedConnectionConfigFound && !connectionConfig.isEmpty()) {
         auto *const msgBox = new QMessageBox(QMessageBox::Warning, QCoreApplication::applicationName(),
-            tr("The specified connection configuration <em>%1</em> is not defined and hence ignored.").arg(connectionConfig));
+            tr("The specified connection configuration <em>%1</em> is not defined and hence ignored.").arg(connectionConfig.toHtmlEscaped()));
+        msgBox->setTextFormat(Qt::RichText);
         msgBox->setAttribute(Qt::WA_DeleteOnClose);
         msgBox->show();
     }
@@ -944,7 +945,7 @@ void TrayWidget::openDir(const SyncthingDir &dir)
     if (QDir(path).exists()) {
         openLocalFileOrDir(path);
     } else {
-        QMessageBox::warning(this, QCoreApplication::applicationName(), tr("The folder <i>%1</i> does not exist on the local machine.").arg(path));
+        QMessageBox::warning(this, QCoreApplication::applicationName(), tr("The folder \"%1\" does not exist on the local machine.").arg(path));
     }
 }
 
@@ -955,7 +956,7 @@ void TrayWidget::openItemDir(const SyncthingItemDownloadProgress &item)
         openLocalFileOrDir(containingDir.path());
     } else {
         QMessageBox::warning(this, QCoreApplication::applicationName(),
-            tr("The containing folder <i>%1</i> does not exist on the local machine.").arg(item.fileInfo.filePath()));
+            tr("The containing folder \"%1\" does not exist on the local machine.").arg(item.fileInfo.filePath()));
     }
 }
 

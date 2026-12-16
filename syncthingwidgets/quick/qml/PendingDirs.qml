@@ -26,6 +26,7 @@ Page {
                 Label {
                     Layout.fillWidth: true
                     text: SyncthingModels.dirDisplayName(modelData.dirId)
+                    textFormat: Text.PlainText
                     elide: Text.ElideMiddle
                     font.weight: Font.Medium
                     wrapMode: Text.WordWrap
@@ -56,6 +57,7 @@ Page {
                                 Label {
                                     Layout.fillWidth: true
                                     text: SyncthingModels.deviceDisplayName(modelData.devId)
+                                    textFormat: Text.PlainText
                                     elide: Text.ElideMiddle
                                     font.weight: Font.Light
                                     wrapMode: Text.WordWrap

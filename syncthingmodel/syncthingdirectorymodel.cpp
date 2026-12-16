@@ -299,7 +299,7 @@ QVariant SyncthingDirectoryModel::data(const QModelIndex &index, int role) const
                         auto errors = QStringList();
                         errors.reserve(static_cast<int>(dir.itemErrors.size()));
                         for (const auto &error : dir.itemErrors) {
-                            errors << error.path;
+                            errors << error.path.toHtmlEscaped();
                         }
                         return QVariant(QStringLiteral("<b>") % tr("Failed items") % QStringLiteral("</b><ul><li>")
                             % errors.join(QStringLiteral("</li><li>")) % QStringLiteral("</li></ul>") % tr("Click for details"));

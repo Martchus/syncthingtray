@@ -28,6 +28,7 @@ DelegateChooser {
                         Layout.fillWidth: true
                         elide: Text.ElideMiddle
                         font.weight: Font.Light
+                        textFormat: Text.PlainText
                         wrapMode: Text.WordWrap
                         Component.onCompleted: text = modelData.statusText ?? displayText(modelData.value, modelData.inputMethodHints)
                     }
@@ -264,6 +265,7 @@ DelegateChooser {
                         Label {
                             id: optionsHelpLabel
                             Layout.fillWidth: true
+                            textFormat: Text.RichText
                             wrapMode: Text.WordWrap
                             visible: text.length > 0
                             text: {
@@ -323,6 +325,7 @@ DelegateChooser {
                                     id: deviceNameOrIdLabel
                                     Layout.fillWidth: true
                                     text: SyncthingData.connection.deviceNameOrId(modelData.deviceID)
+                                    textFormat: Text.PlainText
                                     elide: Text.ElideMiddle
                                     font.weight: Font.Light
                                 }

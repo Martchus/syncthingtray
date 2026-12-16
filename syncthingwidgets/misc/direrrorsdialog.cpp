@@ -34,6 +34,7 @@ DirectoryErrorsDialog::DirectoryErrorsDialog(const Data::SyncthingConnection &co
 
     // add label for overall status
     m_statusLabel = new QLabel(this);
+    m_statusLabel->setTextFormat(Qt::PlainText);
     QFont boldFont(m_statusLabel->font());
     boldFont.setBold(true);
     m_statusLabel->setFont(boldFont);
@@ -97,7 +98,13 @@ void DirectoryErrorsDialog::updateErrors(const Data::SyncthingDir &dir)
 
 QString printDirectories(const QString &message, const QStringList &dirs)
 {
-    return QStringLiteral("<p>") % message % QStringLiteral("</p><ul><li>") % dirs.join(QStringLiteral("</li><li>")) % QStringLiteral("</ul>");
+    auto escapedDirs = QStringList();
+    escapedDirs.reserve(dirs.size());
+    for (const auto &dir : dirs) {
+        escapedDirs << dir.toHtmlEscaped();
+    }
+    return QStringLiteral("<p>") % message % QStringLiteral("</p><ul><li>") % escapedDirs.join(QStringLiteral("</li><li>"))
+        % QStringLiteral("</li></ul>");
 }
 
 void DirectoryErrorsDialog::removeNonEmptyDirs()
@@ -109,9 +116,12 @@ void DirectoryErrorsDialog::removeNonEmptyDirs()
     }
 
     const QString title(tr("Remove non-empty directories for folder \"%1\"").arg(dir->displayName()));
-    if (QMessageBox::warning(this, title, printDirectories(tr("Do you really want to remove the following directories:"), m_nonEmptyDirs),
-            QMessageBox::YesToAll | QMessageBox::NoToAll, QMessageBox::NoToAll)
-        != QMessageBox::YesToAll) {
+    auto warningBox = QMessageBox(QMessageBox::Warning, title,
+        printDirectories(tr("Do you really want to remove the following directories:"), m_nonEmptyDirs),
+        QMessageBox::YesToAll | QMessageBox::NoToAll, this);
+    warningBox.setDefaultButton(QMessageBox::NoToAll);
+    warningBox.setTextFormat(Qt::RichText);
+    if (warningBox.exec() != QMessageBox::YesToAll) {
         return;
     }
     QStringList removedDirs, failedDirs;
@@ -132,7 +142,11 @@ void DirectoryErrorsDialog::removeNonEmptyDirs()
         (ok ? removedDirs : failedDirs) << dirPath;
     }
     if (!failedDirs.isEmpty()) {
-        QMessageBox::critical(this, title, printDirectories(tr("Unable to remove the following dirs:"), failedDirs));
+        auto criticalBox = QMessageBox(QMessageBox::Critical, title,
+            printDirectories(tr("Unable to remove the following dirs:"), failedDirs),
+            QMessageBox::Ok, this);
+        criticalBox.setTextFormat(Qt::RichText);
+        criticalBox.exec();
     }
 }
 

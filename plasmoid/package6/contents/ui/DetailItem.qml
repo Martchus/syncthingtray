@@ -36,6 +36,7 @@ Item {
             Layout.fillWidth: true
             ToolTip.delay: 1000
             text: detailValue
+            textFormat: Text.PlainText
             elide: Text.ElideMiddle
             horizontalAlignment: Qt.AlignRight
         }

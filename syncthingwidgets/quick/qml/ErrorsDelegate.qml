@@ -25,6 +25,7 @@ ItemDelegate {
         Label {
             Layout.fillWidth: true
             text: modelData.message
+            textFormat: Text.PlainText
             wrapMode: Text.Wrap
             font.weight: Font.Light
         }

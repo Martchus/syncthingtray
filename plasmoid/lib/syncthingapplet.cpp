@@ -160,6 +160,7 @@ QIcon SyncthingApplet::syncthingIcon() const
 static void showMessageBox(QMessageBox::Icon icon, const QString &message, const QString &details = QString())
 {
     auto messageBox = new QMessageBox(icon, QStringLiteral(APP_NAME), message);
+    messageBox->setTextFormat(Qt::PlainText);
     messageBox->setAttribute(Qt::WA_DeleteOnClose, true);
     messageBox->setDetailedText(details);
     messageBox->show();

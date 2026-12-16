@@ -64,11 +64,12 @@ TextViewDialog *TextViewDialog::forLogEntries(SyncthingConnection &connection, Q
 {
     auto *const dlg = new TextViewDialog(tr("Log"));
     auto *const helpLabel = new QLabel(dlg);
+    helpLabel->setTextFormat(Qt::RichText);
     auto helpText = tr("Press F5 to reload.");
     if (connection.isLocal()) {
 #ifdef LIB_SYNCTHING_CONNECTOR_SUPPORT_SERVICE
         if (auto *const service = SyncthingService::mainInstance(); service->isUnitAvailable()) {
-            helpText += tr(" Open <a href=\"openServiceLog\">continuous log</a> of %1.").arg(service->displayName());
+            helpText += tr(" Open <a href=\"openServiceLog\">continuous log</a> of %1.").arg(service->displayName().toHtmlEscaped());
             QObject::connect(helpLabel, &QLabel::linkActivated, service, [service](const QString &link) {
                 if (link == QLatin1String("openServiceLog")) {
                     service->openLogs();

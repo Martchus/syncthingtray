@@ -797,7 +797,7 @@ void MainConfigWizardPage::initializePage()
         } else {
             m_ui->invalidConfigLabel->setText(tr("<b>The Syncthing config could be located under \"%1\" but it seems invalid/incomplete.</b> Hence "
                                                  "Syncthing is assumed to be not running.")
-                    .arg(detection.configFilePath));
+                    .arg(detection.configFilePath.toHtmlEscaped()));
             m_ui->invalidConfigLabel->show();
         }
     }
@@ -1161,6 +1161,7 @@ FinalWizardPage::FinalWizardPage(QWidget *parent)
     m_layout->addWidget(m_label = new QLabel());
 
     m_label->setObjectName(QStringLiteral("label"));
+    m_label->setTextFormat(Qt::RichText);
     m_label->setWordWrap(true);
     m_progressBar->setMaximum(0);
     m_progressBar->setObjectName(QStringLiteral("progressBar"));
@@ -1228,7 +1229,7 @@ void FinalWizardPage::showResults()
     } else {
         setSubTitle(tr("Not all changes could be applied"));
         m_label->setText(QStringLiteral("<p>%1</p><p>%2</p>")
-                .arg(wizard->configError(),
+                .arg(wizard->configError().toHtmlEscaped(),
                     tr("You may try to head back one or more steps and try again or finish the wizard and configure Syncthing Tray manually.")));
     }
 }

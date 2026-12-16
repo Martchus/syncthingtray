@@ -332,6 +332,7 @@ static void openBrowserInAppMode(const QString &url)
         messageBox.setWindowTitle(QStringLiteral("Syncthing"));
         messageBox.setWindowIcon(QIcon(QStringLiteral(":/icons/hicolor/scalable/app/syncthingtray.svg")));
         messageBox.setIcon(QMessageBox::Critical);
+        messageBox.setTextFormat(Qt::PlainText);
         messageBox.setText(
             QCoreApplication::translate("QtGui", "Unable to open Syncthing UI via \"%1\": %2").arg(process->program(), process->errorString()));
         messageBox.exec();

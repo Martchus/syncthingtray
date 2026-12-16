@@ -61,6 +61,7 @@ void SyncthingKiller::confirmKill() const
                       "This dialog closes automatically when the process finally terminates.")
             .arg(process->program(), QString::number(process->processId())));
     auto *const msgBox = new QMessageBox(QMessageBox::Critical, QCoreApplication::applicationName(), msg);
+    msgBox->setTextFormat(Qt::PlainText);
     msgBox->setAttribute(Qt::WA_DeleteOnClose);
     msgBox->addButton(tr("Keep running"), QMessageBox::RejectRole);
     msgBox->addButton(tr("Kill process"), QMessageBox::AcceptRole);

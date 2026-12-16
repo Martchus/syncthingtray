@@ -38,6 +38,7 @@ InternalErrorsDialog::InternalErrorsDialog()
     buttonLayout->setContentsMargins(0, 0, 0, 0);
 
     // add label for overall status
+    m_statusLabel->setTextFormat(Qt::PlainText);
     QFont boldFont(m_statusLabel->font());
     boldFont.setBold(true);
     m_statusLabel->setFont(boldFont);

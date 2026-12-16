@@ -53,6 +53,7 @@ ListView {
                     id: detailLabel
                     Layout.fillWidth: true
                     text: detailValue
+                    textFormat: Text.PlainText
                     elide: Text.ElideMiddle
                     font.weight: Font.Light
                     horizontalAlignment: Qt.AlignRight

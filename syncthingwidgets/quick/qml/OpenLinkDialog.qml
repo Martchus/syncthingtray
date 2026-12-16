@@ -14,6 +14,7 @@ CustomDialog {
         Label {
             Layout.fillWidth: true
             text: qsTr("Do you want to open \"%1\"?").arg(currentUrl)
+            textFormat: Text.PlainText
             font.weight: Font.Medium
             wrapMode: Text.WordWrap
         }

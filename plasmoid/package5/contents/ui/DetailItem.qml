@@ -32,6 +32,7 @@ Item {
             Layout.leftMargin: theme.defaultFont.pointSize * 0.9
             Layout.fillWidth: true
             text: detailValue
+            textFormat: Text.PlainText
             elide: Text.ElideRight
             horizontalAlignment: Qt.AlignRight
         }
