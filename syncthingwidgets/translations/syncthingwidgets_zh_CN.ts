@@ -691,22 +691,22 @@
 <context>
     <name>ChangesListView</name>
     <message>
-        <location filename="../quick/qml/ChangesListView.qml" line="94"/>
+        <location filename="../quick/qml/ChangesListView.qml" line="97"/>
         <source>Open item</source>
         <translation>打开项目</translation>
     </message>
     <message>
-        <location filename="../quick/qml/ChangesListView.qml" line="100"/>
+        <location filename="../quick/qml/ChangesListView.qml" line="103"/>
         <source>Copy path</source>
         <translation>复制路径</translation>
     </message>
     <message>
-        <location filename="../quick/qml/ChangesListView.qml" line="105"/>
+        <location filename="../quick/qml/ChangesListView.qml" line="108"/>
         <source>Copy device</source>
         <translation>复制设备</translation>
     </message>
     <message>
-        <location filename="../quick/qml/ChangesListView.qml" line="110"/>
+        <location filename="../quick/qml/ChangesListView.qml" line="113"/>
         <source>Copy folder</source>
         <translation>复制文件夹</translation>
     </message>
@@ -2060,12 +2060,12 @@
         <translation>打开帮助</translation>
     </message>
     <message>
-        <location filename="../quick/qml/HelpButton.qml" line="25"/>
+        <location filename="../quick/qml/HelpButton.qml" line="26"/>
         <source>Close</source>
         <translation>关闭</translation>
     </message>
     <message>
-        <location filename="../quick/qml/HelpButton.qml" line="31"/>
+        <location filename="../quick/qml/HelpButton.qml" line="32"/>
         <source>Details</source>
         <translation>详情</translation>
     </message>
@@ -2538,65 +2538,65 @@
 <context>
     <name>ObjectConfigDelegate</name>
     <message>
-        <location filename="../quick/qml/ObjectConfigDelegate.qml" line="40"/>
+        <location filename="../quick/qml/ObjectConfigDelegate.qml" line="41"/>
         <source>Copy</source>
         <translation>复制</translation>
     </message>
     <message>
-        <location filename="../quick/qml/ObjectConfigDelegate.qml" line="141"/>
-        <location filename="../quick/qml/ObjectConfigDelegate.qml" line="656"/>
-        <location filename="../quick/qml/ObjectConfigDelegate.qml" line="718"/>
+        <location filename="../quick/qml/ObjectConfigDelegate.qml" line="142"/>
+        <location filename="../quick/qml/ObjectConfigDelegate.qml" line="659"/>
+        <location filename="../quick/qml/ObjectConfigDelegate.qml" line="721"/>
         <source>Clear</source>
         <translation>清除</translation>
     </message>
     <message>
-        <location filename="../quick/qml/ObjectConfigDelegate.qml" line="150"/>
+        <location filename="../quick/qml/ObjectConfigDelegate.qml" line="151"/>
         <source>Refresh list of devices</source>
         <translation>刷新设备列表</translation>
     </message>
     <message>
-        <location filename="../quick/qml/ObjectConfigDelegate.qml" line="166"/>
+        <location filename="../quick/qml/ObjectConfigDelegate.qml" line="167"/>
         <source>This device has already been added!</source>
         <translation>此设备已被添加！</translation>
     </message>
     <message>
-        <location filename="../quick/qml/ObjectConfigDelegate.qml" line="166"/>
+        <location filename="../quick/qml/ObjectConfigDelegate.qml" line="167"/>
         <source>The device ID looks valid.</source>
         <translation>设备 ID 看起来有效。</translation>
     </message>
     <message>
-        <location filename="../quick/qml/ObjectConfigDelegate.qml" line="166"/>
+        <location filename="../quick/qml/ObjectConfigDelegate.qml" line="167"/>
         <source>The entered device ID looks invalid!</source>
         <translation>输入的设备 ID 看起来无效！</translation>
     </message>
     <message>
-        <location filename="../quick/qml/ObjectConfigDelegate.qml" line="271"/>
+        <location filename="../quick/qml/ObjectConfigDelegate.qml" line="273"/>
         <source>A custom value has been entered.</source>
         <translation>已输入自定义值。</translation>
     </message>
     <message>
-        <location filename="../quick/qml/ObjectConfigDelegate.qml" line="336"/>
+        <location filename="../quick/qml/ObjectConfigDelegate.qml" line="339"/>
         <source>Change encryption password</source>
         <translation>更改加密密码</translation>
     </message>
     <message>
-        <location filename="../quick/qml/ObjectConfigDelegate.qml" line="336"/>
+        <location filename="../quick/qml/ObjectConfigDelegate.qml" line="339"/>
         <source>Set encryption password</source>
         <translation>设置加密密码</translation>
     </message>
     <message>
-        <location filename="../quick/qml/ObjectConfigDelegate.qml" line="343"/>
+        <location filename="../quick/qml/ObjectConfigDelegate.qml" line="346"/>
         <source>Set encryption password for sharing with &quot;%1&quot;</source>
         <translation>设置与“%1”共享的加密密码</translation>
     </message>
     <message>
-        <location filename="../quick/qml/ObjectConfigDelegate.qml" line="350"/>
+        <location filename="../quick/qml/ObjectConfigDelegate.qml" line="353"/>
         <source>If untrusted, enter encryption password</source>
         <translation>如果不受信任，请输入加密密码</translation>
     </message>
     <message>
-        <location filename="../quick/qml/ObjectConfigDelegate.qml" line="663"/>
-        <location filename="../quick/qml/ObjectConfigDelegate.qml" line="725"/>
+        <location filename="../quick/qml/ObjectConfigDelegate.qml" line="666"/>
+        <location filename="../quick/qml/ObjectConfigDelegate.qml" line="728"/>
         <source>Edit manually</source>
         <translation>手动编辑</translation>
     </message>
@@ -2707,7 +2707,7 @@
         <translation>您要打开“%1”吗？</translation>
     </message>
     <message>
-        <location filename="../quick/qml/OpenLinkDialog.qml" line="28"/>
+        <location filename="../quick/qml/OpenLinkDialog.qml" line="29"/>
         <source>Android may decide to stop the current activity to free memory. So when going back to the Syncthing App, the app UI might be reset and unsaved changes be lost.</source>
         <translation>Android 可能会终止当前活动以释放内存。因此返回 Syncthing 应用程序时，应用界面可能会被重置，未保存的更改将会丢失。</translation>
     </message>
@@ -2817,27 +2817,27 @@
         <translation>刷新</translation>
     </message>
     <message>
-        <location filename="../quick/qml/PendingDirs.qml" line="37"/>
+        <location filename="../quick/qml/PendingDirs.qml" line="38"/>
         <source>Offered by:</source>
         <translation>提供者：</translation>
     </message>
     <message>
-        <location filename="../quick/qml/PendingDirs.qml" line="69"/>
+        <location filename="../quick/qml/PendingDirs.qml" line="71"/>
         <source>For selected devices:</source>
         <translation>针对所选设备：</translation>
     </message>
     <message>
-        <location filename="../quick/qml/PendingDirs.qml" line="76"/>
+        <location filename="../quick/qml/PendingDirs.qml" line="78"/>
         <source>Ignore</source>
         <translation>忽略</translation>
     </message>
     <message>
-        <location filename="../quick/qml/PendingDirs.qml" line="81"/>
+        <location filename="../quick/qml/PendingDirs.qml" line="83"/>
         <source>Share existing folder</source>
         <translation>共享现有文件夹</translation>
     </message>
     <message>
-        <location filename="../quick/qml/PendingDirs.qml" line="81"/>
+        <location filename="../quick/qml/PendingDirs.qml" line="83"/>
         <source>Share new folder</source>
         <translation>共享新文件夹</translation>
     </message>
@@ -2845,7 +2845,7 @@
 <context>
     <name>QtGui</name>
     <message>
-        <location filename="../webview/webviewdialog.cpp" line="336"/>
+        <location filename="../webview/webviewdialog.cpp" line="337"/>
         <source>Unable to open Syncthing UI via &quot;%1&quot;: %2</source>
         <translation>无法通过 “%1” 打开 Syncthing 界面: %2</translation>
     </message>
@@ -2895,7 +2895,7 @@
         <translation>无法确定系统是否正在使用电池供电。</translation>
     </message>
     <message>
-        <location filename="../settings/settingsdialog.cpp" line="2234"/>
+        <location filename="../settings/settingsdialog.cpp" line="2242"/>
         <source>Unable to restart via &quot;%1&quot;: %2</source>
         <translation>无法通过 “%1” 重新启动： %2</translation>
     </message>
@@ -3986,7 +3986,7 @@
         <translation>系统启动时自动启动</translation>
     </message>
     <message>
-        <location filename="../settings/autostartoptionpage.ui" line="75"/>
+        <location filename="../settings/autostartoptionpage.ui" line="78"/>
         <source>Delete existing entry</source>
         <translation>删除现有条目</translation>
     </message>
@@ -4090,7 +4090,7 @@ The Web UI will be opened in the default web browser instead.</source>
     </message>
     <message>
         <location filename="../settings/builtinwebviewoptionpage.ui" line="12"/>
-        <location filename="../settings/settingsdialog.cpp" line="2179"/>
+        <location filename="../settings/settingsdialog.cpp" line="2185"/>
         <source>Built-in web view</source>
         <translation>内置 Web 视图</translation>
     </message>
@@ -4110,7 +4110,7 @@ The Web UI will be opened in the default web browser instead.</source>
         <translation>当前未显示时保持网页视图运行</translation>
     </message>
     <message>
-        <location filename="../settings/settingsdialog.cpp" line="2181"/>
+        <location filename="../settings/settingsdialog.cpp" line="2188"/>
         <source>Syncthing Tray has not been built with vieb view support utilizing either Qt WebKit or Qt WebEngine.</source>
         <translation>Syncthing Tray 尚未使用 Qt WebKit 或 Qt WebEngine 构建以支持 Web 视图。</translation>
     </message>
@@ -4552,29 +4552,29 @@ The Web UI will be opened in the default web browser instead.</source>
         <translation>目录 %1 的错误</translation>
     </message>
     <message>
-        <location filename="../misc/direrrorsdialog.cpp" line="44"/>
+        <location filename="../misc/direrrorsdialog.cpp" line="45"/>
         <source>Remove non-empty directories</source>
         <translation>删除非空目录</translation>
     </message>
     <message numerus="yes">
-        <location filename="../misc/direrrorsdialog.cpp" line="81"/>
+        <location filename="../misc/direrrorsdialog.cpp" line="82"/>
         <source>%1 item(s) out-of-sync</source>
         <translation>
             <numerusform>%1 个项目未同步</numerusform>
         </translation>
     </message>
     <message>
-        <location filename="../misc/direrrorsdialog.cpp" line="111"/>
+        <location filename="../misc/direrrorsdialog.cpp" line="118"/>
         <source>Remove non-empty directories for folder &quot;%1&quot;</source>
         <translation>删除文件夹 &quot;%1&quot; 的非空目录</translation>
     </message>
     <message>
-        <location filename="../misc/direrrorsdialog.cpp" line="112"/>
+        <location filename="../misc/direrrorsdialog.cpp" line="120"/>
         <source>Do you really want to remove the following directories:</source>
         <translation>您真的要删除以下目录吗：</translation>
     </message>
     <message>
-        <location filename="../misc/direrrorsdialog.cpp" line="135"/>
+        <location filename="../misc/direrrorsdialog.cpp" line="146"/>
         <source>Unable to remove the following dirs:</source>
         <translation>无法删除以下目录：</translation>
     </message>
@@ -4582,42 +4582,42 @@ The Web UI will be opened in the default web browser instead.</source>
 <context>
     <name>QtGui::FinalWizardPage</name>
     <message>
-        <location filename="../settings/wizard.cpp" line="1204"/>
+        <location filename="../settings/wizard.cpp" line="1205"/>
         <source>Waiting for configuration wizard completed</source>
         <translation>等待配置向导完成</translation>
     </message>
     <message>
-        <location filename="../settings/wizard.cpp" line="1205"/>
+        <location filename="../settings/wizard.cpp" line="1206"/>
         <source>Changes are being applied</source>
         <translation>正在应用更改</translation>
     </message>
     <message>
-        <location filename="../settings/wizard.cpp" line="1211"/>
+        <location filename="../settings/wizard.cpp" line="1212"/>
         <source>Configuration wizard completed</source>
         <translation>配置向导已完成</translation>
     </message>
     <message>
-        <location filename="../settings/wizard.cpp" line="1215"/>
+        <location filename="../settings/wizard.cpp" line="1216"/>
         <source>All changes have been applied</source>
         <translation>所有更改均已应用</translation>
     </message>
     <message>
-        <location filename="../settings/wizard.cpp" line="1217"/>
+        <location filename="../settings/wizard.cpp" line="1218"/>
         <source>&lt;p&gt;The configuration has been changed successfully. The way Syncthing Tray connects to and starts Syncthing has not changed, though. You may configure this manually in the settings.&lt;/p&gt;</source>
         <translation>&lt;p&gt;配置已成功更改。不过，Syncthing Tray 连接和启动 Syncthing 的方式没有改变。您可以在设置中手动配置。&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../settings/wizard.cpp" line="1220"/>
+        <location filename="../settings/wizard.cpp" line="1221"/>
         <source>&lt;p&gt;The configuration has been changed successfully. You can close the wizard and &lt;a href=&quot;openSyncthing&quot;&gt;open Syncthing&lt;/a&gt; to pair remote devices and add folders for sharing. If you need further help, read the &lt;a href=&quot;openDocs&quot;&gt;documentation to get started&lt;/a&gt;.&lt;/p&gt;&lt;p&gt;To initiate the pairing from another device, the device ID of this Syncthing device is displayed below.&lt;/p&gt;</source>
         <translation>&lt;p&gt;配置已成功更改。您可以关闭向导并&lt;a href=“openSyncthing”&gt;打开 Syncthing&lt;/a&gt; 以配对远程设备并添加文件夹以进行共享。如果您需要进一步的帮助，请阅读 &lt;a href=“openDocs”&gt;文档以开始使用&lt;/a&gt;。&lt;/p&gt;&lt;p&gt;要从另一台设备启动配对，此 Syncthing 设备的设备 ID 如下所示。&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../settings/wizard.cpp" line="1229"/>
+        <location filename="../settings/wizard.cpp" line="1230"/>
         <source>Not all changes could be applied</source>
         <translation>并非所有更改都可以应用</translation>
     </message>
     <message>
-        <location filename="../settings/wizard.cpp" line="1232"/>
+        <location filename="../settings/wizard.cpp" line="1233"/>
         <source>You may try to head back one or more steps and try again or finish the wizard and configure Syncthing Tray manually.</source>
         <translation>您可以尝试返回一个或多个步骤，然后重试，或者完成向导并手动配置 Syncthing Tray。</translation>
     </message>
@@ -4660,12 +4660,12 @@ The Web UI will be opened in the default web browser instead.</source>
         <translation>...</translation>
     </message>
     <message>
-        <location filename="../settings/settingsdialog.cpp" line="2155"/>
+        <location filename="../settings/settingsdialog.cpp" line="2158"/>
         <source>Custom command to launch Syncthing&apos;s UI - </source>
         <translation>启动 Syncthing 用户界面的自定义命令 - </translation>
     </message>
     <message>
-        <location filename="../settings/settingsdialog.cpp" line="2156"/>
+        <location filename="../settings/settingsdialog.cpp" line="2159"/>
         <source>&lt;p&gt;Enter a custom command to launch Syncthing&apos;s UI. The expression &lt;code&gt;%SYNCTHING_URL%&lt;/code&gt; will be replaced with the Syncthing-URL.&lt;/p&gt;&lt;p&gt;Leave the command empty to use the auto-detection.&lt;/p&gt;</source>
         <translation>&lt;p&gt;输入自定义命令以启动 Syncthing 的用户界面。表达式 &lt;code&gt;%SYNCTHING_URL%&lt;/code&gt; 将被替换为 Syncthing 网址.&lt;/p&gt;&lt;p&gt; 留空命令以使用自动检测。&lt;/p&gt;</translation>
     </message>
@@ -4823,12 +4823,12 @@ The Web UI will be opened in the default web browser instead.</source>
         <translation>响应：</translation>
     </message>
     <message>
-        <location filename="../misc/internalerrorsdialog.cpp" line="55"/>
+        <location filename="../misc/internalerrorsdialog.cpp" line="56"/>
         <source>Clear errors</source>
         <translation>清除错误</translation>
     </message>
     <message numerus="yes">
-        <location filename="../misc/internalerrorsdialog.cpp" line="117"/>
+        <location filename="../misc/internalerrorsdialog.cpp" line="118"/>
         <source>%1 error(s) occurred</source>
         <translation>
             <numerusform>%1 个错误发生</numerusform>
@@ -5137,42 +5137,42 @@ The Web UI will be opened in the default web browser instead.</source>
         <translation>常规</translation>
     </message>
     <message>
-        <location filename="../settings/mainconfigwizardpage.ui" line="23"/>
+        <location filename="../settings/mainconfigwizardpage.ui" line="26"/>
         <source>Configure Syncthing Tray for currently running Syncthing instance</source>
         <translation>为当前正在运行的 Syncthing 实例配置 Syncthing Tray</translation>
     </message>
     <message>
-        <location filename="../settings/mainconfigwizardpage.ui" line="30"/>
+        <location filename="../settings/mainconfigwizardpage.ui" line="33"/>
         <source>Start installed Syncthing application via Syncthing Tray</source>
         <translation>通过 Syncthing Tray 启动已安装的 Syncthing 应用程序</translation>
     </message>
     <message>
-        <location filename="../settings/mainconfigwizardpage.ui" line="37"/>
+        <location filename="../settings/mainconfigwizardpage.ui" line="40"/>
         <source>Start Syncthing application that is built into Syncthing Tray</source>
         <translation>启动 Syncthing Tray 中内置的 Syncthing 应用程序</translation>
     </message>
     <message>
-        <location filename="../settings/mainconfigwizardpage.ui" line="44"/>
+        <location filename="../settings/mainconfigwizardpage.ui" line="47"/>
         <source>Start Syncthing via systemd user-unit (enables and starts the unit %1)</source>
         <translation>通过 systemd 用户单元启动 Syncthing（启用并启动单元 %1）</translation>
     </message>
     <message>
-        <location filename="../settings/mainconfigwizardpage.ui" line="51"/>
+        <location filename="../settings/mainconfigwizardpage.ui" line="54"/>
         <source>Start Syncthing via systemd system-unit (enables and starts the unit %1)</source>
         <translation>通过 systemd 系统单元启动 Syncthing（启用并启动单元 %1）</translation>
     </message>
     <message>
-        <location filename="../settings/mainconfigwizardpage.ui" line="58"/>
+        <location filename="../settings/mainconfigwizardpage.ui" line="61"/>
         <source>Keep settings for how to connect to Syncthing and start Syncthing as they are</source>
         <translation>保持连接 Syncthing 和启动 Syncthing 的设置不变</translation>
     </message>
     <message>
-        <location filename="../settings/mainconfigwizardpage.ui" line="65"/>
+        <location filename="../settings/mainconfigwizardpage.ui" line="68"/>
         <source>Enable systemd-integration</source>
         <translation>启用 systemd 集成</translation>
     </message>
     <message>
-        <location filename="../settings/mainconfigwizardpage.ui" line="102"/>
+        <location filename="../settings/mainconfigwizardpage.ui" line="108"/>
         <source>Click next to configure Syncthing Tray according to the selected options. You can also reconduct the checks the available options are based on by heading back. If you cancel the wizard, no configuration changes will be made.</source>
         <translation>单击下一步，根据所选选项配置 Syncthing Tray。您还可以通过返回来重新执行可用选项所基于的检查。如果取消向导，则不会进行任何配置更改。</translation>
     </message>
@@ -5311,107 +5311,107 @@ The Web UI will be opened in the default web browser instead.</source>
         <translation>当前设备 ID</translation>
     </message>
     <message>
-        <location filename="../misc/otherdialogs.cpp" line="59"/>
+        <location filename="../misc/otherdialogs.cpp" line="60"/>
         <source>device ID is unknown</source>
         <translation>设备 ID 未知</translation>
     </message>
     <message>
-        <location filename="../misc/otherdialogs.cpp" line="67"/>
+        <location filename="../misc/otherdialogs.cpp" line="68"/>
         <source>Copy to clipboard</source>
         <translation>复制至剪贴板</translation>
     </message>
     <message>
-        <location filename="../misc/otherdialogs.cpp" line="122"/>
+        <location filename="../misc/otherdialogs.cpp" line="123"/>
         <source>Remote/global tree of folder &quot;%1&quot;</source>
         <translation>远程/全局目录树 “%1”</translation>
     </message>
     <message>
-        <location filename="../misc/otherdialogs.cpp" line="160"/>
+        <location filename="../misc/otherdialogs.cpp" line="161"/>
         <source>Ignore</source>
         <translation>忽略</translation>
     </message>
     <message>
-        <location filename="../misc/otherdialogs.cpp" line="166"/>
+        <location filename="../misc/otherdialogs.cpp" line="167"/>
         <source>Include</source>
         <translation>包括</translation>
     </message>
     <message>
-        <location filename="../misc/otherdialogs.cpp" line="172"/>
+        <location filename="../misc/otherdialogs.cpp" line="173"/>
         <source>Other</source>
         <translation>其它</translation>
     </message>
     <message>
-        <location filename="../misc/otherdialogs.cpp" line="220"/>
+        <location filename="../misc/otherdialogs.cpp" line="221"/>
         <source>Manage ignore patterns (experimental)</source>
         <translation>管理忽略模式（实验性）</translation>
     </message>
     <message>
-        <location filename="../misc/otherdialogs.cpp" line="247"/>
+        <location filename="../misc/otherdialogs.cpp" line="249"/>
         <source>Deletion of the following local files (will affect other devices unless ignored below!):</source>
         <translation>删除以下本地文件（除非下面忽略，否则会影响其他设备！）：</translation>
     </message>
     <message>
-        <location filename="../misc/otherdialogs.cpp" line="301"/>
+        <location filename="../misc/otherdialogs.cpp" line="305"/>
         <source>Deletion of the following local files:</source>
         <translation>删除以下本地文件：</translation>
     </message>
     <message>
-        <location filename="../misc/otherdialogs.cpp" line="263"/>
+        <location filename="../misc/otherdialogs.cpp" line="265"/>
         <source>Edit patterns manually</source>
         <translation>手动编辑模式</translation>
     </message>
     <message>
-        <location filename="../misc/otherdialogs.cpp" line="304"/>
+        <location filename="../misc/otherdialogs.cpp" line="308"/>
         <source>Changes to ignore patterns:</source>
         <translation>更改以忽略模式：</translation>
     </message>
     <message>
-        <location filename="../misc/otherdialogs.cpp" line="352"/>
+        <location filename="../misc/otherdialogs.cpp" line="356"/>
         <source>Ignore patterns of folder &quot;%1&quot;</source>
         <translation>&quot;%1&quot; 文件夹的忽略模式</translation>
     </message>
     <message>
-        <location filename="../misc/otherdialogs.cpp" line="405"/>
+        <location filename="../misc/otherdialogs.cpp" line="409"/>
         <source>Do you want to save the changes?</source>
         <translation>是否要保存更改？</translation>
     </message>
     <message>
-        <location filename="../misc/otherdialogs.cpp" line="417"/>
+        <location filename="../misc/otherdialogs.cpp" line="421"/>
         <source>Notifications/errors</source>
         <translation>通知/错误</translation>
     </message>
     <message>
-        <location filename="../misc/otherdialogs.cpp" line="446"/>
+        <location filename="../misc/otherdialogs.cpp" line="450"/>
         <source>Copy</source>
         <translation>复制</translation>
     </message>
     <message>
-        <location filename="../misc/otherdialogs.cpp" line="458"/>
+        <location filename="../misc/otherdialogs.cpp" line="462"/>
         <source>Selected notification:</source>
         <translation>选定的通知：</translation>
     </message>
     <message>
-        <location filename="../misc/otherdialogs.cpp" line="482"/>
+        <location filename="../misc/otherdialogs.cpp" line="486"/>
         <source>Clear all notifications</source>
         <translation>清除所有通知</translation>
     </message>
     <message>
-        <location filename="../misc/otherdialogs.cpp" line="382"/>
+        <location filename="../misc/otherdialogs.cpp" line="386"/>
         <source>Ignore patterns have been changed.</source>
         <translation>忽略模式已更改。</translation>
     </message>
     <message>
-        <location filename="../misc/otherdialogs.cpp" line="265"/>
+        <location filename="../misc/otherdialogs.cpp" line="267"/>
         <source>Apply</source>
         <translation>应用</translation>
     </message>
     <message>
-        <location filename="../misc/otherdialogs.cpp" line="267"/>
+        <location filename="../misc/otherdialogs.cpp" line="269"/>
         <source>No</source>
         <translation>否</translation>
     </message>
     <message>
-        <location filename="../misc/otherdialogs.cpp" line="389"/>
+        <location filename="../misc/otherdialogs.cpp" line="393"/>
         <source>Unable to save ignore patterns: %1</source>
         <translation>无法保存忽略模式： %1</translation>
     </message>
@@ -5515,8 +5515,8 @@ You can try to select a different graphics backend in the appearance settings or
         <location filename="../settings/serviceoptionpage.ui" line="180"/>
         <location filename="../settings/serviceoptionpage.ui" line="267"/>
         <location filename="../settings/serviceoptionpage.ui" line="357"/>
-        <location filename="../settings/settingsdialog.cpp" line="1975"/>
-        <location filename="../settings/settingsdialog.cpp" line="1998"/>
+        <location filename="../settings/settingsdialog.cpp" line="1978"/>
+        <location filename="../settings/settingsdialog.cpp" line="2001"/>
         <source>unknown</source>
         <translation>未知</translation>
     </message>
@@ -5632,17 +5632,17 @@ You can try to select a different graphics backend in the appearance settings or
         <translation>Windows 服务支持仍处于实验阶段，主要面向高级用户。</translation>
     </message>
     <message>
-        <location filename="../settings/settingsdialog.cpp" line="2042"/>
+        <location filename="../settings/settingsdialog.cpp" line="2045"/>
         <source>Do you really want to install the service as &quot;%1&quot;? This name does not contain &quot;syncthing&quot; so this might lead to confusion later on.</source>
         <translation>您确定要将服务安装为 &quot;%1&quot; 吗？该名称不包含 &quot;syncthing&quot;，这可能会导致日后产生混淆。</translation>
     </message>
     <message>
-        <location filename="../settings/settingsdialog.cpp" line="2045"/>
+        <location filename="../settings/settingsdialog.cpp" line="2048"/>
         <source>Do you really want to uninstall the service &quot;%1&quot;? This name does not contain &quot;syncthing&quot; so you are probably about to delete the wrong service!</source>
         <translation>您真的确定要卸载服务“%1”吗？此名称不包含“syncthing”，因此您很可能正在删除错误的服务！</translation>
     </message>
     <message>
-        <location filename="../settings/settingsdialog.cpp" line="2065"/>
+        <location filename="../settings/settingsdialog.cpp" line="2068"/>
         <source>Select home directory for Syncthing service</source>
         <translation>选择 Syncthing 服务的主目录</translation>
     </message>
@@ -5657,22 +5657,22 @@ You can try to select a different graphics backend in the appearance settings or
         <translation>&lt;p&gt;Syncthing 服务已成功安装。&lt;/p&gt;&lt;p&gt;&lt;b&gt;安全提示：&lt;/b&gt;默认情况下，该服务以“本地系统”账户运行，以便无需密码即可访问用户文件夹。由于 Syncthing 会暴露在网络中，为了增强安全性，您可以在 Windows 服务管理控制台中配置该服务以特定用户账户运行（&lt;em&gt;属性 &amp;rarr; 登录&lt;/em&gt;）。&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../settings/settingsdialog.cpp" line="1893"/>
+        <location filename="../settings/settingsdialog.cpp" line="1896"/>
         <source>It is not possible to show the start/stop button for the systemd service and the internal launcher at the same time. The systemd service precedes.</source>
         <translation>无法同时显示 systemd 服务和内部启动器的启动/停止按钮。 systemd 服务优先。</translation>
     </message>
     <message>
-        <location filename="../settings/settingsdialog.cpp" line="1899"/>
+        <location filename="../settings/settingsdialog.cpp" line="1902"/>
         <source>It is not possible to consider the systemd service and the internal launcher for reconnects at the same time. The systemd service precedes.</source>
         <translation>无法同时考虑 systemd 服务和内部启动器进行重新连接。 systemd 服务优先。</translation>
     </message>
     <message>
-        <location filename="../settings/settingsdialog.cpp" line="1948"/>
+        <location filename="../settings/settingsdialog.cpp" line="1951"/>
         <source>The specified service is unavailable or not installed</source>
         <translation>指定的服务不可用或未安装</translation>
     </message>
     <message>
-        <location filename="../settings/settingsdialog.cpp" line="1970"/>
+        <location filename="../settings/settingsdialog.cpp" line="1973"/>
         <source>since </source>
         <translation>自从 </translation>
     </message>
@@ -5680,37 +5680,37 @@ You can try to select a different graphics backend in the appearance settings or
 <context>
     <name>QtGui::SettingsDialog</name>
     <message>
-        <location filename="../settings/settingsdialog.cpp" line="2284"/>
+        <location filename="../settings/settingsdialog.cpp" line="2292"/>
         <source>Tray</source>
         <translation>托盘</translation>
     </message>
     <message>
-        <location filename="../settings/settingsdialog.cpp" line="2294"/>
+        <location filename="../settings/settingsdialog.cpp" line="2302"/>
         <source>Web view</source>
         <translation>网页视图</translation>
     </message>
     <message>
-        <location filename="../settings/settingsdialog.cpp" line="2301"/>
+        <location filename="../settings/settingsdialog.cpp" line="2309"/>
         <source>Startup</source>
         <translation>启动</translation>
     </message>
     <message>
-        <location filename="../settings/settingsdialog.cpp" line="2303"/>
+        <location filename="../settings/settingsdialog.cpp" line="2311"/>
         <source>additional tool</source>
         <translation>附加工具</translation>
     </message>
     <message>
-        <location filename="../settings/settingsdialog.cpp" line="2303"/>
+        <location filename="../settings/settingsdialog.cpp" line="2311"/>
         <source>Extra launcher</source>
         <translation>额外启动器</translation>
     </message>
     <message>
-        <location filename="../settings/settingsdialog.cpp" line="2344"/>
+        <location filename="../settings/settingsdialog.cpp" line="2352"/>
         <source>Settings</source>
         <translation>设置</translation>
     </message>
     <message>
-        <location filename="../settings/settingsdialog.cpp" line="2350"/>
+        <location filename="../settings/settingsdialog.cpp" line="2358"/>
         <source>Start wizard</source>
         <translation>开始向导</translation>
     </message>
@@ -5887,12 +5887,12 @@ This dialog closes automatically when the process finally terminates.</source>
 当进程最终终止时，此对话框会自动关闭。</translation>
     </message>
     <message>
-        <location filename="../misc/syncthingkiller.cpp" line="65"/>
+        <location filename="../misc/syncthingkiller.cpp" line="66"/>
         <source>Keep running</source>
         <translation>保持运行</translation>
     </message>
     <message>
-        <location filename="../misc/syncthingkiller.cpp" line="66"/>
+        <location filename="../misc/syncthingkiller.cpp" line="67"/>
         <source>Kill process</source>
         <translation>强制终止进程</translation>
     </message>
@@ -6074,22 +6074,22 @@ This dialog closes automatically when the process finally terminates.</source>
     <name>QtGui::TextViewDialog</name>
     <message>
         <location filename="../misc/textviewdialog.cpp" line="65"/>
-        <location filename="../misc/textviewdialog.cpp" line="100"/>
+        <location filename="../misc/textviewdialog.cpp" line="101"/>
         <source>Log</source>
         <translation>日志</translation>
     </message>
     <message>
-        <location filename="../misc/textviewdialog.cpp" line="67"/>
+        <location filename="../misc/textviewdialog.cpp" line="68"/>
         <source>Press F5 to reload.</source>
         <translation>按 F5 重新加载。</translation>
     </message>
     <message>
-        <location filename="../misc/textviewdialog.cpp" line="71"/>
+        <location filename="../misc/textviewdialog.cpp" line="72"/>
         <source> Open &lt;a href=&quot;openServiceLog&quot;&gt;continuous log&lt;/a&gt; of %1.</source>
         <translation> 打开 &lt;a href=&quot;openServiceLog&quot;&gt;连续日志&lt;/a&gt; %1。</translation>
     </message>
     <message>
-        <location filename="../misc/textviewdialog.cpp" line="80"/>
+        <location filename="../misc/textviewdialog.cpp" line="81"/>
         <source> Check out &lt;a href=&quot;openLauncherSettings&quot;&gt;launcher settings&lt;/a&gt; for continuous log of local Syncthing instance.</source>
         <translation>查看 &lt;a href=&quot;openLauncherSettings&quot;&gt;启动器设置&lt;/a&gt; 获取本地同步连续不断的日志。</translation>
     </message>

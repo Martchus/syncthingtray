@@ -1039,22 +1039,22 @@
 <context>
     <name>ChangesListView</name>
     <message>
-        <location filename="../quick/qml/ChangesListView.qml" line="94"/>
+        <location filename="../quick/qml/ChangesListView.qml" line="97"/>
         <source>Open item</source>
         <translation>Открыть элемент</translation>
     </message>
     <message>
-        <location filename="../quick/qml/ChangesListView.qml" line="100"/>
+        <location filename="../quick/qml/ChangesListView.qml" line="103"/>
         <source>Copy path</source>
         <translation>Копировать путь</translation>
     </message>
     <message>
-        <location filename="../quick/qml/ChangesListView.qml" line="105"/>
+        <location filename="../quick/qml/ChangesListView.qml" line="108"/>
         <source>Copy device</source>
         <translation>Копировать устройство</translation>
     </message>
     <message>
-        <location filename="../quick/qml/ChangesListView.qml" line="110"/>
+        <location filename="../quick/qml/ChangesListView.qml" line="113"/>
         <source>Copy folder</source>
         <translation>Копировать папку</translation>
     </message>
@@ -2408,12 +2408,12 @@
         <translation>Открыть справку</translation>
     </message>
     <message>
-        <location filename="../quick/qml/HelpButton.qml" line="25"/>
+        <location filename="../quick/qml/HelpButton.qml" line="26"/>
         <source>Close</source>
         <translation>Закрывать</translation>
     </message>
     <message>
-        <location filename="../quick/qml/HelpButton.qml" line="31"/>
+        <location filename="../quick/qml/HelpButton.qml" line="32"/>
         <source>Details</source>
         <translation>Подробности</translation>
     </message>
@@ -2886,7 +2886,7 @@
 <context>
     <name>ObjectConfigDelegate</name>
     <message>
-        <location filename="../quick/qml/ObjectConfigDelegate.qml" line="40"/>
+        <location filename="../quick/qml/ObjectConfigDelegate.qml" line="41"/>
         <source>Copy</source>
         <translation>Копировать</translation>
     </message>
@@ -2895,60 +2895,60 @@
         <translation type="vanished">Создать случайный ID</translation>
     </message>
     <message>
-        <location filename="../quick/qml/ObjectConfigDelegate.qml" line="141"/>
-        <location filename="../quick/qml/ObjectConfigDelegate.qml" line="656"/>
-        <location filename="../quick/qml/ObjectConfigDelegate.qml" line="718"/>
+        <location filename="../quick/qml/ObjectConfigDelegate.qml" line="142"/>
+        <location filename="../quick/qml/ObjectConfigDelegate.qml" line="659"/>
+        <location filename="../quick/qml/ObjectConfigDelegate.qml" line="721"/>
         <source>Clear</source>
         <translation>Прозрачный</translation>
     </message>
     <message>
-        <location filename="../quick/qml/ObjectConfigDelegate.qml" line="150"/>
+        <location filename="../quick/qml/ObjectConfigDelegate.qml" line="151"/>
         <source>Refresh list of devices</source>
         <translation>Обновить список устройств</translation>
     </message>
     <message>
-        <location filename="../quick/qml/ObjectConfigDelegate.qml" line="166"/>
+        <location filename="../quick/qml/ObjectConfigDelegate.qml" line="167"/>
         <source>This device has already been added!</source>
         <translation>Это устройство уже добавлено!</translation>
     </message>
     <message>
-        <location filename="../quick/qml/ObjectConfigDelegate.qml" line="166"/>
+        <location filename="../quick/qml/ObjectConfigDelegate.qml" line="167"/>
         <source>The device ID looks valid.</source>
         <translation>Идентификатор устройства выглядит действительным.</translation>
     </message>
     <message>
-        <location filename="../quick/qml/ObjectConfigDelegate.qml" line="166"/>
+        <location filename="../quick/qml/ObjectConfigDelegate.qml" line="167"/>
         <source>The entered device ID looks invalid!</source>
         <translation>Введенный идентификатор устройства выглядит недействительным!</translation>
     </message>
     <message>
-        <location filename="../quick/qml/ObjectConfigDelegate.qml" line="271"/>
+        <location filename="../quick/qml/ObjectConfigDelegate.qml" line="273"/>
         <source>A custom value has been entered.</source>
         <translation>Введено пользовательское значение.</translation>
     </message>
     <message>
-        <location filename="../quick/qml/ObjectConfigDelegate.qml" line="336"/>
+        <location filename="../quick/qml/ObjectConfigDelegate.qml" line="339"/>
         <source>Change encryption password</source>
         <translation>Изменить пароль шифрования</translation>
     </message>
     <message>
-        <location filename="../quick/qml/ObjectConfigDelegate.qml" line="336"/>
+        <location filename="../quick/qml/ObjectConfigDelegate.qml" line="339"/>
         <source>Set encryption password</source>
         <translation>Установить пароль шифрования</translation>
     </message>
     <message>
-        <location filename="../quick/qml/ObjectConfigDelegate.qml" line="343"/>
+        <location filename="../quick/qml/ObjectConfigDelegate.qml" line="346"/>
         <source>Set encryption password for sharing with &quot;%1&quot;</source>
         <translation>Установить пароль шифрования для совместного использования с «%1»</translation>
     </message>
     <message>
-        <location filename="../quick/qml/ObjectConfigDelegate.qml" line="350"/>
+        <location filename="../quick/qml/ObjectConfigDelegate.qml" line="353"/>
         <source>If untrusted, enter encryption password</source>
         <translation>Если не доверяете, введите пароль шифрования</translation>
     </message>
     <message>
-        <location filename="../quick/qml/ObjectConfigDelegate.qml" line="663"/>
-        <location filename="../quick/qml/ObjectConfigDelegate.qml" line="725"/>
+        <location filename="../quick/qml/ObjectConfigDelegate.qml" line="666"/>
+        <location filename="../quick/qml/ObjectConfigDelegate.qml" line="728"/>
         <source>Edit manually</source>
         <translation>Редактировать вручную</translation>
     </message>
@@ -3059,7 +3059,7 @@
         <translation>Вы действительно хотите открыть &quot;%1&quot;?</translation>
     </message>
     <message>
-        <location filename="../quick/qml/OpenLinkDialog.qml" line="28"/>
+        <location filename="../quick/qml/OpenLinkDialog.qml" line="29"/>
         <source>Android may decide to stop the current activity to free memory. So when going back to the Syncthing App, the app UI might be reset and unsaved changes be lost.</source>
         <translation>Android может остановить текущую активность для освобождения памяти. Поэтому при возврате в приложение Syncthing его интерфейс может быть сброшен, а несохраненные изменения потеряны.</translation>
     </message>
@@ -3169,27 +3169,27 @@
         <translation>Обновить</translation>
     </message>
     <message>
-        <location filename="../quick/qml/PendingDirs.qml" line="37"/>
+        <location filename="../quick/qml/PendingDirs.qml" line="38"/>
         <source>Offered by:</source>
         <translation>Предложил:</translation>
     </message>
     <message>
-        <location filename="../quick/qml/PendingDirs.qml" line="69"/>
+        <location filename="../quick/qml/PendingDirs.qml" line="71"/>
         <source>For selected devices:</source>
         <translation>Для выбранных устройств:</translation>
     </message>
     <message>
-        <location filename="../quick/qml/PendingDirs.qml" line="76"/>
+        <location filename="../quick/qml/PendingDirs.qml" line="78"/>
         <source>Ignore</source>
         <translation>Игнорировать</translation>
     </message>
     <message>
-        <location filename="../quick/qml/PendingDirs.qml" line="81"/>
+        <location filename="../quick/qml/PendingDirs.qml" line="83"/>
         <source>Share existing folder</source>
         <translation>Поделиться существующей папкой</translation>
     </message>
     <message>
-        <location filename="../quick/qml/PendingDirs.qml" line="81"/>
+        <location filename="../quick/qml/PendingDirs.qml" line="83"/>
         <source>Share new folder</source>
         <translation>Поделиться новой папкой</translation>
     </message>
@@ -3197,7 +3197,7 @@
 <context>
     <name>QtGui</name>
     <message>
-        <location filename="../webview/webviewdialog.cpp" line="336"/>
+        <location filename="../webview/webviewdialog.cpp" line="337"/>
         <source>Unable to open Syncthing UI via &quot;%1&quot;: %2</source>
         <translation>Невозможно открыть пользовательский интерфейс Syncthing через «%1»: %2</translation>
     </message>
@@ -3247,7 +3247,7 @@
         <translation>Не удалось определить, работает ли система от батареи.</translation>
     </message>
     <message>
-        <location filename="../settings/settingsdialog.cpp" line="2234"/>
+        <location filename="../settings/settingsdialog.cpp" line="2242"/>
         <source>Unable to restart via &quot;%1&quot;: %2</source>
         <translation>Невозможно перезапустить через «%1»: %2</translation>
     </message>
@@ -4373,7 +4373,7 @@
         <translation>Запустить значок в трее при запуске среды рабочего стола</translation>
     </message>
     <message>
-        <location filename="../settings/autostartoptionpage.ui" line="75"/>
+        <location filename="../settings/autostartoptionpage.ui" line="78"/>
         <source>Delete existing entry</source>
         <translation>Запустить значок в трее при запуске среды рабочего стола</translation>
     </message>
@@ -4466,7 +4466,7 @@
     <name>QtGui::BuiltinWebViewOptionPage</name>
     <message>
         <location filename="../settings/builtinwebviewoptionpage.ui" line="12"/>
-        <location filename="../settings/settingsdialog.cpp" line="2179"/>
+        <location filename="../settings/settingsdialog.cpp" line="2185"/>
         <source>Built-in web view</source>
         <translation>Встроенный веб-просмотр</translation>
     </message>
@@ -4486,7 +4486,7 @@
         <translation>Сохранять веб-представление активным, когда оно в данный момент не отображается</translation>
     </message>
     <message>
-        <location filename="../settings/settingsdialog.cpp" line="2181"/>
+        <location filename="../settings/settingsdialog.cpp" line="2188"/>
         <source>Syncthing Tray has not been built with vieb view support utilizing either Qt WebKit or Qt WebEngine.</source>
         <translation>Syncthing Tray не поддерживает vieb-представление с использованием Qt WebKit или Qt WebEngine.</translation>
     </message>
@@ -4924,12 +4924,12 @@
         <translation>Ошибки для папки %1</translation>
     </message>
     <message>
-        <location filename="../misc/direrrorsdialog.cpp" line="44"/>
+        <location filename="../misc/direrrorsdialog.cpp" line="45"/>
         <source>Remove non-empty directories</source>
         <translation>Удалить непустые каталоги</translation>
     </message>
     <message numerus="yes">
-        <location filename="../misc/direrrorsdialog.cpp" line="81"/>
+        <location filename="../misc/direrrorsdialog.cpp" line="82"/>
         <source>%1 item(s) out-of-sync</source>
         <translation>
             <numerusform>%1 элемент не синхронизирован</numerusform>
@@ -4938,17 +4938,17 @@
         </translation>
     </message>
     <message>
-        <location filename="../misc/direrrorsdialog.cpp" line="111"/>
+        <location filename="../misc/direrrorsdialog.cpp" line="118"/>
         <source>Remove non-empty directories for folder &quot;%1&quot;</source>
         <translation>Удалить непустые каталоги для папки &quot;%1&quot;</translation>
     </message>
     <message>
-        <location filename="../misc/direrrorsdialog.cpp" line="112"/>
+        <location filename="../misc/direrrorsdialog.cpp" line="120"/>
         <source>Do you really want to remove the following directories:</source>
         <translation>Вы действительно хотите удалить следующие каталоги:</translation>
     </message>
     <message>
-        <location filename="../misc/direrrorsdialog.cpp" line="135"/>
+        <location filename="../misc/direrrorsdialog.cpp" line="146"/>
         <source>Unable to remove the following dirs:</source>
         <translation>Невозможно удалить следующие каталоги:</translation>
     </message>
@@ -4956,42 +4956,42 @@
 <context>
     <name>QtGui::FinalWizardPage</name>
     <message>
-        <location filename="../settings/wizard.cpp" line="1204"/>
+        <location filename="../settings/wizard.cpp" line="1205"/>
         <source>Waiting for configuration wizard completed</source>
         <translation>Ожидание завершения работы мастера настройки</translation>
     </message>
     <message>
-        <location filename="../settings/wizard.cpp" line="1205"/>
+        <location filename="../settings/wizard.cpp" line="1206"/>
         <source>Changes are being applied</source>
         <translation>Изменения применяются</translation>
     </message>
     <message>
-        <location filename="../settings/wizard.cpp" line="1211"/>
+        <location filename="../settings/wizard.cpp" line="1212"/>
         <source>Configuration wizard completed</source>
         <translation>Мастер настройки завершен</translation>
     </message>
     <message>
-        <location filename="../settings/wizard.cpp" line="1215"/>
+        <location filename="../settings/wizard.cpp" line="1216"/>
         <source>All changes have been applied</source>
         <translation>Все изменения были применены</translation>
     </message>
     <message>
-        <location filename="../settings/wizard.cpp" line="1217"/>
+        <location filename="../settings/wizard.cpp" line="1218"/>
         <source>&lt;p&gt;The configuration has been changed successfully. The way Syncthing Tray connects to and starts Syncthing has not changed, though. You may configure this manually in the settings.&lt;/p&gt;</source>
         <translation>&lt;p&gt;Конфигурация успешно изменена. Однако способ, которым Syncthing Tray подключается к Syncthing и запускает его, не изменился. Вы можете настроить это вручную в настройках.&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../settings/wizard.cpp" line="1220"/>
+        <location filename="../settings/wizard.cpp" line="1221"/>
         <source>&lt;p&gt;The configuration has been changed successfully. You can close the wizard and &lt;a href=&quot;openSyncthing&quot;&gt;open Syncthing&lt;/a&gt; to pair remote devices and add folders for sharing. If you need further help, read the &lt;a href=&quot;openDocs&quot;&gt;documentation to get started&lt;/a&gt;.&lt;/p&gt;&lt;p&gt;To initiate the pairing from another device, the device ID of this Syncthing device is displayed below.&lt;/p&gt;</source>
         <translation>&lt;p&gt;Конфигурация успешно изменена. Вы можете закрыть мастер и &lt;a href=&quot;openSyncthing&quot;&gt;открыть Syncthing&lt;/a&gt;, чтобы спарить удаленные устройства и добавить папки для общего доступа. Если вам нужна дополнительная помощь, прочтите &lt;a href=&quot;openDocs&quot;&gt;документацию, чтобы начать&lt;/a&gt;.&lt;/p&gt;&lt;p&gt;Чтобы инициировать спаривание с другого устройства, идентификатор этого устройства Syncthing отображается ниже.&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../settings/wizard.cpp" line="1229"/>
+        <location filename="../settings/wizard.cpp" line="1230"/>
         <source>Not all changes could be applied</source>
         <translation>Не все изменения могут быть применены</translation>
     </message>
     <message>
-        <location filename="../settings/wizard.cpp" line="1232"/>
+        <location filename="../settings/wizard.cpp" line="1233"/>
         <source>You may try to head back one or more steps and try again or finish the wizard and configure Syncthing Tray manually.</source>
         <translation>Вы можете попробовать вернуться на один или несколько шагов назад и повторить попытку или завершить работу мастера и настроить Syncthing Tray вручную.</translation>
     </message>
@@ -5034,12 +5034,12 @@
         <translation>...</translation>
     </message>
     <message>
-        <location filename="../settings/settingsdialog.cpp" line="2155"/>
+        <location filename="../settings/settingsdialog.cpp" line="2158"/>
         <source>Custom command to launch Syncthing&apos;s UI - </source>
         <translation>Пользовательская команда для запуска пользовательского интерфейса Syncthing - </translation>
     </message>
     <message>
-        <location filename="../settings/settingsdialog.cpp" line="2156"/>
+        <location filename="../settings/settingsdialog.cpp" line="2159"/>
         <source>&lt;p&gt;Enter a custom command to launch Syncthing&apos;s UI. The expression &lt;code&gt;%SYNCTHING_URL%&lt;/code&gt; will be replaced with the Syncthing-URL.&lt;/p&gt;&lt;p&gt;Leave the command empty to use the auto-detection.&lt;/p&gt;</source>
         <translation>&lt;p&gt;Введите пользовательскую команду для запуска пользовательского интерфейса Syncthing. Выражение &lt;code&gt;%SYNCTHING_URL%&lt;/code&gt; будет заменено на Syncthing-URL.&lt;/p&gt;&lt;p&gt;Оставьте команду пустой, чтобы использовать автоматическое определение.&lt;/p&gt;</translation>
     </message>
@@ -5193,12 +5193,12 @@
         <translation>Ответ:</translation>
     </message>
     <message>
-        <location filename="../misc/internalerrorsdialog.cpp" line="55"/>
+        <location filename="../misc/internalerrorsdialog.cpp" line="56"/>
         <source>Clear errors</source>
         <translation>Устранение ошибок</translation>
     </message>
     <message numerus="yes">
-        <location filename="../misc/internalerrorsdialog.cpp" line="117"/>
+        <location filename="../misc/internalerrorsdialog.cpp" line="118"/>
         <source>%1 error(s) occurred</source>
         <translation>
             <numerusform>%1 ошибка</numerusform>
@@ -5500,42 +5500,42 @@
         <translation>Общее</translation>
     </message>
     <message>
-        <location filename="../settings/mainconfigwizardpage.ui" line="23"/>
+        <location filename="../settings/mainconfigwizardpage.ui" line="26"/>
         <source>Configure Syncthing Tray for currently running Syncthing instance</source>
         <translation>Настройте Syncthing Tray для текущего запущенного экземпляра Syncthing</translation>
     </message>
     <message>
-        <location filename="../settings/mainconfigwizardpage.ui" line="30"/>
+        <location filename="../settings/mainconfigwizardpage.ui" line="33"/>
         <source>Start installed Syncthing application via Syncthing Tray</source>
         <translation>Запустите установленное приложение Syncthing через Syncthing Tray</translation>
     </message>
     <message>
-        <location filename="../settings/mainconfigwizardpage.ui" line="37"/>
+        <location filename="../settings/mainconfigwizardpage.ui" line="40"/>
         <source>Start Syncthing application that is built into Syncthing Tray</source>
         <translation>Запустите приложение Syncthing, встроенное в Syncthing Tray</translation>
     </message>
     <message>
-        <location filename="../settings/mainconfigwizardpage.ui" line="44"/>
+        <location filename="../settings/mainconfigwizardpage.ui" line="47"/>
         <source>Start Syncthing via systemd user-unit (enables and starts the unit %1)</source>
         <translation>Запустить Syncthing через systemd user-unit (включает и запускает юнит %1)</translation>
     </message>
     <message>
-        <location filename="../settings/mainconfigwizardpage.ui" line="51"/>
+        <location filename="../settings/mainconfigwizardpage.ui" line="54"/>
         <source>Start Syncthing via systemd system-unit (enables and starts the unit %1)</source>
         <translation>Запустить Syncthing через systemd system-unit (включает и запускает юнит %1)</translation>
     </message>
     <message>
-        <location filename="../settings/mainconfigwizardpage.ui" line="58"/>
+        <location filename="../settings/mainconfigwizardpage.ui" line="61"/>
         <source>Keep settings for how to connect to Syncthing and start Syncthing as they are</source>
         <translation>Сохраните настройки подключения к Syncthing и запуска Syncthing без изменений</translation>
     </message>
     <message>
-        <location filename="../settings/mainconfigwizardpage.ui" line="65"/>
+        <location filename="../settings/mainconfigwizardpage.ui" line="68"/>
         <source>Enable systemd-integration</source>
         <translation>Включить интеграцию systemd</translation>
     </message>
     <message>
-        <location filename="../settings/mainconfigwizardpage.ui" line="102"/>
+        <location filename="../settings/mainconfigwizardpage.ui" line="108"/>
         <source>Click next to configure Syncthing Tray according to the selected options. You can also reconduct the checks the available options are based on by heading back. If you cancel the wizard, no configuration changes will be made.</source>
         <translation>Нажмите «Далее», чтобы настроить Syncthing Tray в соответствии с выбранными параметрами. Вы также можете повторно провести проверки, на которых основаны доступные параметры, вернувшись назад. Если вы отмените работу мастера, никакие изменения конфигурации не будут внесены.</translation>
     </message>
@@ -5666,107 +5666,107 @@
         <translation>Собственный идентификатор устройства</translation>
     </message>
     <message>
-        <location filename="../misc/otherdialogs.cpp" line="59"/>
+        <location filename="../misc/otherdialogs.cpp" line="60"/>
         <source>device ID is unknown</source>
         <translation>Собственный идентификатор устройства</translation>
     </message>
     <message>
-        <location filename="../misc/otherdialogs.cpp" line="67"/>
+        <location filename="../misc/otherdialogs.cpp" line="68"/>
         <source>Copy to clipboard</source>
         <translation>Копировать в буфер обмена</translation>
     </message>
     <message>
-        <location filename="../misc/otherdialogs.cpp" line="122"/>
+        <location filename="../misc/otherdialogs.cpp" line="123"/>
         <source>Remote/global tree of folder &quot;%1&quot;</source>
         <translation>Удаленное/глобальное дерево папки &quot;%1&quot;</translation>
     </message>
     <message>
-        <location filename="../misc/otherdialogs.cpp" line="160"/>
+        <location filename="../misc/otherdialogs.cpp" line="161"/>
         <source>Ignore</source>
         <translation>Игнорировать</translation>
     </message>
     <message>
-        <location filename="../misc/otherdialogs.cpp" line="166"/>
+        <location filename="../misc/otherdialogs.cpp" line="167"/>
         <source>Include</source>
         <translation>Включает</translation>
     </message>
     <message>
-        <location filename="../misc/otherdialogs.cpp" line="172"/>
+        <location filename="../misc/otherdialogs.cpp" line="173"/>
         <source>Other</source>
         <translation>Другое</translation>
     </message>
     <message>
-        <location filename="../misc/otherdialogs.cpp" line="220"/>
+        <location filename="../misc/otherdialogs.cpp" line="221"/>
         <source>Manage ignore patterns (experimental)</source>
         <translation>Управление шаблонами игнорирования (экспериментальная функция)</translation>
     </message>
     <message>
-        <location filename="../misc/otherdialogs.cpp" line="247"/>
+        <location filename="../misc/otherdialogs.cpp" line="249"/>
         <source>Deletion of the following local files (will affect other devices unless ignored below!):</source>
         <translation>Удаление следующих локальных файлов (повлияет на другие устройства, если не проигнорировать нижеприведенные действия!):</translation>
     </message>
     <message>
-        <location filename="../misc/otherdialogs.cpp" line="301"/>
+        <location filename="../misc/otherdialogs.cpp" line="305"/>
         <source>Deletion of the following local files:</source>
         <translation>Удаление следующих локальных файлов:</translation>
     </message>
     <message>
-        <location filename="../misc/otherdialogs.cpp" line="263"/>
+        <location filename="../misc/otherdialogs.cpp" line="265"/>
         <source>Edit patterns manually</source>
         <translation>Редактировать шаблоны вручную</translation>
     </message>
     <message>
-        <location filename="../misc/otherdialogs.cpp" line="304"/>
+        <location filename="../misc/otherdialogs.cpp" line="308"/>
         <source>Changes to ignore patterns:</source>
         <translation>Изменения для игнорирования шаблонов:</translation>
     </message>
     <message>
-        <location filename="../misc/otherdialogs.cpp" line="352"/>
+        <location filename="../misc/otherdialogs.cpp" line="356"/>
         <source>Ignore patterns of folder &quot;%1&quot;</source>
         <translation>Игнорировать шаблоны папки &quot;%1&quot;</translation>
     </message>
     <message>
-        <location filename="../misc/otherdialogs.cpp" line="405"/>
+        <location filename="../misc/otherdialogs.cpp" line="409"/>
         <source>Do you want to save the changes?</source>
         <translation>Хотите сохранить изменения?</translation>
     </message>
     <message>
-        <location filename="../misc/otherdialogs.cpp" line="417"/>
+        <location filename="../misc/otherdialogs.cpp" line="421"/>
         <source>Notifications/errors</source>
         <translation>Уведомления/ошибки</translation>
     </message>
     <message>
-        <location filename="../misc/otherdialogs.cpp" line="446"/>
+        <location filename="../misc/otherdialogs.cpp" line="450"/>
         <source>Copy</source>
         <translation>Копировать</translation>
     </message>
     <message>
-        <location filename="../misc/otherdialogs.cpp" line="458"/>
+        <location filename="../misc/otherdialogs.cpp" line="462"/>
         <source>Selected notification:</source>
         <translation>Выбранное уведомление:</translation>
     </message>
     <message>
-        <location filename="../misc/otherdialogs.cpp" line="482"/>
+        <location filename="../misc/otherdialogs.cpp" line="486"/>
         <source>Clear all notifications</source>
         <translation>Очистить все уведомления</translation>
     </message>
     <message>
-        <location filename="../misc/otherdialogs.cpp" line="382"/>
+        <location filename="../misc/otherdialogs.cpp" line="386"/>
         <source>Ignore patterns have been changed.</source>
         <translation>Изменены шаблоны игнорирования.</translation>
     </message>
     <message>
-        <location filename="../misc/otherdialogs.cpp" line="265"/>
+        <location filename="../misc/otherdialogs.cpp" line="267"/>
         <source>Apply</source>
         <translation>Применить</translation>
     </message>
     <message>
-        <location filename="../misc/otherdialogs.cpp" line="267"/>
+        <location filename="../misc/otherdialogs.cpp" line="269"/>
         <source>No</source>
         <translation>Нет</translation>
     </message>
     <message>
-        <location filename="../misc/otherdialogs.cpp" line="389"/>
+        <location filename="../misc/otherdialogs.cpp" line="393"/>
         <source>Unable to save ignore patterns: %1</source>
         <translation>Невозможно сохранить шаблоны игнорирования: %1</translation>
     </message>
@@ -5870,8 +5870,8 @@ You can try to select a different graphics backend in the appearance settings or
         <location filename="../settings/serviceoptionpage.ui" line="180"/>
         <location filename="../settings/serviceoptionpage.ui" line="267"/>
         <location filename="../settings/serviceoptionpage.ui" line="357"/>
-        <location filename="../settings/settingsdialog.cpp" line="1975"/>
-        <location filename="../settings/settingsdialog.cpp" line="1998"/>
+        <location filename="../settings/settingsdialog.cpp" line="1978"/>
+        <location filename="../settings/settingsdialog.cpp" line="2001"/>
         <source>unknown</source>
         <translation>неизвестный</translation>
     </message>
@@ -5987,17 +5987,17 @@ You can try to select a different graphics backend in the appearance settings or
         <translation>Поддержка служб Windows всё ещё является экспериментальной и в основном предназначена для опытных пользователей.</translation>
     </message>
     <message>
-        <location filename="../settings/settingsdialog.cpp" line="2042"/>
+        <location filename="../settings/settingsdialog.cpp" line="2045"/>
         <source>Do you really want to install the service as &quot;%1&quot;? This name does not contain &quot;syncthing&quot; so this might lead to confusion later on.</source>
         <translation>Вы действительно хотите установить службу как &quot;%1&quot;? Это имя не содержит &quot;syncthing&quot;, поэтому это может привести к путанице в дальнейшем.</translation>
     </message>
     <message>
-        <location filename="../settings/settingsdialog.cpp" line="2045"/>
+        <location filename="../settings/settingsdialog.cpp" line="2048"/>
         <source>Do you really want to uninstall the service &quot;%1&quot;? This name does not contain &quot;syncthing&quot; so you are probably about to delete the wrong service!</source>
         <translation>Вы действительно хотите удалить службу &quot;%1&quot;? Это имя не содержит &quot;syncthing&quot;, поэтому, вероятно, вы собираетесь удалить не ту службу!</translation>
     </message>
     <message>
-        <location filename="../settings/settingsdialog.cpp" line="2065"/>
+        <location filename="../settings/settingsdialog.cpp" line="2068"/>
         <source>Select home directory for Syncthing service</source>
         <translation>Выберите домашний каталог для службы Syncthing</translation>
     </message>
@@ -6012,22 +6012,22 @@ You can try to select a different graphics backend in the appearance settings or
         <translation>&lt;p&gt;Служба Syncthing успешно установлена.&lt;/p&gt;&lt;p&gt;&lt;b&gt;Примечание по безопасности:&lt;/b&gt; По умолчанию служба работает от имени локальной системы (Local System) для доступа к пользовательским папкам без запроса пароля. Поскольку Syncthing доступен в сети, для повышения безопасности вы можете настроить запуск службы от имени конкретного пользователя в консоли управления службами Windows (&lt;em&gt;Свойства &amp;rarr; Вход в систему&lt;/em&gt;).&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../settings/settingsdialog.cpp" line="1893"/>
+        <location filename="../settings/settingsdialog.cpp" line="1896"/>
         <source>It is not possible to show the start/stop button for the systemd service and the internal launcher at the same time. The systemd service precedes.</source>
         <translation>Невозможно одновременно отобразить кнопку запуска/остановки для службы systemd и внутреннего лаунчера. Служба systemd предшествует.</translation>
     </message>
     <message>
-        <location filename="../settings/settingsdialog.cpp" line="1899"/>
+        <location filename="../settings/settingsdialog.cpp" line="1902"/>
         <source>It is not possible to consider the systemd service and the internal launcher for reconnects at the same time. The systemd service precedes.</source>
         <translation>Невозможно одновременно учитывать службу systemd и внутренний лаунчер для повторных подключений. Служба systemd предшествует.</translation>
     </message>
     <message>
-        <location filename="../settings/settingsdialog.cpp" line="1948"/>
+        <location filename="../settings/settingsdialog.cpp" line="1951"/>
         <source>The specified service is unavailable or not installed</source>
         <translation>Указанная служба недоступна или не установлена</translation>
     </message>
     <message>
-        <location filename="../settings/settingsdialog.cpp" line="1970"/>
+        <location filename="../settings/settingsdialog.cpp" line="1973"/>
         <source>since </source>
         <translation>с </translation>
     </message>
@@ -6035,37 +6035,37 @@ You can try to select a different graphics backend in the appearance settings or
 <context>
     <name>QtGui::SettingsDialog</name>
     <message>
-        <location filename="../settings/settingsdialog.cpp" line="2284"/>
+        <location filename="../settings/settingsdialog.cpp" line="2292"/>
         <source>Tray</source>
         <translation>Трей</translation>
     </message>
     <message>
-        <location filename="../settings/settingsdialog.cpp" line="2294"/>
+        <location filename="../settings/settingsdialog.cpp" line="2302"/>
         <source>Web view</source>
         <translation>Веб-просмотр</translation>
     </message>
     <message>
-        <location filename="../settings/settingsdialog.cpp" line="2301"/>
+        <location filename="../settings/settingsdialog.cpp" line="2309"/>
         <source>Startup</source>
         <translation>Запуск</translation>
     </message>
     <message>
-        <location filename="../settings/settingsdialog.cpp" line="2303"/>
+        <location filename="../settings/settingsdialog.cpp" line="2311"/>
         <source>additional tool</source>
         <translation>дополнительный инструмент</translation>
     </message>
     <message>
-        <location filename="../settings/settingsdialog.cpp" line="2303"/>
+        <location filename="../settings/settingsdialog.cpp" line="2311"/>
         <source>Extra launcher</source>
         <translation>Дополнительный пусковой механизм</translation>
     </message>
     <message>
-        <location filename="../settings/settingsdialog.cpp" line="2344"/>
+        <location filename="../settings/settingsdialog.cpp" line="2352"/>
         <source>Settings</source>
         <translation>Настройки</translation>
     </message>
     <message>
-        <location filename="../settings/settingsdialog.cpp" line="2350"/>
+        <location filename="../settings/settingsdialog.cpp" line="2358"/>
         <source>Start wizard</source>
         <translation>Запустить мастер</translation>
     </message>
@@ -6237,12 +6237,12 @@ This dialog closes automatically when the process finally terminates.</source>
 Это диалоговое окно автоматически закроется, когда процесс окончательно завершится.</translation>
     </message>
     <message>
-        <location filename="../misc/syncthingkiller.cpp" line="65"/>
+        <location filename="../misc/syncthingkiller.cpp" line="66"/>
         <source>Keep running</source>
         <translation>Продолжай бежать</translation>
     </message>
     <message>
-        <location filename="../misc/syncthingkiller.cpp" line="66"/>
+        <location filename="../misc/syncthingkiller.cpp" line="67"/>
         <source>Kill process</source>
         <translation>Убить процесс</translation>
     </message>
@@ -6416,22 +6416,22 @@ This dialog closes automatically when the process finally terminates.</source>
     <name>QtGui::TextViewDialog</name>
     <message>
         <location filename="../misc/textviewdialog.cpp" line="65"/>
-        <location filename="../misc/textviewdialog.cpp" line="100"/>
+        <location filename="../misc/textviewdialog.cpp" line="101"/>
         <source>Log</source>
         <translation>Журнал</translation>
     </message>
     <message>
-        <location filename="../misc/textviewdialog.cpp" line="67"/>
+        <location filename="../misc/textviewdialog.cpp" line="68"/>
         <source>Press F5 to reload.</source>
         <translation>Нажмите F5 для перезагрузки.</translation>
     </message>
     <message>
-        <location filename="../misc/textviewdialog.cpp" line="71"/>
+        <location filename="../misc/textviewdialog.cpp" line="72"/>
         <source> Open &lt;a href=&quot;openServiceLog&quot;&gt;continuous log&lt;/a&gt; of %1.</source>
         <translation> Открыть &lt;a href=&quot;openServiceLog&quot;&gt;непрерывный журнал&lt;/a&gt; %1.</translation>
     </message>
     <message>
-        <location filename="../misc/textviewdialog.cpp" line="80"/>
+        <location filename="../misc/textviewdialog.cpp" line="81"/>
         <source> Check out &lt;a href=&quot;openLauncherSettings&quot;&gt;launcher settings&lt;/a&gt; for continuous log of local Syncthing instance.</source>
         <translation>Проверьте &lt;a href=&quot;openLauncherSettings&quot;&gt;настройки запуска&lt;/a&gt; для непрерывного журнала локального экземпляра Syncthing.</translation>
     </message>

@@ -437,7 +437,7 @@
 <context>
     <name>Plasmoid::SyncthingApplet</name>
     <message>
-        <location filename="../lib/syncthingapplet.cpp" line="562"/>
+        <location filename="../lib/syncthingapplet.cpp" line="565"/>
         <source>About</source>
         <translation>O Syncthing Plasmoid</translation>
     </message>
@@ -446,7 +446,7 @@
         <translation type="vanished">Přidružený adresář neexistuje.</translation>
     </message>
     <message>
-        <location filename="../lib/syncthingapplet.cpp" line="655"/>
+        <location filename="../lib/syncthingapplet.cpp" line="658"/>
         <source>Unable to establish connection to Syncthing.</source>
         <translation>Nelze navázat spojení se Syncthing.</translation>
     </message>
@@ -455,7 +455,7 @@
         <translation type="vanished">Nová oznámení</translation>
     </message>
     <message>
-        <location filename="../lib/syncthingapplet.cpp" line="723"/>
+        <location filename="../lib/syncthingapplet.cpp" line="726"/>
         <source>D-Bus error - unable to </source>
         <translation>chyba D-Bus – nedaří </translation>
     </message>

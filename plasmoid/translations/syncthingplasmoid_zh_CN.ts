@@ -433,7 +433,7 @@
 <context>
     <name>Plasmoid::SyncthingApplet</name>
     <message>
-        <location filename="../lib/syncthingapplet.cpp" line="562"/>
+        <location filename="../lib/syncthingapplet.cpp" line="565"/>
         <source>About</source>
         <translation>关于</translation>
     </message>
@@ -442,7 +442,7 @@
         <translation type="vanished">关联目录不存在。</translation>
     </message>
     <message>
-        <location filename="../lib/syncthingapplet.cpp" line="655"/>
+        <location filename="../lib/syncthingapplet.cpp" line="658"/>
         <source>Unable to establish connection to Syncthing.</source>
         <translation>无法与 Syncthing 建立连接。</translation>
     </message>
@@ -451,7 +451,7 @@
         <translation type="vanished">新通知</translation>
     </message>
     <message>
-        <location filename="../lib/syncthingapplet.cpp" line="723"/>
+        <location filename="../lib/syncthingapplet.cpp" line="726"/>
         <source>D-Bus error - unable to </source>
         <translation>D-Bus 错误 - 无法 </translation>
     </message>

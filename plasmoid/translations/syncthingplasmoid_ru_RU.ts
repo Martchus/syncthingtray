@@ -369,7 +369,7 @@
 <context>
     <name>Plasmoid::SyncthingApplet</name>
     <message>
-        <location filename="../lib/syncthingapplet.cpp" line="562"/>
+        <location filename="../lib/syncthingapplet.cpp" line="565"/>
         <source>About</source>
         <translation>О программе</translation>
     </message>
@@ -378,12 +378,12 @@
         <translation type="vanished">Связанный каталог не существует.</translation>
     </message>
     <message>
-        <location filename="../lib/syncthingapplet.cpp" line="655"/>
+        <location filename="../lib/syncthingapplet.cpp" line="658"/>
         <source>Unable to establish connection to Syncthing.</source>
         <translation>Не удалось установить соединение с Syncthing.</translation>
     </message>
     <message>
-        <location filename="../lib/syncthingapplet.cpp" line="723"/>
+        <location filename="../lib/syncthingapplet.cpp" line="726"/>
         <source>D-Bus error - unable to </source>
         <translation>Ошибка D-Bus - невозможно </translation>
     </message>

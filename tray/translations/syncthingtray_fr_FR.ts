@@ -233,8 +233,8 @@
     </message>
     <message>
         <location filename="../gui/traywidget.ui" line="72"/>
-        <location filename="../gui/traywidget.cpp" line="1197"/>
-        <location filename="../gui/traywidget.cpp" line="1253"/>
+        <location filename="../gui/traywidget.cpp" line="1198"/>
+        <location filename="../gui/traywidget.cpp" line="1254"/>
         <source>Start</source>
         <translation>Démarrer</translation>
     </message>
@@ -415,7 +415,7 @@ Pour &lt;i&gt;toutes&lt;/i&gt; les notifications, consultez le journal</translat
         <translation>Syncthing est en cours d&apos;exécution, cliquer pour mettre en pause tous les appareils, la découverte et le relais</translation>
     </message>
     <message>
-        <location filename="../gui/traywidget.cpp" line="1501"/>
+        <location filename="../gui/traywidget.cpp" line="1502"/>
         <source>Failed to initialize graphics backend for the modern UI. You can try to select a different graphics backend in the appearance settings or switch back to the traditional UI.</source>
         <translation>Échec de l&apos;initialisation du backend graphique pour l&apos;interface utilisateur moderne. Vous pouvez essayer de sélectionner un backend graphique différent dans les paramètres d&apos;apparence ou revenir à l&apos;interface utilisateur traditionnelle.</translation>
     </message>
@@ -438,58 +438,58 @@ Pour &lt;i&gt;toutes&lt;/i&gt; les notifications, consultez le journal</translat
         <translation>La configuration de connexion spécifiée &lt;em&gt;%1&lt;/em&gt; n&apos;est pas définie et sera donc ignorée.</translation>
     </message>
     <message>
-        <location filename="../gui/traywidget.cpp" line="1503"/>
+        <location filename="../gui/traywidget.cpp" line="1504"/>
         <source>Appearance settings</source>
         <translation>Paramètres d&apos;apparence</translation>
     </message>
     <message>
-        <location filename="../gui/traywidget.cpp" line="1505"/>
+        <location filename="../gui/traywidget.cpp" line="1506"/>
         <source>Restart with traditional UI</source>
         <translation>Redémarrer avec l&apos;interface utilisateur traditionnelle</translation>
     </message>
     <message>
-        <location filename="../gui/traywidget.cpp" line="947"/>
-        <source>The folder &lt;i&gt;%1&lt;/i&gt; does not exist on the local machine.</source>
-        <translation>Le dossier &lt;i&gt;%1&lt;/i&gt; n&apos;existe pas sur la machine locale.</translation>
+        <location filename="../gui/traywidget.cpp" line="948"/>
+        <source>The folder &quot;%1&quot; does not exist on the local machine.</source>
+        <translation>Le dossier &quot;%1&quot; n&apos;existe pas sur la machine locale.</translation>
     </message>
     <message>
-        <location filename="../gui/traywidget.cpp" line="958"/>
-        <source>The containing folder &lt;i&gt;%1&lt;/i&gt; does not exist on the local machine.</source>
-        <translation>Le dossier parent &lt;i&gt;%1&lt;/i&gt; n&apos;existe pas sur la machine locale.</translation>
+        <location filename="../gui/traywidget.cpp" line="959"/>
+        <source>The containing folder &quot;%1&quot; does not exist on the local machine.</source>
+        <translation>Le dossier parent &quot;%1&quot; n&apos;existe pas sur la machine locale.</translation>
     </message>
     <message>
-        <location filename="../gui/traywidget.cpp" line="1027"/>
+        <location filename="../gui/traywidget.cpp" line="1028"/>
         <source>Open item</source>
         <translation>Ouvrir l&apos;élément</translation>
     </message>
     <message>
-        <location filename="../gui/traywidget.cpp" line="1033"/>
+        <location filename="../gui/traywidget.cpp" line="1034"/>
         <source>Copy path</source>
         <translation>Copier le chemin</translation>
     </message>
     <message>
-        <location filename="../gui/traywidget.cpp" line="1037"/>
+        <location filename="../gui/traywidget.cpp" line="1038"/>
         <source>Copy device ID</source>
         <translation>Copier l&apos;ID de l&apos;appareil</translation>
     </message>
     <message>
-        <location filename="../gui/traywidget.cpp" line="1040"/>
+        <location filename="../gui/traywidget.cpp" line="1041"/>
         <source>Copy folder ID</source>
         <translation>Copier l&apos;ID du dossier</translation>
     </message>
     <message>
-        <location filename="../gui/traywidget.cpp" line="1193"/>
-        <location filename="../gui/traywidget.cpp" line="1247"/>
+        <location filename="../gui/traywidget.cpp" line="1194"/>
+        <location filename="../gui/traywidget.cpp" line="1248"/>
         <source>Stop</source>
         <translation>Arrêter</translation>
     </message>
     <message>
-        <location filename="../gui/traywidget.cpp" line="1194"/>
+        <location filename="../gui/traywidget.cpp" line="1195"/>
         <source>Stop Syncthing instance launched via tray icon</source>
         <translation>Arrêter l&apos;instance Syncthing lancée via l&apos;icône de la barre d&apos;état</translation>
     </message>
     <message>
-        <location filename="../gui/traywidget.cpp" line="1198"/>
+        <location filename="../gui/traywidget.cpp" line="1199"/>
         <source>Start Syncthing with the built-in launcher configured in the settings</source>
         <translation>Démarrer Syncthing avec le lanceur intégré configuré dans les paramètres</translation>
     </message>

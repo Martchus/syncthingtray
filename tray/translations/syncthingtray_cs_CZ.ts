@@ -199,8 +199,8 @@
     </message>
     <message>
         <location filename="../gui/traywidget.ui" line="72"/>
-        <location filename="../gui/traywidget.cpp" line="1197"/>
-        <location filename="../gui/traywidget.cpp" line="1253"/>
+        <location filename="../gui/traywidget.cpp" line="1198"/>
+        <location filename="../gui/traywidget.cpp" line="1254"/>
         <source>Start</source>
         <translation>Spustit</translation>
     </message>
@@ -381,7 +381,7 @@ For &lt;i&gt;all&lt;/i&gt; notifications, check out the log</source>
         <translation>Syncthing běží, kliknutím pozastavíte všechna zařízení, zjišťování a přenos</translation>
     </message>
     <message>
-        <location filename="../gui/traywidget.cpp" line="1501"/>
+        <location filename="../gui/traywidget.cpp" line="1502"/>
         <source>Failed to initialize graphics backend for the modern UI. You can try to select a different graphics backend in the appearance settings or switch back to the traditional UI.</source>
         <translation>Das Grafik-Backend für die moderne Benutzeroberfläche konnte nicht initialisiert werden. Sie können versuchen, in den Darstellungseinstellungen ein anderes Grafik-Backend auszuwählen oder zur herkömmlichen Benutzeroberfläche zurückzukehren.</translation>
     </message>
@@ -404,58 +404,58 @@ For &lt;i&gt;all&lt;/i&gt; notifications, check out the log</source>
         <translation>Zadané nastavení spojení &lt;em&gt;%1&lt;/em&gt; není definováno a proto je ignorováno.</translation>
     </message>
     <message>
-        <location filename="../gui/traywidget.cpp" line="1503"/>
+        <location filename="../gui/traywidget.cpp" line="1504"/>
         <source>Appearance settings</source>
         <translation>Darstellungseinstellungen</translation>
     </message>
     <message>
-        <location filename="../gui/traywidget.cpp" line="1505"/>
+        <location filename="../gui/traywidget.cpp" line="1506"/>
         <source>Restart with traditional UI</source>
         <translation>Neustart mit traditioneller Benutzeroberfläche</translation>
     </message>
     <message>
-        <location filename="../gui/traywidget.cpp" line="947"/>
-        <source>The folder &lt;i&gt;%1&lt;/i&gt; does not exist on the local machine.</source>
-        <translation>Adresář &lt;i&gt;%1&lt;/i&gt; neexistuje místně.</translation>
+        <location filename="../gui/traywidget.cpp" line="948"/>
+        <source>The folder &quot;%1&quot; does not exist on the local machine.</source>
+        <translation>Adresář &quot;%1&quot; neexistuje místně.</translation>
     </message>
     <message>
-        <location filename="../gui/traywidget.cpp" line="958"/>
-        <source>The containing folder &lt;i&gt;%1&lt;/i&gt; does not exist on the local machine.</source>
-        <translation>Obsažený adresář &lt;i&gt;%1&lt;/i&gt; neexistuje místně.</translation>
+        <location filename="../gui/traywidget.cpp" line="959"/>
+        <source>The containing folder &quot;%1&quot; does not exist on the local machine.</source>
+        <translation>Obsažený adresář &quot;%1&quot; neexistuje místně.</translation>
     </message>
     <message>
-        <location filename="../gui/traywidget.cpp" line="1027"/>
+        <location filename="../gui/traywidget.cpp" line="1028"/>
         <source>Open item</source>
         <translation>Otevřít položku</translation>
     </message>
     <message>
-        <location filename="../gui/traywidget.cpp" line="1033"/>
+        <location filename="../gui/traywidget.cpp" line="1034"/>
         <source>Copy path</source>
         <translation>Zkopírovat cestu</translation>
     </message>
     <message>
-        <location filename="../gui/traywidget.cpp" line="1037"/>
+        <location filename="../gui/traywidget.cpp" line="1038"/>
         <source>Copy device ID</source>
         <translation>Zkopírovat ID zařízení</translation>
     </message>
     <message>
-        <location filename="../gui/traywidget.cpp" line="1040"/>
+        <location filename="../gui/traywidget.cpp" line="1041"/>
         <source>Copy folder ID</source>
         <translation>Zkopírovat ID složky</translation>
     </message>
     <message>
-        <location filename="../gui/traywidget.cpp" line="1193"/>
-        <location filename="../gui/traywidget.cpp" line="1247"/>
+        <location filename="../gui/traywidget.cpp" line="1194"/>
+        <location filename="../gui/traywidget.cpp" line="1248"/>
         <source>Stop</source>
         <translation>Zastavit</translation>
     </message>
     <message>
-        <location filename="../gui/traywidget.cpp" line="1194"/>
+        <location filename="../gui/traywidget.cpp" line="1195"/>
         <source>Stop Syncthing instance launched via tray icon</source>
         <translation>Zastavit instanci Syncthing spuštěnou prostřednictvím ikony v oznamovací oblasti</translation>
     </message>
     <message>
-        <location filename="../gui/traywidget.cpp" line="1198"/>
+        <location filename="../gui/traywidget.cpp" line="1199"/>
         <source>Start Syncthing with the built-in launcher configured in the settings</source>
         <translation>Spustit Syncthing s vestavěným spouštěčem nastaveným v nastaveních</translation>
     </message>

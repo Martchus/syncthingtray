@@ -621,8 +621,8 @@
     </message>
     <message>
         <location filename="../gui/traywidget.ui" line="72"/>
-        <location filename="../gui/traywidget.cpp" line="1197"/>
-        <location filename="../gui/traywidget.cpp" line="1253"/>
+        <location filename="../gui/traywidget.cpp" line="1198"/>
+        <location filename="../gui/traywidget.cpp" line="1254"/>
         <source>Start</source>
         <translation>启动</translation>
     </message>
@@ -809,7 +809,7 @@ For &lt;i&gt;all&lt;/i&gt; notifications, check out the log</source>
         <translation>Syncthing 正在运行，点击以暂停所有设备、发现与中继</translation>
     </message>
     <message>
-        <location filename="../gui/traywidget.cpp" line="1501"/>
+        <location filename="../gui/traywidget.cpp" line="1502"/>
         <source>Failed to initialize graphics backend for the modern UI. You can try to select a different graphics backend in the appearance settings or switch back to the traditional UI.</source>
         <translation>无法初始化现代界面的图形后端。您可以尝试在外观设置中选择不同的图形后端，或切换回传统界面。</translation>
     </message>
@@ -832,58 +832,58 @@ For &lt;i&gt;all&lt;/i&gt; notifications, check out the log</source>
         <translation>指定的连接配置 &lt;em&gt;%1&lt;/em&gt; 没有定义，因此被忽略。</translation>
     </message>
     <message>
-        <location filename="../gui/traywidget.cpp" line="1503"/>
+        <location filename="../gui/traywidget.cpp" line="1504"/>
         <source>Appearance settings</source>
         <translation>外观设置</translation>
     </message>
     <message>
-        <location filename="../gui/traywidget.cpp" line="1505"/>
+        <location filename="../gui/traywidget.cpp" line="1506"/>
         <source>Restart with traditional UI</source>
         <translation>使用传统 UI 重启</translation>
     </message>
     <message>
-        <location filename="../gui/traywidget.cpp" line="947"/>
-        <source>The folder &lt;i&gt;%1&lt;/i&gt; does not exist on the local machine.</source>
-        <translation>本地设备上不存在目录 &lt;i&gt;%1&lt;/i&gt;。</translation>
+        <location filename="../gui/traywidget.cpp" line="948"/>
+        <source>The folder &quot;%1&quot; does not exist on the local machine.</source>
+        <translation>本地设备上不存在目录 &quot;%1&quot;。</translation>
     </message>
     <message>
-        <location filename="../gui/traywidget.cpp" line="958"/>
-        <source>The containing folder &lt;i&gt;%1&lt;/i&gt; does not exist on the local machine.</source>
-        <translation>本地设备上不存在包含目录 &lt;i&gt;%1&lt;/i&gt;。</translation>
+        <location filename="../gui/traywidget.cpp" line="959"/>
+        <source>The containing folder &quot;%1&quot; does not exist on the local machine.</source>
+        <translation>本地设备上不存在包含目录 &quot;%1&quot;。</translation>
     </message>
     <message>
-        <location filename="../gui/traywidget.cpp" line="1027"/>
+        <location filename="../gui/traywidget.cpp" line="1028"/>
         <source>Open item</source>
         <translation>打开项目</translation>
     </message>
     <message>
-        <location filename="../gui/traywidget.cpp" line="1033"/>
+        <location filename="../gui/traywidget.cpp" line="1034"/>
         <source>Copy path</source>
         <translation>复制路径</translation>
     </message>
     <message>
-        <location filename="../gui/traywidget.cpp" line="1037"/>
+        <location filename="../gui/traywidget.cpp" line="1038"/>
         <source>Copy device ID</source>
         <translation>复制设备 ID</translation>
     </message>
     <message>
-        <location filename="../gui/traywidget.cpp" line="1040"/>
+        <location filename="../gui/traywidget.cpp" line="1041"/>
         <source>Copy folder ID</source>
         <translation>复制文件夹 ID</translation>
     </message>
     <message>
-        <location filename="../gui/traywidget.cpp" line="1193"/>
-        <location filename="../gui/traywidget.cpp" line="1247"/>
+        <location filename="../gui/traywidget.cpp" line="1194"/>
+        <location filename="../gui/traywidget.cpp" line="1248"/>
         <source>Stop</source>
         <translation>停止</translation>
     </message>
     <message>
-        <location filename="../gui/traywidget.cpp" line="1194"/>
+        <location filename="../gui/traywidget.cpp" line="1195"/>
         <source>Stop Syncthing instance launched via tray icon</source>
         <translation>停止通过托盘图标启动 Syncthing 实例</translation>
     </message>
     <message>
-        <location filename="../gui/traywidget.cpp" line="1198"/>
+        <location filename="../gui/traywidget.cpp" line="1199"/>
         <source>Start Syncthing with the built-in launcher configured in the settings</source>
         <translation>使用设置中配置的内置启动器启动 Syncthing</translation>
     </message>
