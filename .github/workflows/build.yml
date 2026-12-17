@@ -197,7 +197,7 @@ jobs:
               --assume-installed android-sdk-platform-tools=1.0
             )
           fi
-          pacman -S "${pacman_args[@]}" base-devel cmake curl git go ninja perl-yaml python unzip zip xz $REQUIRED_PACKAGES
+          pacman -S "${pacman_args[@]}" base-devel cmake curl git go ninja python unzip zip xz $REQUIRED_PACKAGES
           for tool in cmake git ninja go zip xz sha256sum tar; do
             command -v "$tool" >/dev/null || {
               echo "Required tool is missing: $tool" >&2

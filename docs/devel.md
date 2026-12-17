@@ -22,7 +22,7 @@ GitHub-hosted Ubuntu runner using the rolling Arch Linux `base-devel` container 
 triggered the workflow, clones the latest default-branch revisions of its build dependencies, and uses the latest
 `libsyncthing-latest` Syncthing branch. It installs the packages listed in its build matrix, including the
 corresponding ownstuff cross-compilation packages, in that isolated job environment.
-All jobs install Go for building the bundled Syncthing library and Perl YAML support for icon generation. Android
+All jobs install Go for building the bundled Syncthing library. Android
 jobs install Google's command-line tools and use `sdkmanager` to install the current NDK, build tools, platform
 tools, and newest stable Android platform available. CI sets `SYNCTHINGTRAY_ANDROID_TARGET_SDK_VERSION` to the
 installed platform version; see the
