@@ -315,13 +315,17 @@ jobs:
             -DNO_FILE_ITEM_ACTION_PLUGIN:BOOL=ON
             -DNO_LIBSYNCTHING:BOOL=OFF
             -DNO_PLASMOID:BOOL=ON
-            -DUSE_BOOST_PROCESS:BOOL=ON
             -DUSE_LIBSYNCTHING:BOOL=ON
             -DWEBVIEW_PROVIDER:STRING=none
             -DJS_PROVIDER:STRING=qml
             -DFORK_AWESOME_FONT_FILE:FILEPATH="$font"
             -DFORK_AWESOME_ICON_DEFINITIONS:FILEPATH="$icon_definitions"
           )
+          if [[ "$BUILD_KIND" != android ]]; then
+            common_options+=(-DUSE_BOOST_PROCESS:BOOL=ON)
+          else
+            common_options+=(-DUSE_BOOST_PROCESS:BOOL=OFF)
+          fi
           if [[ "$BUILD_PRODUCT" == syncthingctl ]]; then
             common_options+=(
               -DNO_MODEL:BOOL=ON
