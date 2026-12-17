@@ -180,7 +180,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          printf '\n[ownstuff]\nSigLevel = Optional TrustAll\nServer = https://martchus.dyn.f3l.de/repo/arch/$repo/os/$arch\n' >> /etc/pacman.conf
+          printf '\n[ownstuff]\nSigLevel = Optional TrustAll\nServer = https://ftp.f3l.de/~martchus/$repo/os/$arch\n' >> /etc/pacman.conf
           pacman -Syu --noconfirm --needed
           pacman_args=(--noconfirm --needed)
           if [[ "$BUILD_KIND" == android ]]; then
