@@ -22,7 +22,10 @@ Arch Linux container images built by the
 [container image workflow](../.github/workflows/build-container.yml) and currently published to
 `ghcr.io/soredake/syncthingtray-ci`. Each image is built from the corresponding Arch Linux PKGBUILD from
 [Martchus/PKGBUILDs](https://github.com/Martchus/PKGBUILDs); the dependency helper sources the PKGBUILD's `depends`
-and `makedepends` arrays instead of duplicating the package list in the build workflow.
+and `makedepends` arrays instead of duplicating the package list in the build workflow. The PKGBUILDs revision is
+pinned in the container workflow for reproducible images. Images are rebuilt when the container inputs change rather
+than on every source push; they can also be rebuilt manually, on a weekly schedule, or through the
+`pkgbuilds-updated` repository dispatch event when the upstream PKGBUILDs revision changes.
 It builds the revision that triggered the workflow, clones the latest default-branch revisions of its build
 dependencies, and uses the latest `libsyncthing-latest` Syncthing branch. All jobs install Go for building the bundled
 Syncthing library. Android jobs install Google's command-line tools and use `sdkmanager` to install the current NDK,

@@ -3,10 +3,18 @@ name: Build CI container images
 on:
   workflow_call:
   workflow_dispatch:
+  repository_dispatch:
+    types:
+      - pkgbuilds-updated
+  schedule:
+    - cron: '0 3 * * 1'
 
 permissions:
   contents: read
   packages: write
+
+env:
+  PKGBUILDS_REF: e9749d38b520aee0ab0c75f191cfdc8ef86b7f7d
 
 jobs:
   build:
@@ -67,6 +75,7 @@ jobs:
           tags: ghcr.io/soredake/syncthingtray-ci:${{ matrix.variant }}
           build-args: |
             PKGBUILD_PATH=${{ matrix.pkgbuild }}
+            PKGBUILDS_REF=${{ github.event.client_payload.ref || env.PKGBUILDS_REF }}
             ASSUME_INSTALLED=${{ matrix.assume_installed }}
             EXTRA_PACKAGES=${{ matrix.extra_packages }}
           cache-from: type=gha
