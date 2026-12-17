@@ -11,7 +11,9 @@ COPY .github/ci/install-pkgbuild-dependencies.sh /usr/local/bin/install-pkgbuild
 RUN chmod +x /usr/local/bin/install-pkgbuild-dependencies.sh \
  && printf '\n[ownstuff]\nSigLevel = Optional TrustAll\nServer = https://ftp.f3l.de/~martchus/$repo/os/$arch\n' >> /etc/pacman.conf \
  && pacman -Syu --noconfirm --needed git \
- && git clone --depth 1 --branch "$PKGBUILDS_REF" "$PKGBUILDS_REPOSITORY" /tmp/PKGBUILDs \
+ && git clone --filter=blob:none --no-checkout "$PKGBUILDS_REPOSITORY" /tmp/PKGBUILDs \
+ && git -C /tmp/PKGBUILDs fetch --depth 1 origin "$PKGBUILDS_REF" \
+ && git -C /tmp/PKGBUILDs checkout --detach FETCH_HEAD \
  && pkgbuild= \
  && if [ -n "$PKGBUILD_PATH" ]; then pkgbuild="/tmp/PKGBUILDs/$PKGBUILD_PATH"; fi \
  && EXTRA_PACKAGES="$EXTRA_PACKAGES" /usr/local/bin/install-pkgbuild-dependencies.sh \
