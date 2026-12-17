@@ -24,9 +24,10 @@ triggered the workflow, clones the latest default-branch revisions of its build 
 corresponding ownstuff cross-compilation packages, in that isolated job environment.
 All jobs install Go for building the bundled Syncthing library and Perl YAML support for icon generation. Android
 jobs install Google's command-line tools and use `sdkmanager` to install the current NDK, build tools, platform
-tools, and newest stable Android platform available. The Android target SDK is configurable with
-`SYNCTHINGTRAY_ANDROID_TARGET_SDK_VERSION` (default 37); CI sets it to the installed platform version. The
-Android cross-compilation packages declare SDK dependencies which are not available in the Arch repositories;
+tools, and newest stable Android platform available. CI sets `SYNCTHINGTRAY_ANDROID_TARGET_SDK_VERSION` to the
+installed platform version; see the
+[c++utilities build notes](https://github.com/Martchus/cpp-utilities#further-details) for Android-specific details.
+The Android cross-compilation packages declare SDK dependencies which are not available in the Arch repositories;
 CI satisfies those package metadata dependencies while installing the actual SDK components with `sdkmanager`.
 The generated APK artifacts are signed with Qt's default debug key, not a production release key.
 The uploaded archives match the filenames and flat file layout of the official release archives: Linux
