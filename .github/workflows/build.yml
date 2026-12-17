@@ -85,7 +85,7 @@ jobs:
             android_arch: aarch64
             archive_arch: aarch64
             packages: >-
-              android-cmake android-environment jdk17-openjdk
+              android-cmake android-environment
               ant
               android-aarch64-qt6-base android-aarch64-qt6-declarative
               android-aarch64-qt6-shadertools android-aarch64-qt6-svg
@@ -97,7 +97,7 @@ jobs:
             android_arch: x86-64
             archive_arch: x86_64
             packages: >-
-              android-cmake android-environment jdk17-openjdk
+              android-cmake android-environment
               ant
               android-x86-64-qt6-base android-x86-64-qt6-declarative
               android-x86-64-qt6-shadertools android-x86-64-qt6-svg
@@ -201,7 +201,6 @@ jobs:
             }
           done
           if [[ "$BUILD_KIND" == android ]]; then
-            pacman -Q jdk17-openjdk >/dev/null
             test -x /usr/bin/android-env
           fi
           if [[ "$BUILD_KIND" == mingw-clang ]]; then
@@ -228,7 +227,6 @@ jobs:
         run: |
           set -euo pipefail
           sdk_root=/opt/android-sdk
-          export PATH="/usr/lib/jvm/java-17-openjdk/bin:$PATH"
           metadata_url=https://dl.google.com/android/repository/repository2-1.xml
           python - "$metadata_url" > "$RUNNER_TEMP/android-sdk-metadata" <<'PY'
           import re
@@ -496,7 +494,6 @@ jobs:
               )
               ;;
             android)
-              export PATH="/usr/lib/jvm/java-17-openjdk/bin:$PATH"
               set +u
               source /usr/bin/android-env "$ANDROID_ARCH"
               set -u
