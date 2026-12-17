@@ -505,6 +505,28 @@ jobs:
               export ANDROID_HOME=/opt/android-sdk
               export ANDROID_SDK_ROOT="$ANDROID_HOME"
               export ANDROID_NDK_HOME="$ANDROID_HOME/ndk/$ANDROID_NDK_VERSION"
+              keytool_bin="$(command -v keytool || true)"
+              if [[ -z "$keytool_bin" ]]; then
+                keytool_bin="$(find /usr/lib/jvm -type f -name keytool -print -quit)"
+              fi
+              if [[ -z "$keytool_bin" ]]; then
+                echo "keytool is required to sign the Android APK" >&2
+                exit 1
+              fi
+              keystore_path="$BUILD_DIR/android-debug.keystore"
+              mkdir -p "$BUILD_DIR"
+              if [[ ! -f "$keystore_path" ]]; then
+                "$keytool_bin" -genkeypair -noprompt \
+                  -keystore "$keystore_path" \
+                  -alias androiddebugkey \
+                  -storepass android -keypass android \
+                  -keyalg RSA -keysize 2048 -validity 10000 \
+                  -dname "CN=Android Debug,O=Android,C=US"
+              fi
+              export QT_ANDROID_KEYSTORE_PATH="$keystore_path"
+              export QT_ANDROID_KEYSTORE_ALIAS=androiddebugkey
+              export QT_ANDROID_KEYSTORE_STORE_PASS=android
+              export QT_ANDROID_KEYSTORE_KEY_PASS=android
               cmake --preset arch-android \
                 "${common_options[@]}" \
                 -DSYNCTHINGTRAY_ANDROID_TARGET_SDK_VERSION="$ANDROID_TARGET_SDK_VERSION" \

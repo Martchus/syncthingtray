@@ -29,7 +29,7 @@ installed platform version; see the
 [c++utilities build notes](https://github.com/Martchus/cpp-utilities#further-details) for Android-specific details.
 The Android cross-compilation packages declare SDK dependencies which are not available in the Arch repositories;
 CI satisfies those package metadata dependencies while installing the actual SDK components with `sdkmanager`.
-The generated APK artifacts are signed with Qt's default debug key, not a production release key.
+The generated APK artifacts are signed with a CI-generated debug keystore (the same debug credentials as Android's standard debug key), not a production release key.
 The uploaded archives match the filenames and flat file layout of the official release archives: Linux
 x86_64 tarballs (`syncthingtray-<version>-x86_64-pc-linux-gnu.tar.xz` and
 `syncthingctl-<version>-x86_64-pc-linux-gnu.tar.xz`), Windows ZIPs
