@@ -263,6 +263,7 @@ jobs:
               package.get("path").split(";", 1)[1]
               for package in packages
               if re.fullmatch(r"ndk;\d+(?:\.\d+)+", package.get("path", ""))
+              and any(channel.get("ref") == "channel-0" for channel in children(package, "channelRef"))
           ]
           build_tool_versions = [
               package.get("path").split(";", 1)[1]
