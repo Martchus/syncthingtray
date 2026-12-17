@@ -515,15 +515,10 @@ jobs:
                 exit 1
               fi
               cp "$apk" "$bundle_dir/syncthingtray.apk"
-              : > "$bundle_dir/syncthingtray.apk.stsigtool.sig"
-              : > "$bundle_dir/syncthingtray.apk.openssl.sig"
               archive_name="${BUILD_PRODUCT}-${version}-${ARCHIVE_ARCH}-linux-android28.apk.zip"
               (
                 cd "$bundle_dir"
-                zip -qr "$artifacts_dir/$archive_name" \
-                  syncthingtray.apk \
-                  syncthingtray.apk.stsigtool.sig \
-                  syncthingtray.apk.openssl.sig
+                zip -qr "$artifacts_dir/$archive_name" syncthingtray.apk
               )
               ;;
             *)

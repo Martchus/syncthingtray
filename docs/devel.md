@@ -37,9 +37,10 @@ x86_64 tarballs (`syncthingtray-<version>-x86_64-pc-linux-gnu.tar.xz` and
 and Android ZIPs (`syncthingtray-<version>-<arch>-linux-android28.apk.zip`). Linux targets are built as
 static binaries using the `static-compat` packages, and Windows targets use the static MinGW presets so
 the archives contain standalone executables rather than runtime DLLs. Windows tray archives include the
-CLI wrapper (`<binary>-cli.exe`) and the bundled third-party license notices; all binaries are accompanied
-by `.stsigtool.sig` and `.openssl.sig` files. Because CI does not have the release signing keys, those
-signature files are empty placeholders. Each job also uploads a `SHA256SUMS` file next to the archive.
+CLI wrapper (`<binary>-cli.exe`) and the bundled third-party license notices. Linux and Windows binaries are
+accompanied by `.stsigtool.sig` and `.openssl.sig` files, which are empty placeholders because CI does not have
+the release signing keys. Android archives contain only the signed APK; no additional signature files are added.
+Each job also uploads a `SHA256SUMS` file next to the archive.
 Tray bundles omit `syncthingctl`; it is included only in the separate CLI bundles.
 
 The job token is limited to read-only repository contents; completed builds and checksums are uploaded as workflow
