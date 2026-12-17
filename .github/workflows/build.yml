@@ -60,6 +60,7 @@ jobs:
             packages: >-
               mingw-w64-cmake mingw-w64-cmake-static mingw-w64-gcc
               mingw-w64-openssl mingw-w64-sqlite
+              mingw-w64-vulkan-headers
               mingw-w64-qt6-base-static mingw-w64-qt6-declarative-static
               mingw-w64-qt6-svg-static mingw-w64-qt6-translations
               mingw-w64-qt6-tools qt6-base qt6-declarative qt6-shadertools qt6-tools
@@ -73,6 +74,7 @@ jobs:
               mingw-w64-clang-aarch64-cmake mingw-w64-clang-aarch64-cmake-static
               mingw-w64-clang-aarch64-openssl mingw-w64-clang-aarch64-sqlite
               mingw-w64-clang-aarch64-boost
+              mingw-w64-clang-aarch64-vulkan-headers
               mingw-w64-clang-aarch64-qt6-base-static
               mingw-w64-clang-aarch64-qt6-declarative-static
               mingw-w64-clang-aarch64-qt6-svg-static
@@ -145,6 +147,7 @@ jobs:
             packages: >-
               mingw-w64-cmake mingw-w64-cmake-static mingw-w64-gcc
               mingw-w64-openssl mingw-w64-sqlite
+              mingw-w64-vulkan-headers
               mingw-w64-qt6-base-static mingw-w64-qt6-declarative-static
               mingw-w64-qt6-svg-static mingw-w64-qt6-translations
               mingw-w64-qt6-tools qt6-base qt6-declarative qt6-shadertools qt6-tools
@@ -158,6 +161,7 @@ jobs:
               mingw-w64-clang-aarch64-cmake mingw-w64-clang-aarch64-cmake-static
               mingw-w64-clang-aarch64-openssl mingw-w64-clang-aarch64-sqlite
               mingw-w64-clang-aarch64-boost
+              mingw-w64-clang-aarch64-vulkan-headers
               mingw-w64-clang-aarch64-qt6-base-static
               mingw-w64-clang-aarch64-qt6-declarative-static
               mingw-w64-clang-aarch64-qt6-svg-static
@@ -186,8 +190,8 @@ jobs:
           if [[ "$BUILD_KIND" == android ]]; then
             # Android SDK/NDK packages are installed with sdkmanager later; these satisfy Qt's Arch package dependencies.
             pacman_args+=(
+              --assume-installed android-platform=1.0
               --assume-installed android-ndk=1.0
-              --assume-installed android-platform-37.0=1.0
               --assume-installed android-sdk=1.0
               --assume-installed android-sdk-build-tools=1.0
               --assume-installed android-sdk-platform-tools=1.0
@@ -407,7 +411,7 @@ jobs:
               export PATH="$tool_bin:$PATH"
               static-compat-cmake -S "$cmake_source" -B "$BUILD_DIR/native" -G Ninja \
                 -DCMAKE_BUILD_TYPE:STRING=Release \
-                -DCMAKE_SKIP_INSTALL_RPATH:ON \
+                -DCMAKE_SKIP_INSTALL_RPATH:BOOL=ON \
                 -DQT_PACKAGE_PREFIX:STRING=Qt6 \
                 -DBoost_USE_STATIC_RUNTIME:BOOL=ON \
                 -DGLIB2_USE_PKG_CONFIG:BOOL=ON \
