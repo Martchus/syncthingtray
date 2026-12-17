@@ -226,7 +226,7 @@ jobs:
           print(max(ndk_versions, key=lambda version: tuple(map(int, version.split(".")))))
           print(max(build_tool_versions, key=lambda version: tuple(map(int, version.split(".")))))
           print(max(platform_versions))
-PY
+           PY
           mapfile -t sdk_metadata < "$RUNNER_TEMP/android-sdk-metadata"
           tools_url="${sdk_metadata[0]}"
           tools_sha1="${sdk_metadata[1]}"
