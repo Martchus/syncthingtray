@@ -1,0 +1,20 @@
+FROM archlinux:base-devel
+
+ARG PKGBUILDS_REPOSITORY=https://github.com/Martchus/PKGBUILDs.git
+ARG PKGBUILDS_REF=master
+ARG PKGBUILD_PATH=
+ARG ASSUME_INSTALLED=
+ARG EXTRA_PACKAGES=
+
+COPY .github/ci/install-pkgbuild-dependencies.sh /usr/local/bin/install-pkgbuild-dependencies.sh
+
+RUN chmod +x /usr/local/bin/install-pkgbuild-dependencies.sh \
+ && printf '\n[ownstuff]\nSigLevel = Optional TrustAll\nServer = https://ftp.f3l.de/~martchus/$repo/os/$arch\n' >> /etc/pacman.conf \
+ && pacman -Syu --noconfirm --needed git \
+ && git clone --depth 1 --branch "$PKGBUILDS_REF" "$PKGBUILDS_REPOSITORY" /tmp/PKGBUILDs \
+ && pkgbuild= \
+ && if [ -n "$PKGBUILD_PATH" ]; then pkgbuild="/tmp/PKGBUILDs/$PKGBUILD_PATH"; fi \
+ && EXTRA_PACKAGES="$EXTRA_PACKAGES" /usr/local/bin/install-pkgbuild-dependencies.sh \
+        "$pkgbuild" $ASSUME_INSTALLED \
+ && pacman -Scc --noconfirm \
+ && rm -rf /tmp/PKGBUILDs /var/cache/pacman/pkg/* /usr/share/man/*

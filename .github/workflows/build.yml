@@ -6,12 +6,23 @@ on:
 
 permissions:
   contents: read
+  packages: read
 
 jobs:
+  images:
+    uses: ./.github/workflows/build-container.yml
+    permissions:
+      contents: read
+      packages: write
+
   build:
+    needs: images
     runs-on: ubuntu-latest
     container:
-      image: archlinux:base-devel
+      image: ghcr.io/soredake/syncthingtray-ci:${{ matrix.container }}
+      credentials:
+        username: ${{ github.actor }}
+        password: ${{ secrets.GITHUB_TOKEN }}
     timeout-minutes: 240
     strategy:
       fail-fast: false
@@ -22,152 +33,72 @@ jobs:
             product: syncthingtray
             kind: linux
             archive_arch: x86_64-pc-linux-gnu
-            packages: >-
-              static-compat-cmake static-compat-environment
-              static-compat-boost static-compat-openssl
-              static-compat-qt6-base static-compat-qt6-declarative
-              static-compat-qt6-shadertools static-compat-qt6-svg
-              static-compat-qt6-tools static-compat-qt6-translations
-              static-compat-qt6-wayland static-compat-vulkan-headers
-              breeze-icons clang extra-cmake-modules
+            container: linux-static
           - target: windows-i686-qt5
             product: syncthingtray
             kind: mingw
             preset: arch-i686-w64-mingw32-static
             archive_arch: i686-w64-mingw32
-            packages: >-
-              mingw-w64-cmake mingw-w64-cmake-static mingw-w64-gcc
-              mingw-w64-openssl mingw-w64-sqlite
-              mingw-w64-qt5-base-static mingw-w64-qt5-declarative-static
-              mingw-w64-qt5-svg-static mingw-w64-qt5-translations
-              mingw-w64-qt5-tools qt5-base qt5-tools
+            container: windows-qt5
           - target: windows-x86_64-qt5
             product: syncthingtray
             kind: mingw
             preset: arch-x86_64-w64-mingw32-static
             archive_arch: x86_64-w64-mingw32
-            packages: >-
-              mingw-w64-cmake mingw-w64-cmake-static mingw-w64-gcc
-              mingw-w64-openssl mingw-w64-sqlite
-              mingw-w64-qt5-base-static mingw-w64-qt5-declarative-static
-              mingw-w64-qt5-svg-static mingw-w64-qt5-translations
-              mingw-w64-qt5-tools qt5-base qt5-tools
+            container: windows-qt5
           - target: windows-x86_64-qt6
             product: syncthingtray
             kind: mingw
             preset: arch-x86_64-w64-mingw32-static-qt6
             archive_arch: x86_64-w64-mingw32
-            packages: >-
-              mingw-w64-cmake mingw-w64-cmake-static mingw-w64-gcc
-              mingw-w64-openssl mingw-w64-sqlite
-              mingw-w64-vulkan-headers
-              mingw-w64-qt6-base-static mingw-w64-qt6-declarative-static
-              mingw-w64-qt6-svg-static mingw-w64-qt6-translations
-              mingw-w64-qt6-tools qt6-base qt6-declarative qt6-shadertools qt6-tools
+            container: windows-qt6
           - target: windows-aarch64-qt6
             product: syncthingtray
             kind: mingw-clang
             preset: arch-mingw-w64-clang-static
             archive_arch: aarch64-w64-mingw32
-            packages: >-
-              mingw-w64-clang-environment
-              mingw-w64-clang-aarch64-cmake mingw-w64-clang-aarch64-cmake-static
-              mingw-w64-clang-aarch64-openssl mingw-w64-clang-aarch64-sqlite
-              mingw-w64-clang-aarch64-boost
-              mingw-w64-clang-aarch64-vulkan-headers
-              mingw-w64-clang-aarch64-qt6-base-static
-              mingw-w64-clang-aarch64-qt6-declarative-static
-              mingw-w64-clang-aarch64-qt6-svg-static
-              mingw-w64-clang-aarch64-qt6-translations
-              mingw-w64-clang-aarch64-qt6-tools
-              qt6-base qt6-declarative qt6-shadertools qt6-tools
+            container: windows-aarch64-qt6
           - target: android-aarch64
             product: syncthingtray
             kind: android
             android_arch: aarch64
             archive_arch: aarch64
-            packages: >-
-              android-cmake android-environment
-              ant
-              android-aarch64-qt6-base android-aarch64-qt6-declarative
-              android-aarch64-qt6-shadertools android-aarch64-qt6-svg
-              android-aarch64-qt6-tools android-aarch64-qt6-translations
-              qt6-base qt6-declarative qt6-shadertools qt6-tools
+            container: android-aarch64
           - target: android-x86_64
             product: syncthingtray
             kind: android
             android_arch: x86-64
             archive_arch: x86_64
-            packages: >-
-              android-cmake android-environment
-              ant
-              android-x86-64-qt6-base android-x86-64-qt6-declarative
-              android-x86-64-qt6-shadertools android-x86-64-qt6-svg
-              android-x86-64-qt6-tools android-x86-64-qt6-translations
-              qt6-base qt6-declarative qt6-shadertools qt6-tools
+            container: android-x86-64
           - target: linux-x86_64
             product: syncthingctl
             kind: linux
             archive_arch: x86_64-pc-linux-gnu
-            packages: >-
-              static-compat-cmake static-compat-environment
-              static-compat-boost static-compat-openssl
-              static-compat-qt6-base static-compat-qt6-declarative
-              static-compat-qt6-shadertools static-compat-qt6-svg
-              static-compat-qt6-tools static-compat-qt6-translations
-              static-compat-qt6-wayland static-compat-vulkan-headers
-              breeze-icons clang extra-cmake-modules
+            container: linux-static
           - target: windows-i686-qt5
             product: syncthingctl
             kind: mingw
             preset: arch-i686-w64-mingw32-static
             archive_arch: i686-w64-mingw32
-            packages: >-
-              mingw-w64-cmake mingw-w64-cmake-static mingw-w64-gcc
-              mingw-w64-openssl mingw-w64-sqlite
-              mingw-w64-qt5-base-static mingw-w64-qt5-declarative-static
-              mingw-w64-qt5-svg-static mingw-w64-qt5-translations
-              mingw-w64-qt5-tools qt5-base qt5-tools
+            container: windows-qt5
           - target: windows-x86_64-qt5
             product: syncthingctl
             kind: mingw
             preset: arch-x86_64-w64-mingw32-static
             archive_arch: x86_64-w64-mingw32
-            packages: >-
-              mingw-w64-cmake mingw-w64-cmake-static mingw-w64-gcc
-              mingw-w64-openssl mingw-w64-sqlite
-              mingw-w64-qt5-base-static mingw-w64-qt5-declarative-static
-              mingw-w64-qt5-svg-static mingw-w64-qt5-translations
-              mingw-w64-qt5-tools qt5-base qt5-tools
+            container: windows-qt5
           - target: windows-x86_64-qt6
             product: syncthingctl
             kind: mingw
             preset: arch-x86_64-w64-mingw32-static-qt6
             archive_arch: x86_64-w64-mingw32
-            packages: >-
-              mingw-w64-cmake mingw-w64-cmake-static mingw-w64-gcc
-              mingw-w64-openssl mingw-w64-sqlite
-              mingw-w64-vulkan-headers
-              mingw-w64-qt6-base-static mingw-w64-qt6-declarative-static
-              mingw-w64-qt6-svg-static mingw-w64-qt6-translations
-              mingw-w64-qt6-tools qt6-base qt6-declarative qt6-shadertools qt6-tools
+            container: windows-qt6
           - target: windows-aarch64-qt6
             product: syncthingctl
             kind: mingw-clang
             preset: arch-mingw-w64-clang-static
             archive_arch: aarch64-w64-mingw32
-            packages: >-
-              mingw-w64-clang-environment
-              mingw-w64-clang-aarch64-cmake mingw-w64-clang-aarch64-cmake-static
-              mingw-w64-clang-aarch64-openssl mingw-w64-clang-aarch64-sqlite
-              mingw-w64-clang-aarch64-boost
-              mingw-w64-clang-aarch64-vulkan-headers
-              mingw-w64-clang-aarch64-qt6-base-static
-              mingw-w64-clang-aarch64-qt6-declarative-static
-              mingw-w64-clang-aarch64-qt6-svg-static
-              mingw-w64-clang-aarch64-qt6-translations
-              mingw-w64-clang-aarch64-qt6-tools
-              qt6-base qt6-declarative qt6-shadertools qt6-tools
+            container: windows-aarch64-qt6
 
     env:
       BUILD_DIR: ${{ github.workspace }}/build
@@ -177,40 +108,8 @@ jobs:
       BUILD_PRESET: ${{ matrix.preset }}
       ARCHIVE_ARCH: ${{ matrix.archive_arch }}
       ANDROID_ARCH: ${{ matrix.android_arch }}
-      REQUIRED_PACKAGES: ${{ matrix.packages }}
 
     steps:
-      - name: Install build dependencies
-        shell: bash
-        run: |
-          set -euo pipefail
-          printf '\n[ownstuff]\nSigLevel = Optional TrustAll\nServer = https://ftp.f3l.de/~martchus/$repo/os/$arch\n' >> /etc/pacman.conf
-          pacman -Syu --noconfirm --needed
-          pacman_args=(--noconfirm --needed)
-          if [[ "$BUILD_KIND" == android ]]; then
-            # Android SDK/NDK packages are installed with sdkmanager later; these satisfy Qt's Arch package dependencies.
-            pacman_args+=(
-              --assume-installed android-platform=1.0
-              --assume-installed android-ndk=1.0
-              --assume-installed android-sdk=1.0
-              --assume-installed android-sdk-build-tools=1.0
-              --assume-installed android-sdk-platform-tools=1.0
-            )
-          fi
-          pacman -S "${pacman_args[@]}" base-devel cmake curl git go ninja python unzip zip xz $REQUIRED_PACKAGES
-          for tool in cmake git ninja go zip xz sha256sum tar; do
-            command -v "$tool" >/dev/null || {
-              echo "Required tool is missing: $tool" >&2
-              exit 1
-            }
-          done
-          if [[ "$BUILD_KIND" == android ]]; then
-            test -x /usr/bin/android-env
-          fi
-          if [[ "$BUILD_KIND" == mingw-clang ]]; then
-            test -x /usr/bin/mingw-clang-env
-          fi
-
       - name: Clean workspace
         shell: bash
         run: |

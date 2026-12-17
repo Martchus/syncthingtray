@@ -17,18 +17,22 @@ can be passed to CMake to influence the build.
 ### Continuous integration builds
 The [GitHub Actions workflow](../.github/workflows/build.yml) builds the Linux x86_64, Windows i686/x86_64/aarch64
 (Qt 5 and Qt 6 where applicable), and Android x86_64/aarch64 targets on pushes. It also builds the CLI for Linux
-x86_64 and Windows i686/x86_64/aarch64. The workflow uses Arch Linux cross-compilation presets and runs on a
-GitHub-hosted Ubuntu runner using the rolling Arch Linux `base-devel` container image. It builds the revision that
-triggered the workflow, clones the latest default-branch revisions of its build dependencies, and uses the latest
-`libsyncthing-latest` Syncthing branch. It installs the packages listed in its build matrix, including the
-corresponding ownstuff cross-compilation packages, in that isolated job environment.
-All jobs install Go for building the bundled Syncthing library. Android
-jobs install Google's command-line tools and use `sdkmanager` to install the current NDK, build tools, platform
-tools, and newest stable Android platform available. CI sets `SYNCTHINGTRAY_ANDROID_TARGET_SDK_VERSION` to the
-installed platform version; see the
+x86_64 and Windows i686/x86_64/aarch64. The workflow uses Arch Linux cross-compilation presets and runs in dedicated
+Arch Linux container images built by the
+[container image workflow](../.github/workflows/build-container.yml) and currently published to
+`ghcr.io/soredake/syncthingtray-ci`. Each image is built from the corresponding Arch Linux PKGBUILD from
+[Martchus/PKGBUILDs](https://github.com/Martchus/PKGBUILDs); the dependency helper sources the PKGBUILD's `depends`
+and `makedepends` arrays instead of duplicating the package list in the build workflow.
+It builds the revision that triggered the workflow, clones the latest default-branch revisions of its build
+dependencies, and uses the latest `libsyncthing-latest` Syncthing branch. All jobs install Go for building the bundled
+Syncthing library. Android jobs install Google's command-line tools and use `sdkmanager` to install the current NDK,
+build tools, platform tools, and newest stable Android platform available. Android SDK/NDK components are not included
+in the container images because Google's SDK terms restrict redistribution. CI sets
+`SYNCTHINGTRAY_ANDROID_TARGET_SDK_VERSION` to the installed platform version; see the
 [c++utilities build notes](https://github.com/Martchus/cpp-utilities#further-details) for Android-specific details.
 The Android cross-compilation packages declare SDK dependencies which are not available in the Arch repositories;
-CI satisfies those package metadata dependencies while installing the actual SDK components with `sdkmanager`.
+the container image build satisfies those package metadata dependencies while installing the actual SDK components
+with `sdkmanager` in the job.
 The generated APK artifacts are signed with a CI-generated debug keystore (the same debug credentials as Android's standard debug key), not a production release key.
 The uploaded archives match the filenames and flat file layout of the official release archives: Linux
 x86_64 tarballs (`syncthingtray-<version>-x86_64-pc-linux-gnu.tar.xz` and
