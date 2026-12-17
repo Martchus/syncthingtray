@@ -108,7 +108,7 @@ The launcher uses these libraries by default to handle sub processes correctly (
 When using Boost.Process, the executable directory will also be appended to the search paths used when looking
 up the location of relative program paths.
 
-Add `-DUSE_BOOST_PROCESS:BOOL:OFF` to the CMake arguments to get rid of the dependency to Boost libraries.
+Add `-DUSE_BOOST_PROCESS:BOOL=OFF` to the CMake arguments to disable Boost.Process and remove the dependency on Boost libraries.
 This disables handling sub processes and considering the executable directory. The built-in launcher will still
 generally work as `QProcess` (from Qt Core) is used instead.
 
