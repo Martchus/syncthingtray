@@ -27,8 +27,10 @@ jobs:
             pkgbuild: syncthingtray/static-compat/PKGBUILD
           - variant: windows-qt5
             pkgbuild: syncthingtray/mingw-w64/PKGBUILD
+            extra_packages: mingw-w64-cmake-static
           - variant: windows-qt6
             pkgbuild: syncthingtray/mingw-w64-qt6/PKGBUILD
+            extra_packages: mingw-w64-cmake-static
           - variant: windows-aarch64-qt6
             # There is no syncthingtray PKGBUILD for the mingw-w64-clang aarch64 target.
             extra_packages: >-
