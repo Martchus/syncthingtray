@@ -15,43 +15,28 @@ To avoid building c++utilities/qtutilities/qtforkawesome separately, follow the 
 can be passed to CMake to influence the build.
 
 ### Continuous integration builds
-The [GitHub Actions workflow](../.github/workflows/build.yml) builds the Linux x86_64, Windows i686/x86_64/aarch64
-(Qt 5 and Qt 6 where applicable), and Android x86_64/aarch64 targets on pushes. It also builds the CLI for Linux
-x86_64 and Windows i686/x86_64/aarch64. The workflow uses Arch Linux cross-compilation presets and runs in dedicated
-Arch Linux container images built by the
-[container image workflow](../.github/workflows/build-container.yml) and currently published to
-`ghcr.io/soredake/syncthingtray-ci`. Each image is built from the corresponding Arch Linux PKGBUILD from
-[Martchus/PKGBUILDs](https://github.com/Martchus/PKGBUILDs); the dependency helper sources the PKGBUILD's `depends`
-and `makedepends` arrays instead of duplicating the package list in the build workflow. The PKGBUILDs revision is
-pinned in the container workflow for reproducible images. Images are rebuilt when the container inputs change rather
-than on every source push; they can also be rebuilt manually, on a weekly schedule, or through the
-`pkgbuilds-updated` repository dispatch event when the upstream PKGBUILDs revision changes.
-It builds the revision that triggered the workflow, clones the latest default-branch revisions of its build
-dependencies, and uses the latest `libsyncthing-latest` Syncthing branch. All jobs install Go for building the bundled
-Syncthing library. Android jobs install Google's command-line tools and use `sdkmanager` to install the current NDK,
-build tools, platform tools, and newest stable Android platform available. Android SDK/NDK components are not included
-in the container images because Google's SDK terms restrict redistribution. CI sets
-`SYNCTHINGTRAY_ANDROID_TARGET_SDK_VERSION` to the installed platform version; see the
-[c++utilities build notes](https://github.com/Martchus/cpp-utilities#further-details) for Android-specific details.
-The Android cross-compilation packages declare SDK dependencies which are not available in the Arch repositories;
-the container image build satisfies those package metadata dependencies while installing the actual SDK components
-with `sdkmanager` in the job.
-The generated APK artifacts are signed with a CI-generated debug keystore (the same debug credentials as Android's standard debug key), not a production release key.
-The uploaded archives match the filenames and flat file layout of the official release archives: Linux
-x86_64 tarballs (`syncthingtray-<version>-x86_64-pc-linux-gnu.tar.xz` and
-`syncthingctl-<version>-x86_64-pc-linux-gnu.tar.xz`), Windows ZIPs
-(`syncthingtray[-qt5]-<version>-<arch>.exe.zip` and `syncthingctl[-qt5]-<version>-<arch>.exe.zip`),
-and Android ZIPs (`syncthingtray-<version>-<arch>-linux-android28.apk.zip`). Linux targets are built as
-static binaries using the `static-compat` packages, and Windows targets use the static MinGW presets so
-the archives contain standalone executables rather than runtime DLLs. Windows tray archives include the
-CLI wrapper (`<binary>-cli.exe`) and the bundled third-party license notices. Linux and Windows binaries are
-accompanied by `.stsigtool.sig` and `.openssl.sig` files, which are empty placeholders because CI does not have
-the release signing keys. Android archives contain only the signed APK; no additional signature files are added.
-Each job also uploads a `SHA256SUMS` file next to the archive.
-Tray bundles omit `syncthingctl`; it is included only in the separate CLI bundles.
+The [GitHub Actions workflow](../.github/workflows/build.yml) builds Linux x86_64, Windows i686/x86_64/aarch64 (Qt 5/6),
+and Android x86_64/aarch64 targets. It also builds the CLI for Linux x86_64 and Windows i686/x86_64/aarch64.
+Jobs run in dedicated Arch Linux container images built by the
+[container image workflow](../.github/workflows/build-container.yml) (published to `ghcr.io/soredake/syncthingtray-ci`),
+each sourced from the corresponding PKGBUILD in [Martchus/PKGBUILDs](https://github.com/Martchus/PKGBUILDs).
+The PKGBUILDs revision is pinned for reproducibility; images rebuild on input changes, a weekly schedule,
+manual dispatch, or the `pkgbuilds-updated` repository dispatch event.
+Android SDK/NDK components are installed at job time via `sdkmanager` (Google's terms restrict redistribution);
+container images satisfy their package metadata with `pacman --assume-installed`.
 
-The job token is limited to read-only repository contents; completed builds and checksums are uploaded as workflow
-artifacts.
+Uploaded archives match the official release filenames and flat layout:
+- Linux: `syncthingtray-<version>-x86_64-pc-linux-gnu.tar.xz`, `syncthingctl-<version>-x86_64-pc-linux-gnu.tar.xz`
+- Windows: `syncthingtray[-qt5]-<version>-<arch>.exe.zip`, `syncthingctl[-qt5]-<version>-<arch>.exe.zip`
+- Android: `syncthingtray-<version>-<arch>-linux-android28.apk.zip`
+
+Linux targets use `static-compat` packages; Windows targets use static MinGW presets for standalone executables.
+Windows tray archives include the CLI wrapper (`<binary>-cli.exe`) and bundled license notices.
+Linux/Windows binaries include empty `.stsigtool.sig`/`.openssl.sig` placeholders (CI lacks release signing keys).
+Android archives contain only the signed APK (signed with a CI-generated debug keystore).
+Each job uploads a `SHA256SUMS` file. Tray bundles omit `syncthingctl` (separate CLI bundles).
+
+Build artifacts and checksums are uploaded as workflow artifacts with read-only repository access.
 
 ### Configuration of UI types
 Syncthing Tray supports a Qt Widgets based UI (enabled via the CMake argument `-DWIDGETS_GUI=ON`) and a
