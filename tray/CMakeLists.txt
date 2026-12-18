@@ -306,7 +306,8 @@ endif ()
 if (ANDROID)
     set(ANDROID_PACKAGE_SOURCE_DIR "${CMAKE_CURRENT_SOURCE_DIR}/android")
     set(SYNCTHINGTRAY_ANDROID_TARGET_SDK_VERSION 37 CACHE STRING "Android target SDK version")
-    set(SYNCTHINGTRAY_ANDROID_PACKAGE_NAME "${META_PROJECT_RDNS}" CACHE STRING "Android package name (application ID)")
+    set(SYNCTHINGTRAY_ANDROID_PACKAGE_NAME "${META_PROJECT_RDNS}" CACHE STRING "Android package name (namespace)")
+    set(SYNCTHINGTRAY_ANDROID_APPLICATION_ID_SUFFIX "" CACHE STRING "suffix appended to the Android application ID")
     set(SYNCTHINGTRAY_ANDROID_APP_NAME "${META_APP_NAME_QUICK_GUI}" CACHE STRING "Android application name")
     set_target_properties(
         ${META_TARGET_NAME}
@@ -356,7 +357,11 @@ if (ANDROID)
         set(ANDROID_DO_NOT_STRIP_STR "false")
     endif ()
     set(GRADLE_CONFIG_FILE "${CMAKE_CURRENT_BINARY_DIR}/cmake_config.gradle")
-    file(WRITE "${GRADLE_CONFIG_FILE}" "ext.cmakeDoNotStrip = ${ANDROID_DO_NOT_STRIP_STR}\n")
+    set(ANDROID_EFFECTIVE_APPLICATION_ID "${SYNCTHINGTRAY_ANDROID_PACKAGE_NAME}${SYNCTHINGTRAY_ANDROID_APPLICATION_ID_SUFFIX}")
+    file(
+        WRITE "${GRADLE_CONFIG_FILE}"
+        "ext.cmakeDoNotStrip = ${ANDROID_DO_NOT_STRIP_STR}\next.cmakeApplicationId = \"${ANDROID_EFFECTIVE_APPLICATION_ID}\"\n"
+    )
 
     set(ANDROID_MANIFEST_PATH "${ANDROID_PACKAGE_SOURCE_DIR}/AndroidManifest.xml")
     configure_file("resources/AndroidManifest.xml.in" "${ANDROID_MANIFEST_PATH}" @ONLY)

@@ -34,7 +34,7 @@ Linux targets use `static-compat` packages; Windows targets use static MinGW pre
 Windows tray archives include the CLI wrapper (`<binary>-cli.exe`) and bundled license notices.
 Linux/Windows binaries include empty `.stsigtool.sig`/`.openssl.sig` placeholders (CI lacks release signing keys).
 Android archives contain only the signed APK (signed with a CI-generated debug keystore).
-CI APKs use the package name `org.martchus.syncthingtray.ci` and application name "Syncthing App CI"
+CI APKs append `.ci` to the normal Android application ID and use the application name "Syncthing App CI"
 so they are co-installable with official releases.
 Each job uploads a `SHA256SUMS` file. Tray bundles omit `syncthingctl` (separate CLI bundles).
 

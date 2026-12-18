@@ -89,6 +89,9 @@ android {
     }
 
     defaultConfig {
+        if (project.hasProperty('cmakeApplicationId') && project.cmakeApplicationId) {
+            applicationId project.cmakeApplicationId
+        }
         resConfigs "en", "cs", "de", "fr", "ru", "zh"
         minSdkVersion qtMinSdkVersion
         targetSdkVersion qtTargetSdkVersion
