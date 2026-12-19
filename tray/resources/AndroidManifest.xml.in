@@ -1,6 +1,6 @@
 <?xml version="1.0"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
-    package="@SYNCTHINGTRAY_ANDROID_PACKAGE_NAME@"
+    package="@META_PROJECT_RDNS@"
     android:label="@META_APP_NAME_QUICK_GUI@"
     android:installLocation="auto"
     android:versionName="-- %%INSERT_VERSION_NAME%% --"

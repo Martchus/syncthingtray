@@ -477,7 +477,7 @@ jobs:
               cmake --preset arch-android \
                 "${common_options[@]}" \
                 -DSYNCTHINGTRAY_ANDROID_TARGET_SDK_VERSION="$ANDROID_TARGET_SDK_VERSION" \
-                -DSYNCTHINGTRAY_ANDROID_APPLICATION_ID_SUFFIX:STRING=.ci \
+                -DMETA_PROJECT_RDNS_OVERRIDE:STRING="io.github.martchus.syncthingtray.ci" \
                 -DMETA_APP_NAME_QUICK_GUI:STRING="Syncthing App CI" \
                 -DEXTENDED_CLIENT_AREA:BOOL=ON
               cmake --build --preset arch-android --parallel "$build_jobs"
