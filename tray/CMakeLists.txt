@@ -3,7 +3,7 @@ cmake_minimum_required(VERSION 3.17.0 FATAL_ERROR)
 # metadata
 set(META_PROJECT_TYPE application)
 set(META_APP_NAME "Syncthing Tray")
-set(META_APP_NAME_QUICK_GUI "Syncthing App")
+set(META_APP_NAME_QUICK_GUI "Syncthing App" CACHE STRING "application name for the Qt Quick GUI")
 set(META_GUI_OPTIONAL ON)
 if (QUICK_GUI)
     set(META_QT_VERSION 6.9.0)
