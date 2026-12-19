@@ -478,7 +478,7 @@ jobs:
                 "${common_options[@]}" \
                 -DSYNCTHINGTRAY_ANDROID_TARGET_SDK_VERSION="$ANDROID_TARGET_SDK_VERSION" \
                 -DSYNCTHINGTRAY_ANDROID_APPLICATION_ID_SUFFIX:STRING=.ci \
-                -DSYNCTHINGTRAY_ANDROID_APP_NAME:STRING="Syncthing App CI" \
+                -DMETA_APP_NAME_QUICK_GUI:STRING="Syncthing App CI" \
                 -DEXTENDED_CLIENT_AREA:BOOL=ON
               cmake --build --preset arch-android --parallel "$build_jobs"
               apk_dir="$BUILD_DIR/syncthingtray/arch-android-${ANDROID_ABI}/syncthingtray/tray/android-build/build/outputs"

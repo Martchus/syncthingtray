@@ -3,7 +3,7 @@ cmake_minimum_required(VERSION 3.17.0 FATAL_ERROR)
 # metadata
 set(META_PROJECT_TYPE application)
 set(META_APP_NAME "Syncthing Tray")
-set(META_APP_NAME_QUICK_GUI "Syncthing App")
+set(META_APP_NAME_QUICK_GUI "Syncthing App" CACHE STRING "application name for the Qt Quick GUI")
 set(META_GUI_OPTIONAL ON)
 if (QUICK_GUI)
     set(META_QT_VERSION 6.9.0)
@@ -308,7 +308,6 @@ if (ANDROID)
     set(SYNCTHINGTRAY_ANDROID_TARGET_SDK_VERSION 37 CACHE STRING "Android target SDK version")
     set(SYNCTHINGTRAY_ANDROID_PACKAGE_NAME "${META_PROJECT_RDNS}" CACHE STRING "Android package name (namespace)")
     set(SYNCTHINGTRAY_ANDROID_APPLICATION_ID_SUFFIX "" CACHE STRING "suffix appended to the Android application ID")
-    set(SYNCTHINGTRAY_ANDROID_APP_NAME "${META_APP_NAME_QUICK_GUI}" CACHE STRING "Android application name")
     set_target_properties(
         ${META_TARGET_NAME}
         PROPERTIES QT_ANDROID_PACKAGE_NAME "${SYNCTHINGTRAY_ANDROID_PACKAGE_NAME}"

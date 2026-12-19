@@ -1,7 +1,7 @@
 <?xml version="1.0"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     package="@SYNCTHINGTRAY_ANDROID_PACKAGE_NAME@"
-    android:label="@SYNCTHINGTRAY_ANDROID_APP_NAME@"
+    android:label="@META_APP_NAME_QUICK_GUI@"
     android:installLocation="auto"
     android:versionName="-- %%INSERT_VERSION_NAME%% --"
     android:versionCode="-- %%INSERT_VERSION_CODE%% --">
@@ -26,7 +26,7 @@
         android:name=".Application"
         android:icon="@mipmap/ic_launcher"
         android:hardwareAccelerated="true"
-        android:label="@SYNCTHINGTRAY_ANDROID_APP_NAME@"
+        android:label="@META_APP_NAME_QUICK_GUI@"
         android:requestLegacyExternalStorage="true"
         android:allowNativeHeapPointerTagging="false"
         android:allowBackup="true"
@@ -35,7 +35,7 @@
         <activity
             android:name=".Activity"
             android:configChanges="orientation|uiMode|screenLayout|screenSize|smallestScreenSize|layoutDirection|locale|fontScale|keyboard|keyboardHidden|navigation|mcc|mnc|density"
-            android:label="@SYNCTHINGTRAY_ANDROID_APP_NAME@"
+            android:label="@META_APP_NAME_QUICK_GUI@"
             android:launchMode="singleTop"
             android:screenOrientation="unspecified"
             android:exported="true"
