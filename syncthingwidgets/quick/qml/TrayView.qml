@@ -262,6 +262,7 @@ Pane {
             id: pageStack
             Layout.fillWidth: true
             Layout.fillHeight: true
+            clip: true
             onCurrentIndexChanged: {
                 TrayWidget.handleCurrentTabChanged(pageStack.currentIndex);
                 searchField.init(pageStack.currentIndex);
