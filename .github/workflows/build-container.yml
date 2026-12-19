@@ -25,6 +25,8 @@ jobs:
         include:
           - variant: linux-static
             pkgbuild: syncthingtray/static-compat/PKGBUILD
+          - variant: linux-shared
+            pkgbuild: syncthingtray/default/PKGBUILD
           - variant: windows-qt5
             pkgbuild: syncthingtray/mingw-w64/PKGBUILD
             extra_packages: mingw-w64-cmake-static
@@ -74,7 +76,7 @@ jobs:
           file: .github/container/Dockerfile
           platforms: linux/amd64
           push: true
-          tags: ghcr.io/soredake/syncthingtray-ci:${{ matrix.variant }}
+          tags: ghcr.io/${{ github.repository_owner }}/syncthingtray-ci:${{ matrix.variant }}
           build-args: |
             PKGBUILD_PATH=${{ matrix.pkgbuild }}
             PKGBUILDS_REF=${{ github.event.client_payload.ref || env.PKGBUILDS_REF }}

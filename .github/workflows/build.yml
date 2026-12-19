@@ -63,7 +63,7 @@ jobs:
     if: ${{ always() && needs.changes.result == 'success' && (needs.images.result == 'success' || needs.images.result == 'skipped') }}
     runs-on: ubuntu-latest
     container:
-      image: ghcr.io/soredake/syncthingtray-ci:${{ matrix.container }}
+      image: ghcr.io/${{ github.repository_owner }}/syncthingtray-ci:${{ matrix.container }}
       credentials:
         username: ${{ github.actor }}
         password: ${{ secrets.GITHUB_TOKEN }}
@@ -78,6 +78,16 @@ jobs:
             kind: linux
             archive_arch: x86_64-pc-linux-gnu
             container: linux-static
+          - target: linux-x86_64-shared
+            product: syncthingtray
+            kind: linux-shared
+            archive_arch: x86_64-pc-linux-gnu
+            container: linux-shared
+          - target: linux-x86_64-shared
+            product: syncthingctl
+            kind: linux-shared
+            archive_arch: x86_64-pc-linux-gnu
+            container: linux-shared
           - target: windows-i686-qt5
             product: syncthingtray
             kind: mingw
@@ -367,10 +377,36 @@ jobs:
                 -DCMAKE_DISABLE_FIND_PACKAGE_harfbuzz:BOOL=TRUE \
                 -DINJECT_ENV_LIST:STRING=OPENSSL_CONF= \
                 "${common_options[@]}"
-              if [[ -f "$BUILD_DIR/native/build.ninja" ]]; then
-                sed -i -e 's|/usr/static-compat/lib/libharfbuzz.a|/usr/static-compat/lib/libharfbuzz.a /usr/static-compat/lib/libfreetype.a /usr/static-compat/lib/libbz2.a|g' \
-                  "$BUILD_DIR/native/build.ninja"
+              sed -i -e 's|/usr/static-compat/lib/libharfbuzz.a|/usr/static-compat/lib/libharfbuzz.a /usr/static-compat/lib/libfreetype.a /usr/static-compat/lib/libbz2.a|g' \
+                "$BUILD_DIR/native/build.ninja"
+              cmake --build "$BUILD_DIR/native" --parallel "$build_jobs"
+              DESTDIR="$GITHUB_WORKSPACE/stage" cmake --install "$BUILD_DIR/native"
+              binary="$(find "$GITHUB_WORKSPACE/stage" -type f -path "*/bin/$BUILD_PRODUCT" -print -quit)"
+              if [[ -z "$binary" ]]; then
+                echo "No installed $BUILD_PRODUCT binary found under $GITHUB_WORKSPACE/stage" >&2
+                exit 1
               fi
+              cp "$binary" "$bundle_dir/$BUILD_PRODUCT"
+              chmod 755 "$bundle_dir/$BUILD_PRODUCT"
+              : > "$bundle_dir/$BUILD_PRODUCT.stsigtool.sig"
+              : > "$bundle_dir/$BUILD_PRODUCT.openssl.sig"
+              archive_name="${BUILD_PRODUCT}-${version}-${ARCHIVE_ARCH}.tar.xz"
+              XZ_OPT='-T0 -1' tar -cJf "$artifacts_dir/$archive_name" \
+                -C "$bundle_dir" \
+                "$BUILD_PRODUCT" \
+                "$BUILD_PRODUCT.stsigtool.sig" \
+                "$BUILD_PRODUCT.openssl.sig"
+              ;;
+            linux-shared)
+              cmake -S "$cmake_source" -B "$BUILD_DIR/native" -G Ninja \
+                -DCMAKE_BUILD_TYPE:STRING=Release \
+                -DCMAKE_SKIP_INSTALL_RPATH:BOOL=ON \
+                -DQT_PACKAGE_PREFIX:STRING=Qt6 \
+                -DGLIB2_USE_PKG_CONFIG:BOOL=ON \
+                -DWAYLAND_USE_PKG_CONFIG:BOOL=ON \
+                -DCMAKE_DISABLE_FIND_PACKAGE_harfbuzz:BOOL=TRUE \
+                -DINJECT_ENV_LIST:STRING=OPENSSL_CONF= \
+                "${common_options[@]}"
               cmake --build "$BUILD_DIR/native" --parallel "$build_jobs"
               DESTDIR="$GITHUB_WORKSPACE/stage" cmake --install "$BUILD_DIR/native"
               binary="$(find "$GITHUB_WORKSPACE/stage" -type f -path "*/bin/$BUILD_PRODUCT" -print -quit)"
@@ -401,6 +437,10 @@ jobs:
               DESTDIR="$GITHUB_WORKSPACE/stage" \
                 cmake --build --preset "$BUILD_PRESET" \
                   --target install-mingw-w64-strip --parallel "$build_jobs"
+              if [[ ! -f "$GITHUB_WORKSPACE/stage/${BUILD_PRODUCT}.exe" ]]; then
+                echo "Build failed: ${BUILD_PRODUCT}.exe not found after install-mingw-w64-strip" >&2
+                exit 1
+              fi
               main_exe="$(find "$GITHUB_WORKSPACE/stage" -type f -name "${BUILD_PRODUCT}.exe" -print -quit)"
               if [[ -z "$main_exe" ]]; then
                 echo "No installed ${BUILD_PRODUCT}.exe found under $GITHUB_WORKSPACE/stage" >&2
