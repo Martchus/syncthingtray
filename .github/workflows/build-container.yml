@@ -1,0 +1,76 @@
+name: Build CI container images
+
+on:
+  workflow_call:
+  workflow_dispatch:
+  repository_dispatch:
+    types:
+      - pkgbuilds-updated
+  schedule:
+    - cron: '0 3 * * 1'
+
+permissions:
+  contents: read
+  packages: write
+
+env:
+  PKGBUILDS_REF: e9749d38b520aee0ab0c75f191cfdc8ef86b7f7d
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - variant: linux-static
+            pkgbuild: syncthingtray/static-compat/PKGBUILD
+          - variant: linux-shared
+            pkgbuild: syncthingtray/default/PKGBUILD
+          - variant: windows-qt5
+            pkgbuild: syncthingtray/mingw-w64/PKGBUILD
+            extra_packages: mingw-w64-cmake-static
+          - variant: windows-qt6
+            pkgbuild: syncthingtray/mingw-w64-qt6/PKGBUILD
+            extra_packages: mingw-w64-cmake-static
+          - variant: windows-aarch64-qt6
+            pkgbuild: syncthingtray/mingw-w64-qt6/PKGBUILD
+            convert_to: mingw-w64-clang-aarch64-qt6
+          - variant: android-aarch64
+            pkgbuild: syncthingtray/android-aarch64/PKGBUILD
+            assume_installed: >-
+              android-platform=1.0 android-ndk=1.0 android-sdk=1.0
+              android-sdk-build-tools=1.0 android-sdk-platform-tools=1.0
+          - variant: android-x86-64
+            pkgbuild: syncthingtray/android-x86-64/PKGBUILD
+            assume_installed: >-
+              android-platform=1.0 android-ndk=1.0 android-sdk=1.0
+              android-sdk-build-tools=1.0 android-sdk-platform-tools=1.0
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7
+
+      - name: Log in to GitHub Container Registry
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Build and push image
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: .github/container/Dockerfile
+          platforms: linux/amd64
+          push: true
+          tags: ghcr.io/${{ github.repository_owner }}/syncthingtray-ci:${{ matrix.variant }}
+          build-args: |
+            PKGBUILD_PATH=${{ matrix.pkgbuild }}
+            PKGBUILD_CONVERT_TO=${{ matrix.convert_to }}
+            PKGBUILDS_REF=${{ github.event.client_payload.ref || env.PKGBUILDS_REF }}
+            ASSUME_INSTALLED=${{ matrix.assume_installed }}
+            EXTRA_PACKAGES=${{ matrix.extra_packages }}
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
