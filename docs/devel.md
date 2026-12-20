@@ -22,10 +22,12 @@ Windows i686/x86_64/aarch64.
 Jobs run in dedicated Arch Linux container images built by the
 [container image workflow](../.github/workflows/build-container.yml), sourced from the corresponding PKGBUILD in
 [Martchus/PKGBUILDs](https://github.com/Martchus/PKGBUILDs).
-The PKGBUILDs revision is pinned for reproducibility; images rebuild when their inputs change (files under
-`.github/ci/`, `.github/container/`, `.github/workflows/build-container.yml`), on a weekly schedule, via manual
-dispatch, or when the `pkgbuilds-updated` repository dispatch event is received from the PKGBUILDs repo with a
-`client_payload.ref` containing the desired PKGBUILDs commit SHA.
+The PKGBUILDs revision is pinned for reproducibility. The container images are rebuilt when their build inputs
+change (the dependency installer under `.github/ci/`, the container `Dockerfile` under `.github/container/`, or
+`.github/workflows/build-container.yml`), on a weekly schedule, via manual dispatch, or when an optional
+`pkgbuilds-updated` repository dispatch event is sent from the PKGBUILDs repository (or another caller with a
+suitable token) after its PKGBUILDs are updated. The event's `client_payload.ref` can specify the new PKGBUILDs
+commit SHA; otherwise the pinned revision is used.
 
 Android SDK/NDK components are installed at job time via `sdkmanager` because Google's terms of service
 [prohibit redistribution](https://developer.android.com/studio/terms.html#3) of the Android SDK/NDK; container
