@@ -18,6 +18,7 @@ jobs:
     runs-on: ubuntu-latest
     outputs:
       images_changed: ${{ steps.filter.outputs.changed }}
+      image_repository: ${{ steps.filter.outputs.image_repository }}
     steps:
       - name: Check out repository
         uses: actions/checkout@v7
@@ -35,6 +36,7 @@ jobs:
           REBUILD_IMAGES: ${{ inputs.rebuild_images }}
         run: |
           set -euo pipefail
+          echo "image_repository=ghcr.io/${GITHUB_REPOSITORY_OWNER,,}/syncthingtray-ci" >> "$GITHUB_OUTPUT"
           if [[ "$EVENT_NAME" == workflow_dispatch ]]; then
             echo "changed=$REBUILD_IMAGES" >> "$GITHUB_OUTPUT"
             exit 0
@@ -63,7 +65,7 @@ jobs:
     if: ${{ always() && needs.changes.result == 'success' && (needs.images.result == 'success' || needs.images.result == 'skipped') }}
     runs-on: ubuntu-latest
     container:
-      image: ghcr.io/${{ github.repository_owner }}/syncthingtray-ci:${{ matrix.container }}
+      image: ${{ needs.changes.outputs.image_repository }}:${{ matrix.container }}
       credentials:
         username: ${{ github.actor }}
         password: ${{ secrets.GITHUB_TOKEN }}

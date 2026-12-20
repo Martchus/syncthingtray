@@ -51,6 +51,10 @@ jobs:
       - name: Check out repository
         uses: actions/checkout@v7
 
+      - name: Determine image repository
+        shell: bash
+        run: echo "IMAGE_REPOSITORY=ghcr.io/${GITHUB_REPOSITORY_OWNER,,}/syncthingtray-ci" >> "$GITHUB_ENV"
+
       - name: Log in to GitHub Container Registry
         uses: docker/login-action@v3
         with:
@@ -65,7 +69,7 @@ jobs:
           file: .github/container/Dockerfile
           platforms: linux/amd64
           push: true
-          tags: ghcr.io/${{ github.repository_owner }}/syncthingtray-ci:${{ matrix.variant }}
+          tags: ${{ env.IMAGE_REPOSITORY }}:${{ matrix.variant }}
           build-args: |
             PKGBUILD_PATH=${{ matrix.pkgbuild }}
             PKGBUILD_CONVERT_TO=${{ matrix.convert_to }}
