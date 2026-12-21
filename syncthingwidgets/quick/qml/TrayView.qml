@@ -33,10 +33,14 @@ Pane {
                 spacing: 4
                 RowLayout {
                     Layout.fillWidth: true
-                    ToolButton {
+                    Button {
                         id: connectButton
                         display: AbstractButton.TextBesideIcon
                         state: SyncthingData.connectButtonState
+                        flat: true
+                        implicitWidth: implicitContentWidth + leftPadding + rightPadding
+                        leftPadding: 4
+                        rightPadding: 4
                         states: [
                             State {
                                 name: "disconnected"
@@ -81,9 +85,13 @@ Pane {
                         ]
                         onClicked: SyncthingData.connection.changeStatus()
                     }
-                    ToolButton {
+                    Button {
                         id: startStopButton
                         display: AbstractButton.TextBesideIcon
+                        flat: true
+                        implicitWidth: implicitContentWidth + leftPadding + rightPadding
+                        leftPadding: 4
+                        rightPadding: 4
                         state: {
                             if (!SyncthingData.connection.local || !TrayWidget.startStopEnabled) {
                                 return "remote-only"
@@ -192,8 +200,12 @@ Pane {
                         icon.name: Utils.fallbackIconName("help-about-symbolic")
                         onClicked: TrayWidget.showAboutDialog()
                     }
-                    ToolButton {
+                    Button {
                         id: connectionsButton
+                        flat: true
+                        implicitWidth: implicitContentWidth + leftPadding + rightPadding
+                        leftPadding: 4
+                        rightPadding: 4
                         display: AbstractButton.TextBesideIcon
                         visible: TrayWidget.hasMultipleConnections
                         text: TrayWidget.currentConnectionConfigName
