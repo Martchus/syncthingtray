@@ -14,7 +14,7 @@ permissions:
   packages: write
 
 env:
-  PKGBUILDS_REF: e9749d38b520aee0ab0c75f191cfdc8ef86b7f7d
+  PKGBUILDS_REF: aa5c006339c808a09fc144b3711dbdb95430fae9
 
 jobs:
   build:
