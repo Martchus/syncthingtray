@@ -1,0 +1,9 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <string name="unable_to_send_message_to_background_service">Não foi possível enviar a mensagem ao serviço em segundo plano: %s</string>
+    <string name="unable_to_request_storage_permission">Não foi possível solicitar a permissão de armazenamento.</string>
+    <string name="unable_to_request_notification_permission">Não foi possível solicitar a permissão de notificação.</string>
+    <string name="unable_to_request_local_network_permission">Não foi possível solicitar a permissão de rede local.</string>
+    <string name="rescan_of_s_completed">Nova varredura de %s concluída</string>
+    <string name="triggered_rescan_of_s">Nova varredura de %s iniciada</string>
+</resources>
