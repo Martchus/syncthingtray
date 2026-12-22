@@ -1,7 +1,7 @@
 FROM archlinux:base-devel
 
 ARG PKGBUILDS_REPOSITORY=https://github.com/Martchus/PKGBUILDs.git
-ARG PKGBUILDS_REF=e9749d38b520aee0ab0c75f191cfdc8ef86b7f7d
+ARG PKGBUILDS_REF=aa5c006339c808a09fc144b3711dbdb95430fae9
 ARG PKGBUILD_PATH=
 ARG PKGBUILD_CONVERT_TO=
 ARG ASSUME_INSTALLED=
@@ -15,7 +15,7 @@ RUN chmod +x /usr/local/bin/install-pkgbuild-dependencies.sh \
  && pacman-key --finger    B9E36A7275FC61B464B67907E06FE8F53CDC6A4C \
  && pacman-key --lsign-key B9E36A7275FC61B464B67907E06FE8F53CDC6A4C \
  && pacman -Sy --verbose --noconfirm --needed archlinux-keyring \
- && pacman -Syu --verbose --noconfirm --needed base-devel pacman-contrib ccache \
+ && pacman -Syu --verbose --noconfirm --needed base-devel pacman-contrib ccache git \
  && git clone --filter=blob:none --no-checkout "$PKGBUILDS_REPOSITORY" /tmp/PKGBUILDs \
  && git -C /tmp/PKGBUILDs fetch --depth 1 origin "$PKGBUILDS_REF" \
  && git -C /tmp/PKGBUILDs checkout --detach FETCH_HEAD \
