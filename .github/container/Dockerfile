@@ -16,10 +16,11 @@ RUN chmod +x /usr/local/bin/install-pkgbuild-dependencies.sh \
  && pacman-key --lsign-key B9E36A7275FC61B464B67907E06FE8F53CDC6A4C \
  && pacman -Sy --verbose --noconfirm --needed archlinux-keyring \
  && pacman -Syu --verbose --noconfirm --needed base-devel pacman-contrib ccache git \
+ && printf '\n[ownstuff]\nServer = https://ftp.f3l.de/~martchus/$repo/os/$arch\n' >> /etc/pacman.conf \
  && git clone --filter=blob:none --no-checkout "$PKGBUILDS_REPOSITORY" /tmp/PKGBUILDs \
  && git -C /tmp/PKGBUILDs fetch --depth 1 origin "$PKGBUILDS_REF" \
  && git -C /tmp/PKGBUILDs checkout --detach FETCH_HEAD \
- && pacman -S --noconfirm --needed perl-file-copy-recursive perl-mojolicious \
+ && pacman -S --verbose --noconfirm --needed perl-file-copy-recursive perl-mojolicious \
  && if [ -n "$PKGBUILD_CONVERT_TO" ]; then \
       package="${PKGBUILD_PATH%%/*}"; \
       from="$(basename "$(dirname "$PKGBUILD_PATH")")"; \
