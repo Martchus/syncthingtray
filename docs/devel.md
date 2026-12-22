@@ -41,6 +41,25 @@ ID and use the application name "Syncthing App CI" so they are co-installable wi
 
 Build artifacts and checksums are uploaded as workflow artifacts with read-only repository access.
 
+#### Using CI images for local development
+You can download the images also for local development, e.g. to reproduce CI failures locally or to build for
+targets like Android. With `podman`, the images can be downloaded like this:
+
+```
+podman image pull ghcr.io/martchus/syncthingtray-ci:android-aarch64
+podman image pull ghcr.io/martchus/syncthingtray-ci:android-x86-64
+podman image pull ghcr.io/martchus/syncthingtray-ci:linux-shared
+podman image pull ghcr.io/martchus/syncthingtray-ci:linux-static
+podman image pull ghcr.io/martchus/syncthingtray-ci:windows-qt5
+podman image pull ghcr.io/martchus/syncthingtray-ci:windows-qt6
+podman image pull ghcr.io/martchus/syncthingtray-ci:windows-aarch64-qt6
+```
+
+For the build commands, check out the general documentation on the
+[PKGBUILDs repo](https://github.com/Martchus/PKGBUILDs/blob/master/README.md#using-arch-packages-on-another-distribution-via-a-container)
+or the
+[Syncthing Tray build workflow](../.github/workflows/build.yml).
+
 ### Configuration of UI types
 Syncthing Tray supports a Qt Widgets based UI (enabled via the CMake argument `-DWIDGETS_GUI=ON`) and a
 Qt Quick based UI (enabled via the CMake argument `-DQUICK_GUI=ON`):
