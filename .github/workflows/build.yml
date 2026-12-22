@@ -1,0 +1,560 @@
+name: Build all release targets
+
+on:
+  push:
+  workflow_dispatch:
+    inputs:
+      rebuild_images:
+        description: Rebuild container images before building release targets
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+  packages: read
+
+jobs:
+  changes:
+    runs-on: ubuntu-latest
+    outputs:
+      images_changed: ${{ steps.filter.outputs.changed }}
+      image_repository: ${{ steps.filter.outputs.image_repository }}
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Check whether container inputs changed
+        id: filter
+        shell: bash
+        env:
+          BEFORE_SHA: ${{ github.event.before }}
+          HEAD_SHA: ${{ github.sha }}
+          EVENT_NAME: ${{ github.event_name }}
+          REBUILD_IMAGES: ${{ inputs.rebuild_images }}
+        run: |
+          set -euo pipefail
+          echo "image_repository=ghcr.io/${GITHUB_REPOSITORY_OWNER,,}/syncthingtray-ci" >> "$GITHUB_OUTPUT"
+          if [[ "$EVENT_NAME" == workflow_dispatch ]]; then
+            echo "changed=$REBUILD_IMAGES" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          if [[ -z "$BEFORE_SHA" || "$BEFORE_SHA" =~ ^0+$ ]] || ! git cat-file -e "${BEFORE_SHA}^{commit}" 2>/dev/null; then
+            # New branch push: compare against base branch (master) instead of rebuilding unconditionally
+            git fetch --no-tags --prune --depth=1 origin master 2>/dev/null || true
+            if git cat-file -e "origin/master^{commit}" 2>/dev/null; then
+              BEFORE_SHA="origin/master"
+            else
+              # Fallback: no base branch available, rebuild
+              echo "changed=true" >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
+          fi
+          if git diff --name-only "$BEFORE_SHA" "$HEAD_SHA" -- \
+            .github/ci .github/container .github/workflows/build-container.yml | grep -q .; then
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          fi
+
+  images:
+    needs: changes
+    if: needs.changes.outputs.images_changed == 'true'
+    uses: ./.github/workflows/build-container.yml
+    permissions:
+      contents: read
+      packages: write
+
+  build:
+    needs: [changes, images]
+    if: ${{ always() && needs.changes.result == 'success' && (needs.images.result == 'success' || needs.images.result == 'skipped') }}
+    runs-on: ubuntu-latest
+    container:
+      image: ${{ needs.changes.outputs.image_repository }}:${{ matrix.container }}
+      credentials:
+        username: ${{ github.actor }}
+        password: ${{ secrets.GITHUB_TOKEN }}
+    timeout-minutes: 240
+    strategy:
+      fail-fast: false
+      max-parallel: 12
+      matrix:
+        include:
+          - target: linux-x86_64
+            product: syncthingtray
+            kind: linux
+            archive_arch: x86_64-pc-linux-gnu
+            container: linux-static
+          - target: linux-x86_64-shared
+            product: syncthingtray
+            kind: linux-shared
+            archive_arch: x86_64-pc-linux-gnu
+            container: linux-shared
+          - target: linux-x86_64-shared
+            product: syncthingctl
+            kind: linux-shared
+            archive_arch: x86_64-pc-linux-gnu
+            container: linux-shared
+          - target: windows-i686-qt5
+            product: syncthingtray
+            kind: mingw
+            preset: arch-i686-w64-mingw32-static
+            archive_arch: i686-w64-mingw32
+            container: windows-qt5
+          - target: windows-x86_64-qt5
+            product: syncthingtray
+            kind: mingw
+            preset: arch-x86_64-w64-mingw32-static
+            archive_arch: x86_64-w64-mingw32
+            container: windows-qt5
+          - target: windows-x86_64-qt6
+            product: syncthingtray
+            kind: mingw
+            preset: arch-x86_64-w64-mingw32-static-qt6
+            archive_arch: x86_64-w64-mingw32
+            container: windows-qt6
+          - target: windows-aarch64-qt6
+            product: syncthingtray
+            kind: mingw-clang
+            preset: arch-mingw-w64-clang-static
+            archive_arch: aarch64-w64-mingw32
+            container: windows-aarch64-qt6
+          - target: android-aarch64
+            product: syncthingtray
+            kind: android
+            android_arch: aarch64
+            archive_arch: aarch64
+            container: android-aarch64
+          - target: android-x86_64
+            product: syncthingtray
+            kind: android
+            android_arch: x86-64
+            archive_arch: x86_64
+            container: android-x86-64
+          - target: linux-x86_64
+            product: syncthingctl
+            kind: linux
+            archive_arch: x86_64-pc-linux-gnu
+            container: linux-static
+          - target: windows-i686-qt5
+            product: syncthingctl
+            kind: mingw
+            preset: arch-i686-w64-mingw32-static
+            archive_arch: i686-w64-mingw32
+            container: windows-qt5
+          - target: windows-x86_64-qt5
+            product: syncthingctl
+            kind: mingw
+            preset: arch-x86_64-w64-mingw32-static
+            archive_arch: x86_64-w64-mingw32
+            container: windows-qt5
+          - target: windows-x86_64-qt6
+            product: syncthingctl
+            kind: mingw
+            preset: arch-x86_64-w64-mingw32-static-qt6
+            archive_arch: x86_64-w64-mingw32
+            container: windows-qt6
+          - target: windows-aarch64-qt6
+            product: syncthingctl
+            kind: mingw-clang
+            preset: arch-mingw-w64-clang-static
+            archive_arch: aarch64-w64-mingw32
+            container: windows-aarch64-qt6
+
+    env:
+      BUILD_DIR: ${{ github.workspace }}/build
+      BUILD_TARGET: ${{ matrix.target }}
+      BUILD_PRODUCT: ${{ matrix.product }}
+      BUILD_KIND: ${{ matrix.kind }}
+      BUILD_PRESET: ${{ matrix.preset }}
+      ARCHIVE_ARCH: ${{ matrix.archive_arch }}
+      ANDROID_ARCH: ${{ matrix.android_arch }}
+
+    steps:
+      - name: Clean workspace
+        shell: bash
+        run: |
+          set -euo pipefail
+          rm -rf -- "$BUILD_DIR" "$GITHUB_WORKSPACE/stage" "$GITHUB_WORKSPACE/package" \
+            "$GITHUB_WORKSPACE/artifacts" "$GITHUB_WORKSPACE/sources"
+          mkdir -p "$GITHUB_WORKSPACE/sources"
+
+      - name: Check out Syncthing Tray
+        uses: actions/checkout@v7
+        with:
+          path: sources/syncthingtray
+          persist-credentials: false
+
+      - name: Install Android SDK and NDK
+        if: matrix.kind == 'android'
+        shell: bash
+        run: |
+          set -euo pipefail
+          sdk_root=/opt/android-sdk
+          metadata_url=https://dl.google.com/android/repository/repository2-1.xml
+          python - "$metadata_url" > "$RUNNER_TEMP/android-sdk-metadata" <<'PY'
+          import re
+          import sys
+          import urllib.request
+          from urllib.parse import urljoin
+          import xml.etree.ElementTree as ET
+
+          metadata_url = sys.argv[1]
+          root = ET.parse(urllib.request.urlopen(metadata_url)).getroot()
+
+          def children(element, name):
+              return [child for child in element if child.tag.rsplit("}", 1)[-1] == name]
+
+          packages = children(root, "remotePackage")
+
+          command_line_tools = next(
+              package for package in packages
+              if package.get("path") == "cmdline-tools;latest"
+          )
+          archive = next(
+              archive for archive in children(command_line_tools, "archives")[0]
+              if any(child.text == "linux" for child in children(archive, "host-os"))
+          )
+          complete = children(archive, "complete")[0]
+          checksum = children(complete, "checksum")[0].text
+          tools_url = urljoin(metadata_url, children(complete, "url")[0].text)
+
+          ndk_versions = [
+              package.get("path").split(";", 1)[1]
+              for package in packages
+              if re.fullmatch(r"ndk;\d+(?:\.\d+)+", package.get("path", ""))
+              and any(channel.get("ref") == "channel-0" for channel in children(package, "channelRef"))
+          ]
+          build_tool_versions = [
+              package.get("path").split(";", 1)[1]
+              for package in packages
+              if re.fullmatch(r"build-tools;\d+(?:\.\d+)+", package.get("path", ""))
+          ]
+          platform_versions = [
+              int(match.group(1))
+              for package in packages
+              if (match := re.fullmatch(r"platforms;android-(\d+)", package.get("path", "")))
+          ]
+          if not ndk_versions or not build_tool_versions or not platform_versions:
+              raise SystemExit("Android repository metadata lacks a stable NDK, build-tools, or platform")
+
+          print(tools_url)
+          print(checksum)
+          print(max(ndk_versions, key=lambda version: tuple(map(int, version.split(".")))))
+          print(max(build_tool_versions, key=lambda version: tuple(map(int, version.split(".")))))
+          print(max(platform_versions))
+          PY
+          mapfile -t sdk_metadata < "$RUNNER_TEMP/android-sdk-metadata"
+          tools_url="${sdk_metadata[0]}"
+          tools_sha1="${sdk_metadata[1]}"
+          ndk_version="${sdk_metadata[2]}"
+          build_tools_version="${sdk_metadata[3]}"
+          target_sdk="${sdk_metadata[4]}"
+
+          archive="$RUNNER_TEMP/android-command-line-tools.zip"
+          curl --fail --location --silent --show-error "$tools_url" --output "$archive"
+          echo "$tools_sha1  $archive" | sha1sum --check --status
+          mkdir -p "$sdk_root/cmdline-tools"
+          unzip -q "$archive" -d "$sdk_root/cmdline-tools"
+          mv "$sdk_root/cmdline-tools/cmdline-tools" "$sdk_root/cmdline-tools/latest"
+
+          sdkmanager="$sdk_root/cmdline-tools/latest/bin/sdkmanager"
+          set +e
+          set +o pipefail
+          yes | "$sdkmanager" --sdk_root="$sdk_root" --licenses >/dev/null
+          sdkmanager_status="${PIPESTATUS[1]}"
+          set -euo pipefail
+          if [[ "$sdkmanager_status" -ne 0 ]]; then
+            echo "Accepting Android SDK licenses failed (sdkmanager exit $sdkmanager_status)" >&2
+            exit "$sdkmanager_status"
+          fi
+          "$sdkmanager" --sdk_root="$sdk_root" --install \
+            "build-tools;$build_tools_version" \
+            "ndk;$ndk_version" \
+            "platform-tools" \
+            "platforms;android-$target_sdk"
+
+          {
+            echo "ANDROID_HOME=$sdk_root"
+            echo "ANDROID_SDK_ROOT=$sdk_root"
+            echo "ANDROID_NDK_HOME=$sdk_root/ndk/$ndk_version"
+            echo "ANDROID_NDK_VERSION=$ndk_version"
+            echo "ANDROID_TARGET_SDK_VERSION=$target_sdk"
+          } >> "$GITHUB_ENV"
+
+      - name: Check out build dependencies
+        shell: bash
+        run: |
+          set -euo pipefail
+          git clone --depth 1 https://github.com/Martchus/cpp-utilities.git sources/c++utilities
+          git clone --depth 1 https://github.com/Martchus/qtutilities.git sources/qtutilities
+          git clone --depth 1 https://github.com/Martchus/qtforkawesome.git sources/qtforkawesome
+          git clone --depth 1 https://github.com/Martchus/subdirs.git sources/subdirs
+          git clone --depth 1 https://github.com/ForkAwesome/Fork-Awesome.git sources/forkawesome
+          mkdir -p sources/syncthingtray/syncthing/go/src/github.com/syncthing
+          git clone --depth 1 --branch libsyncthing-latest \
+            https://github.com/Martchus/syncthing.git \
+            sources/syncthingtray/syncthing/go/src/github.com/syncthing/syncthing
+
+      - name: Build and package
+        shell: bash
+        run: |
+          set -euo pipefail
+          source_dir="$GITHUB_WORKSPACE/sources"
+          cmake_source="$source_dir/subdirs/syncthingtray"
+          forkawesome="$source_dir/forkawesome"
+          font="$forkawesome/fonts/forkawesome-webfont.woff2"
+          if [[ "$BUILD_KIND" == android ]]; then
+            font="$forkawesome/fonts/forkawesome-webfont.ttf"
+          fi
+          icon_definitions="$forkawesome/src/icons/icons.yml"
+          build_jobs="$(nproc)"
+          artifacts_dir="$GITHUB_WORKSPACE/artifacts"
+          bundle_dir="$GITHUB_WORKSPACE/package"
+          mkdir -p "$artifacts_dir"
+          rm -rf -- "$bundle_dir"
+          mkdir -p "$bundle_dir"
+          cd "$cmake_source"
+
+          version_file="$source_dir/syncthingtray/CMakeLists.txt"
+          major="$(sed -n 's/^set(META_VERSION_MAJOR[[:space:]]\{1,\}\([0-9]\{1,\}\)).*/\1/p' "$version_file" | head -n 1)"
+          minor="$(sed -n 's/^set(META_VERSION_MINOR[[:space:]]\{1,\}\([0-9]\{1,\}\)).*/\1/p' "$version_file" | head -n 1)"
+          patch="$(sed -n 's/^set(META_VERSION_PATCH[[:space:]]\{1,\}\([0-9]\{1,\}\)).*/\1/p' "$version_file" | head -n 1)"
+          if [[ -z "$major" || -z "$minor" || -z "$patch" ]]; then
+            echo "Unable to determine project version from $version_file" >&2
+            exit 1
+          fi
+          version="$major.$minor.$patch"
+
+          common_options=(
+            -DAPPEND_GIT_REVISION:BOOL=OFF
+            -DBUILTIN_TRANSLATIONS:BOOL=ON
+            -DNO_FILE_ITEM_ACTION_PLUGIN:BOOL=ON
+            -DNO_LIBSYNCTHING:BOOL=OFF
+            -DNO_PLASMOID:BOOL=ON
+            -DUSE_LIBSYNCTHING:BOOL=ON
+            -DWEBVIEW_PROVIDER:STRING=none
+            -DJS_PROVIDER:STRING=qml
+            -DFORK_AWESOME_FONT_FILE:FILEPATH="$font"
+            -DFORK_AWESOME_ICON_DEFINITIONS:FILEPATH="$icon_definitions"
+          )
+          if [[ "$BUILD_KIND" != android ]]; then
+            common_options+=(-DUSE_BOOST_PROCESS:BOOL=ON)
+          else
+            common_options+=(-DUSE_BOOST_PROCESS:BOOL=OFF)
+          fi
+          if [[ "$BUILD_PRODUCT" == syncthingctl ]]; then
+            common_options+=(
+              -DNO_MODEL:BOOL=ON
+              -DNO_WIDGETS:BOOL=ON
+              -DNO_TRAY:BOOL=ON
+              -DQUICK_GUI:BOOL=OFF
+              -DWIDGETS_GUI:BOOL=ON
+            )
+          fi
+          if [[ "$BUILD_PRODUCT" == syncthingtray && "$BUILD_KIND" =~ ^mingw ]]; then
+            common_options+=(-DBUILD_CLI_WRAPPER:BOOL=ON)
+          fi
+          if [[ "$BUILD_KIND" =~ ^mingw && "$BUILD_TARGET" == *-qt5 ]]; then
+            common_options+=(
+              -DQT_PACKAGE_PREFIX:STRING=StaticQt5
+              -DKF_PACKAGE_PREFIX:STRING=StaticKF5
+            )
+          fi
+
+          case "$BUILD_KIND" in
+            linux)
+              export CXXFLAGS="${CXXFLAGS:-} -static-libgcc -static-libstdc++"
+              export LDFLAGS="${LDFLAGS:-} -static-libgcc -static-libstdc++"
+              set +u
+              source static-compat-environment
+              set -u
+              tool_bin="$BUILD_DIR/tool-bin"
+              mkdir -p "$tool_bin"
+              printf '#!/usr/bin/bash\nexec /usr/bin/pkg-config --static "$@"\n' > "$tool_bin/pkg-config"
+              chmod +x "$tool_bin/pkg-config"
+              export PATH="$tool_bin:$PATH"
+              static-compat-cmake -S "$cmake_source" -B "$BUILD_DIR/native" -G Ninja \
+                -DCMAKE_BUILD_TYPE:STRING=Release \
+                -DCMAKE_SKIP_INSTALL_RPATH:BOOL=ON \
+                -DQT_PACKAGE_PREFIX:STRING=Qt6 \
+                -DBoost_USE_STATIC_RUNTIME:BOOL=ON \
+                -DGLIB2_USE_PKG_CONFIG:BOOL=ON \
+                -DWAYLAND_USE_PKG_CONFIG:BOOL=ON \
+                -DCMAKE_DISABLE_FIND_PACKAGE_harfbuzz:BOOL=TRUE \
+                -DINJECT_ENV_LIST:STRING=OPENSSL_CONF= \
+                "${common_options[@]}"
+              cmake --build "$BUILD_DIR/native" --parallel "$build_jobs"
+              DESTDIR="$GITHUB_WORKSPACE/stage" cmake --install "$BUILD_DIR/native"
+              binary="$(find "$GITHUB_WORKSPACE/stage" -type f -path "*/bin/$BUILD_PRODUCT" -print -quit)"
+              if [[ -z "$binary" ]]; then
+                echo "No installed $BUILD_PRODUCT binary found under $GITHUB_WORKSPACE/stage" >&2
+                exit 1
+              fi
+              cp "$binary" "$bundle_dir/$BUILD_PRODUCT"
+              chmod 755 "$bundle_dir/$BUILD_PRODUCT"
+              : > "$bundle_dir/$BUILD_PRODUCT.stsigtool.sig"
+              : > "$bundle_dir/$BUILD_PRODUCT.openssl.sig"
+              archive_name="${BUILD_PRODUCT}-${version}-${ARCHIVE_ARCH}.tar.xz"
+              XZ_OPT='-T0 -1' tar -cJf "$artifacts_dir/$archive_name" \
+                -C "$bundle_dir" \
+                "$BUILD_PRODUCT" \
+                "$BUILD_PRODUCT.stsigtool.sig" \
+                "$BUILD_PRODUCT.openssl.sig"
+              ;;
+            linux-shared)
+              cmake -S "$cmake_source" -B "$BUILD_DIR/native" -G Ninja \
+                -DCMAKE_BUILD_TYPE:STRING=Release \
+                -DCMAKE_SKIP_INSTALL_RPATH:BOOL=ON \
+                -DQT_PACKAGE_PREFIX:STRING=Qt6 \
+                -DGLIB2_USE_PKG_CONFIG:BOOL=ON \
+                -DWAYLAND_USE_PKG_CONFIG:BOOL=ON \
+                -DCMAKE_DISABLE_FIND_PACKAGE_harfbuzz:BOOL=TRUE \
+                -DINJECT_ENV_LIST:STRING=OPENSSL_CONF= \
+                "${common_options[@]}"
+              cmake --build "$BUILD_DIR/native" --parallel "$build_jobs"
+              DESTDIR="$GITHUB_WORKSPACE/stage" cmake --install "$BUILD_DIR/native"
+              binary="$(find "$GITHUB_WORKSPACE/stage" -type f -path "*/bin/$BUILD_PRODUCT" -print -quit)"
+              if [[ -z "$binary" ]]; then
+                echo "No installed $BUILD_PRODUCT binary found under $GITHUB_WORKSPACE/stage" >&2
+                exit 1
+              fi
+              cp "$binary" "$bundle_dir/$BUILD_PRODUCT"
+              chmod 755 "$bundle_dir/$BUILD_PRODUCT"
+              : > "$bundle_dir/$BUILD_PRODUCT.stsigtool.sig"
+              : > "$bundle_dir/$BUILD_PRODUCT.openssl.sig"
+              archive_name="${BUILD_PRODUCT}-${version}-${ARCHIVE_ARCH}.tar.xz"
+              XZ_OPT='-T0 -1' tar -cJf "$artifacts_dir/$archive_name" \
+                -C "$bundle_dir" \
+                "$BUILD_PRODUCT" \
+                "$BUILD_PRODUCT.stsigtool.sig" \
+                "$BUILD_PRODUCT.openssl.sig"
+              ;;
+            mingw|mingw-clang)
+              if [[ "$BUILD_KIND" == mingw-clang ]]; then
+                set +u
+                source /usr/bin/mingw-clang-env aarch64-w64-mingw32
+                set -u
+                export MINGW_W64_CLANG_TARGET=aarch64-w64-mingw32
+              fi
+              cmake --preset "$BUILD_PRESET" "${common_options[@]}"
+              cmake --build --preset "$BUILD_PRESET" --parallel "$build_jobs"
+              DESTDIR="$GITHUB_WORKSPACE/stage" \
+                cmake --build --preset "$BUILD_PRESET" \
+                  --target install-mingw-w64-strip --parallel "$build_jobs"
+              main_exe="$(find "$GITHUB_WORKSPACE/stage" -type f -name "${BUILD_PRODUCT}.exe" -print -quit)"
+              if [[ -z "$main_exe" ]]; then
+                echo "No installed ${BUILD_PRODUCT}.exe found under $GITHUB_WORKSPACE/stage" >&2
+                exit 1
+              fi
+              base_name="$BUILD_PRODUCT"
+              if [[ "$BUILD_TARGET" == *-qt5 ]]; then
+                base_name="${base_name}-qt5"
+              fi
+              packaged_main="${base_name}.exe"
+              cp "$main_exe" "$bundle_dir/$packaged_main"
+              : > "$bundle_dir/$packaged_main.stsigtool.sig"
+              : > "$bundle_dir/$packaged_main.openssl.sig"
+              license_name="syncthingtray-${version}-${ARCHIVE_ARCH}-LICENSES.md"
+              cp "$source_dir/syncthingtray/LICENSES-windows-distribution.md" \
+                "$bundle_dir/$license_name"
+              zip_files=(
+                "$packaged_main"
+                "$license_name"
+                "$packaged_main.stsigtool.sig"
+                "$packaged_main.openssl.sig"
+              )
+              if [[ "$BUILD_PRODUCT" == syncthingtray ]]; then
+                cli_exe="$(find "$GITHUB_WORKSPACE/stage" -type f -name "${BUILD_PRODUCT}-cli.exe" -print -quit)"
+                if [[ -z "$cli_exe" ]]; then
+                  echo "No installed ${BUILD_PRODUCT}-cli.exe found under $GITHUB_WORKSPACE/stage" >&2
+                  exit 1
+                fi
+                packaged_cli="${base_name}-cli.exe"
+                cp "$cli_exe" "$bundle_dir/$packaged_cli"
+                : > "$bundle_dir/$packaged_cli.stsigtool.sig"
+                : > "$bundle_dir/$packaged_cli.openssl.sig"
+                zip_files+=(
+                  "$packaged_cli"
+                  "$packaged_cli.stsigtool.sig"
+                  "$packaged_cli.openssl.sig"
+                )
+              fi
+              archive_name="${base_name}-${version}-${ARCHIVE_ARCH}.exe.zip"
+              (
+                cd "$bundle_dir"
+                zip -qr "$artifacts_dir/$archive_name" "${zip_files[@]}"
+              )
+              ;;
+            android)
+              set +u
+              source /usr/bin/android-env "$ANDROID_ARCH"
+              set -u
+              export ANDROID_HOME=/opt/android-sdk
+              export ANDROID_SDK_ROOT="$ANDROID_HOME"
+              export ANDROID_NDK_HOME="$ANDROID_HOME/ndk/$ANDROID_NDK_VERSION"
+              keytool_bin="$(command -v keytool || true)"
+              if [[ -z "$keytool_bin" ]]; then
+                keytool_bin="$(find /usr/lib/jvm -type f -name keytool -print -quit)"
+              fi
+              if [[ -z "$keytool_bin" ]]; then
+                echo "keytool is required to sign the Android APK" >&2
+                exit 1
+              fi
+              keystore_path="$BUILD_DIR/android-debug.keystore"
+              mkdir -p "$BUILD_DIR"
+              if [[ ! -f "$keystore_path" ]]; then
+                "$keytool_bin" -genkeypair -noprompt \
+                  -keystore "$keystore_path" \
+                  -alias androiddebugkey \
+                  -storepass android -keypass android \
+                  -keyalg RSA -keysize 2048 -validity 10000 \
+                  -dname "CN=Android Debug,O=Android,C=US"
+              fi
+              export QT_ANDROID_KEYSTORE_PATH="$keystore_path"
+              export QT_ANDROID_KEYSTORE_ALIAS=androiddebugkey
+              export QT_ANDROID_KEYSTORE_STORE_PASS=android
+              export QT_ANDROID_KEYSTORE_KEY_PASS=android
+              cmake --preset arch-android \
+                "${common_options[@]}" \
+                -DSYNCTHINGTRAY_ANDROID_TARGET_SDK_VERSION="$ANDROID_TARGET_SDK_VERSION" \
+                -DMETA_PROJECT_RDNS_OVERRIDE:STRING="io.github.martchus.syncthingtray.ci" \
+                -DMETA_APP_NAME_QUICK_GUI:STRING="Syncthing App CI" \
+                -DEXTENDED_CLIENT_AREA:BOOL=ON
+              cmake --build --preset arch-android --parallel "$build_jobs"
+              apk_dir="$BUILD_DIR/syncthingtray/arch-android-${ANDROID_ABI}/syncthingtray/tray/android-build/build/outputs"
+              apk="$(find "$apk_dir" -type f -name '*signed.apk' -print -quit)"
+              if [[ -z "$apk" ]]; then
+                echo "No signed APK was produced under $apk_dir" >&2
+                exit 1
+              fi
+              cp "$apk" "$bundle_dir/syncthingtray.apk"
+              archive_name="${BUILD_PRODUCT}-${version}-${ARCHIVE_ARCH}-linux-android28.apk.zip"
+              (
+                cd "$bundle_dir"
+                zip -qr "$artifacts_dir/$archive_name" syncthingtray.apk
+              )
+              ;;
+            *)
+              echo "Unknown build kind: $BUILD_KIND" >&2
+              exit 1
+              ;;
+          esac
+
+          (
+            cd "$artifacts_dir"
+            find . -type f ! -name SHA256SUMS -print0 \
+              | sort -z \
+              | xargs -0 sha256sum > SHA256SUMS
+          )
+
+      - name: Upload build artifact
+        uses: actions/upload-artifact@v7
+        with:
+          name: ${{ matrix.product }}-${{ matrix.target }}-${{ github.sha }}
+          path: artifacts/*
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 30

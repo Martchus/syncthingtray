@@ -14,6 +14,33 @@ To avoid building c++utilities/qtutilities/qtforkawesome separately, follow the 
 [various build variables](https://github.com/Martchus/cpp-utilities/blob/master/doc/buildvariables.md) which
 can be passed to CMake to influence the build.
 
+### Continuous integration builds
+The [GitHub Actions workflow](../.github/workflows/build.yml) builds Linux x86_64 (static and shared), Windows
+i686/x86_64/aarch64 (Qt 5/6), and Android x86_64/aarch64 targets. It also builds the CLI for Linux x86_64 and
+Windows i686/x86_64/aarch64.
+
+Jobs run in dedicated Arch Linux container images built by the
+[container image workflow](../.github/workflows/build-container.yml), sourced from the corresponding PKGBUILD in
+[Martchus/PKGBUILDs](https://github.com/Martchus/PKGBUILDs).
+The PKGBUILDs revision is pinned for reproducibility. The container images are rebuilt when their build inputs
+change (the dependency installer under `.github/ci/`, the container `Dockerfile` under `.github/container/`, or
+`.github/workflows/build-container.yml`), on a weekly schedule, via manual dispatch, or when an optional
+`pkgbuilds-updated` repository dispatch event is sent from the PKGBUILDs repository (or another caller with a
+suitable token) after its PKGBUILDs are updated. The event's `client_payload.ref` can specify the new PKGBUILDs
+commit SHA; otherwise the pinned revision is used.
+
+Android SDK/NDK components are installed at job time via `sdkmanager` because Google's terms of service
+[prohibit redistribution](https://developer.android.com/studio/terms.html#3) of the Android SDK/NDK; container
+images satisfy their package metadata with `pacman --assume-installed`.
+
+Uploaded archives match the release filenames and flat layout. Linux/Windows binaries include empty
+`.stsigtool.sig`/`.openssl.sig` placeholders (CI lacks release signing keys). Android archives contain only the
+signed APK (signed with a CI-generated debug keystore). CI APKs append `.ci` to the normal Android application
+ID and use the application name "Syncthing App CI" so they are co-installable with releases. Each job uploads a
+`SHA256SUMS` file. Tray bundles omit `syncthingctl` (separate CLI bundles).
+
+Build artifacts and checksums are uploaded as workflow artifacts with read-only repository access.
+
 ### Configuration of UI types
 Syncthing Tray supports a Qt Widgets based UI (enabled via the CMake argument `-DWIDGETS_GUI=ON`) and a
 Qt Quick based UI (enabled via the CMake argument `-DQUICK_GUI=ON`):
@@ -69,7 +96,7 @@ The launcher uses these libraries by default to handle sub processes correctly (
 When using Boost.Process, the executable directory will also be appended to the search paths used when looking
 up the location of relative program paths.
 
-Add `-DUSE_BOOST_PROCESS:BOOL:OFF` to the CMake arguments to get rid of the dependency to Boost libraries.
+Add `-DUSE_BOOST_PROCESS:BOOL=OFF` to the CMake arguments to disable Boost.Process and remove the dependency on Boost libraries.
 This disables handling sub processes and considering the executable directory. The built-in launcher will still
 generally work as `QProcess` (from Qt Core) is used instead.
 
