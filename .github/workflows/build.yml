@@ -1,7 +1,9 @@
 name: Build all release targets
 
 on:
-  push:
+  pull_request:
+    branches:
+      - master
   workflow_dispatch:
     inputs:
       rebuild_images:
@@ -30,10 +32,13 @@ jobs:
         id: filter
         shell: bash
         env:
-          BEFORE_SHA: ${{ github.event.before }}
-          HEAD_SHA: ${{ github.sha }}
           EVENT_NAME: ${{ github.event_name }}
           REBUILD_IMAGES: ${{ inputs.rebuild_images }}
+          PUSH_BEFORE_SHA: ${{ github.event.before }}
+          PUSH_HEAD_SHA: ${{ github.sha }}
+          PR_BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          PR_HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          IS_FORK: ${{ github.event.pull_request.head.repo.fork }}
         run: |
           set -euo pipefail
           echo "image_repository=ghcr.io/${GITHUB_REPOSITORY_OWNER,,}/syncthingtray-ci" >> "$GITHUB_OUTPUT"
@@ -41,15 +46,37 @@ jobs:
             echo "changed=$REBUILD_IMAGES" >> "$GITHUB_OUTPUT"
             exit 0
           fi
-          if [[ -z "$BEFORE_SHA" || "$BEFORE_SHA" =~ ^0+$ ]] || ! git cat-file -e "${BEFORE_SHA}^{commit}" 2>/dev/null; then
-            # New branch push: compare against base branch (master) instead of rebuilding unconditionally
-            git fetch --no-tags --prune --depth=1 origin master 2>/dev/null || true
-            if git cat-file -e "origin/master^{commit}" 2>/dev/null; then
-              BEFORE_SHA="origin/master"
-            else
-              # Fallback: no base branch available, rebuild
-              echo "changed=true" >> "$GITHUB_OUTPUT"
+          if [[ "$EVENT_NAME" == pull_request ]]; then
+            # Pull requests from forks cannot rebuild container images because GITHUB_TOKEN
+            # has read-only access to GitHub Container Registry (ghcr.io) in fork contexts.
+            # Skip container builds to prevent permission errors and rely on existing images.
+            if [[ "$IS_FORK" == "true" ]]; then
+              echo "Pull request is from a fork; skipping container rebuild because GITHUB_TOKEN has read-only access."
+              echo "changed=false" >> "$GITHUB_OUTPUT"
               exit 0
+            fi
+            BEFORE_SHA="$PR_BASE_SHA"
+            HEAD_SHA="$PR_HEAD_SHA"
+            if ! git cat-file -e "${BEFORE_SHA}^{commit}" 2>/dev/null; then
+              git fetch --no-tags --prune --depth=1 origin "$BEFORE_SHA" 2>/dev/null || true
+            fi
+            if ! git cat-file -e "${HEAD_SHA}^{commit}" 2>/dev/null; then
+              git fetch --no-tags --prune --depth=1 origin "$HEAD_SHA" 2>/dev/null || true
+            fi
+          else
+            # Handles push events (e.g. if re-enabled in the future)
+            BEFORE_SHA="$PUSH_BEFORE_SHA"
+            HEAD_SHA="$PUSH_HEAD_SHA"
+            if [[ -z "$BEFORE_SHA" || "$BEFORE_SHA" =~ ^0+$ ]] || ! git cat-file -e "${BEFORE_SHA}^{commit}" 2>/dev/null; then
+              # New branch push: compare against base branch (master) instead of rebuilding unconditionally
+              git fetch --no-tags --prune --depth=1 origin master 2>/dev/null || true
+              if git cat-file -e "origin/master^{commit}" 2>/dev/null; then
+                BEFORE_SHA="origin/master"
+              else
+                # Fallback: no base branch available, rebuild
+                echo "changed=true" >> "$GITHUB_OUTPUT"
+                exit 0
+              fi
             fi
           fi
           if git diff --name-only "$BEFORE_SHA" "$HEAD_SHA" -- \
