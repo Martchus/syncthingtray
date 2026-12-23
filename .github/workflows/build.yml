@@ -326,6 +326,7 @@ jobs:
             sources/syncthingtray/syncthing/go/src/github.com/syncthing/syncthing
 
       - name: Build and package
+        id: build
         shell: bash
         run: |
           set -euo pipefail
@@ -577,7 +578,39 @@ jobs:
               | xargs -0 sha256sum > SHA256SUMS
           )
 
+      - name: Run tests
+        if: matrix.kind == 'linux' || matrix.kind == 'linux-shared'
+        shell: bash
+        run: |
+          set -euo pipefail
+          build_jobs="$(nproc)"
+          if [[ "$BUILD_KIND" == linux ]]; then
+            export CXXFLAGS="${CXXFLAGS:-} -static-libgcc -static-libstdc++"
+            export LDFLAGS="${LDFLAGS:-} -static-libgcc -static-libstdc++"
+            set +u
+            source static-compat-environment
+            set -u
+            export PATH="$BUILD_DIR/tool-bin:$PATH"
+          fi
+          export HOME="$(mktemp -p "$BUILD_DIR" -d testhome.XXX)"
+          export QT_QPA_PLATFORM=offscreen
+          export QT_QPA_PLATFORMTHEME=
+          ephemeral_port=$(comm -23 <(seq 49152 65535) <(ss -Htan | awk '{print $4}' | awk -F':' '{print $NF}' | grep -E '^[0-9]+$' | sort -u) | shuf -n 1)
+          export SYNCTHING_PORT="$ephemeral_port"
+          export SYNCTHING_TEST_TIMEOUT_FACTOR=3
+          cmake --build "$BUILD_DIR/native" --target tests --parallel "$build_jobs"
+          ctest_flags=(
+            --test-dir "$BUILD_DIR/native"
+            --output-on-failure
+            --parallel "$build_jobs"
+          )
+          if [[ "$BUILD_KIND" == linux ]]; then
+            ctest_flags+=(--exclude-regex 'app_tests')
+          fi
+          ctest "${ctest_flags[@]}"
+
       - name: Upload build artifact
+        if: always() && steps.build.outcome == 'success'
         uses: actions/upload-artifact@v7
         with:
           name: ${{ matrix.product }}-${{ matrix.target }}-${{ github.sha }}

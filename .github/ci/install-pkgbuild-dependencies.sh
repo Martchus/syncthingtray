@@ -12,6 +12,7 @@ assume_installed=("$@")
 
 depends=()
 makedepends=()
+checkdepends=()
 if [[ -n $pkgbuild ]]; then
     # PKGBUILD files only define variables and functions at source time. They
     # may reference unset optional environment variables such as
@@ -36,6 +37,7 @@ fi
 packages=(
     "${depends[@]}"
     "${makedepends[@]}"
+    "${checkdepends[@]}"
     "${extra_packages[@]}"
     base-devel cmake curl git go ninja python unzip zip xz
 )
