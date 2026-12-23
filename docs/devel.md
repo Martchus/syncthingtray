@@ -62,6 +62,15 @@ Each job uploads a `SHA256SUMS` file. Tray bundles omit `syncthingctl` (separate
 
 Build artifacts and checksums are uploaded as workflow artifacts with read-only repository access.
 
+##### Windows installer artifacts
+An additional `installer` job runs on `windows-latest`, downloads the Windows build artifacts, generates an `.ico` from the bundled PNG, and compiles an Inno Setup installer per target. The installer:
+* bundles the tray executable (and `syncthingtray-cli.exe` for tray targets)
+* installs the distribution license (`LICENSES.md`)
+* creates Start Menu and optional Desktop shortcuts
+* does not add autostart entries — the application handles autostart at runtime via its settings
+
+Installer filenames follow the pattern `<base>-<version>-<archive_arch>_setup.exe` (e.g. `syncthingtray-2.1.11-x86_64-w64-mingw32_setup.exe`). These are uploaded as separate workflow artifacts alongside the ZIP archives.
+
 #### Using CI images for local development
 You can download the images also for local development, e.g. to reproduce CI failures locally or to build for
 targets like Android. With `podman`, the images can be downloaded like this:
