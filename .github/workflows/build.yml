@@ -635,3 +635,147 @@ jobs:
           if-no-files-found: error
           compression-level: 0
           retention-days: 30
+
+  installer:
+    needs: [build]
+    if: ${{ always() && needs.build.result == 'success' }}
+    runs-on: windows-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        include:
+          - target: windows-i686-qt5
+            product: syncthingtray
+            archive_arch: i686-w64-mingw32
+            arch_allowed: ""
+            arch_64bit: ""
+            base_name: syncthingtray
+          - target: windows-x86_64-qt5
+            product: syncthingtray
+            archive_arch: x86_64-w64-mingw32
+            arch_allowed: x64compatible
+            arch_64bit: x64compatible
+            base_name: syncthingtray
+          - target: windows-x86_64-qt6
+            product: syncthingtray
+            archive_arch: x86_64-w64-mingw32
+            arch_allowed: x64compatible
+            arch_64bit: x64compatible
+            base_name: syncthingtray-qt6
+          - target: windows-aarch64-qt6
+            product: syncthingtray
+            archive_arch: aarch64-w64-mingw32
+            arch_allowed: arm64 and x64compatible
+            arch_64bit: arm64
+            base_name: syncthingtray-qt6
+          - target: windows-i686-qt5
+            product: syncthingctl
+            archive_arch: i686-w64-mingw32
+            arch_allowed: ""
+            arch_64bit: ""
+            base_name: syncthingctl
+          - target: windows-x86_64-qt5
+            product: syncthingctl
+            archive_arch: x86_64-w64-mingw32
+            arch_allowed: x64compatible
+            arch_64bit: x64compatible
+            base_name: syncthingctl
+          - target: windows-x86_64-qt6
+            product: syncthingctl
+            archive_arch: x86_64-w64-mingw32
+            arch_allowed: x64compatible
+            arch_64bit: x64compatible
+            base_name: syncthingctl
+          - target: windows-aarch64-qt6
+            product: syncthingctl
+            archive_arch: aarch64-w64-mingw32
+            arch_allowed: arm64 and x64compatible
+            arch_64bit: arm64
+            base_name: syncthingctl
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+
+      - name: Download Windows artifacts
+        uses: actions/download-artifact@v5
+        with:
+          pattern: ${{ matrix.product }}-${{ matrix.target }}-*
+          path: artifacts
+          merge-multiple: true
+
+      - name: Extract version
+        id: version
+        shell: pwsh
+        run: |
+          $cmake = Get-Content CMakeLists.txt -Raw
+          $major = [regex]::Match($cmake, '(?m)^set\(META_VERSION_MAJOR\s+(\d+)\)').Groups[1].Value
+          $minor = [regex]::Match($cmake, '(?m)^set\(META_VERSION_MINOR\s+(\d+)\)').Groups[1].Value
+          $patch = [regex]::Match($cmake, '(?m)^set\(META_VERSION_PATCH\s+(\d+)\)').Groups[1].Value
+          if (-not $major -or -not $minor -or -not $patch) { Write-Error "Version not found in CMakeLists.txt"; exit 1 }
+          $version = "$major.$minor.$patch"
+          "version=$version" | Out-File -FilePath $env:GITHUB_OUTPUT -Encoding utf8 -Append
+
+      - name: Install Inno Setup
+        shell: pwsh
+        run: |
+          choco install innosetup -y --version 6.3.0
+          "C:\Program Files (x86)\Inno Setup 6\ISCC.exe" /?
+
+      - name: Install Pillow
+        shell: pwsh
+        run: |
+          pip install Pillow
+
+      - name: Generate icon
+        shell: pwsh
+        run: |
+          python installer\make-icon.py tray\resources\icons\hicolor\256x256\apps\syncthingtray.png installer\syncthingtray.ico
+
+      - name: Prepare installer inputs
+        id: inputs
+        shell: pwsh
+        run: |
+          $version = "${{ steps.version.outputs.version }}"
+          $sourceDir = "$(Resolve-Path artifacts\${{ matrix.product }}-${{ matrix.target }}-*)"
+          New-Item -ItemType Directory -Force -Path installer-output | Out-Null
+          $outputDir = "$(Resolve-Path installer-output)"
+          $outputBase = "${{ matrix.base_name }}-$version-${{ matrix.archive_arch }}_setup"
+          $exeName = "${{ matrix.base_name }}.exe"
+          $cliExeName = "${{ matrix.product == 'syncthingtray' && '${{ matrix.base_name }}-cli.exe' || '' }}"
+          $licenseFile = "$sourceDir\syncthingtray-$version-${{ matrix.archive_arch }}-LICENSES.md"
+          "sourceDir=$sourceDir" | Out-File -FilePath $env:GITHUB_OUTPUT -Encoding utf8 -Append
+          "outputDir=$outputDir" | Out-File -FilePath $env:GITHUB_OUTPUT -Encoding utf8 -Append
+          "outputBaseFilename=$outputBase" | Out-File -FilePath $env:GITHUB_OUTPUT -Encoding utf8 -Append
+          "exeName=$exeName" | Out-File -FilePath $env:GITHUB_OUTPUT -Encoding utf8 -Append
+          "cliExeName=$cliExeName" | Out-File -FilePath $env:GITHUB_OUTPUT -Encoding utf8 -Append
+          "licenseFile=$licenseFile" | Out-File -FilePath $env:GITHUB_OUTPUT -Encoding utf8 -Append
+
+      - name: Compile installer
+        shell: pwsh
+        run: |
+          $defines = @(
+            "/dMyAppVersion=${{ steps.version.outputs.version }}",
+            "/dSourceDir=${{ steps.inputs.outputs.sourceDir }}",
+            "/dOutputDir=${{ steps.inputs.outputs.outputDir }}",
+            "/dOutputBaseFilename=${{ steps.inputs.outputs.outputBaseFilename }}",
+            "/dExeName=${{ steps.inputs.outputs.exeName }}",
+            "/dCliExeName=${{ steps.inputs.outputs.cliExeName }}",
+            "/dLicenseFile=${{ steps.inputs.outputs.licenseFile }}",
+            "/dArchAllowed=${{ matrix.arch_allowed }}",
+            "/dArch64Bit=${{ matrix.arch_64bit }}"
+          )
+          & "C:\Program Files (x86)\Inno Setup 6\ISCC.exe" $defines installer\syncthingtray.iss
+
+      - name: Upload installer artifact
+        uses: actions/upload-artifact@v7
+        with:
+          name: ${{ matrix.base_name }}-${{ steps.version.outputs.version }}-${{ matrix.archive_arch }}_setup
+          path: installer-output/*
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 30
