@@ -37,10 +37,13 @@ fi
 packages=(
     "${depends[@]}"
     "${makedepends[@]}"
-    "${checkdepends[@]}"
     "${extra_packages[@]}"
     base-devel cmake curl git go ninja python unzip zip xz
 )
+
+if [[ "${INSTALL_CHECKDEPENDS:-false}" == "true" ]]; then
+    packages+=("${checkdepends[@]}")
+fi
 
 mapfile -t packages < <(
     printf '%s\n' "${packages[@]}" |

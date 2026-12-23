@@ -25,8 +25,10 @@ jobs:
         include:
           - variant: linux-static
             pkgbuild: syncthingtray/static-compat/PKGBUILD
+            install_checkdepends: true
           - variant: linux-shared
             pkgbuild: syncthingtray/default/PKGBUILD
+            install_checkdepends: true
           - variant: windows-qt5
             pkgbuild: syncthingtray/mingw-w64/PKGBUILD
             extra_packages: mingw-w64-cmake-static
@@ -76,5 +78,6 @@ jobs:
             PKGBUILDS_REF=${{ github.event.client_payload.ref || env.PKGBUILDS_REF }}
             ASSUME_INSTALLED=${{ matrix.assume_installed }}
             EXTRA_PACKAGES=${{ matrix.extra_packages }}
+            INSTALL_CHECKDEPENDS=${{ matrix.install_checkdepends || false }}
           cache-from: type=gha
           cache-to: type=gha,mode=max
