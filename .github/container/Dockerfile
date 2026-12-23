@@ -6,6 +6,7 @@ ARG PKGBUILD_PATH=
 ARG PKGBUILD_CONVERT_TO=
 ARG ASSUME_INSTALLED=
 ARG EXTRA_PACKAGES=
+ARG INSTALL_CHECKDEPENDS=false
 
 COPY .github/ci/install-pkgbuild-dependencies.sh /usr/local/bin/install-pkgbuild-dependencies.sh
 
@@ -29,7 +30,7 @@ RUN chmod +x /usr/local/bin/install-pkgbuild-dependencies.sh \
     fi \
  && pkgbuild= \
  && if [ -n "$PKGBUILD_PATH" ]; then pkgbuild="/tmp/PKGBUILDs/$PKGBUILD_PATH"; fi \
- && EXTRA_PACKAGES="$EXTRA_PACKAGES" /usr/local/bin/install-pkgbuild-dependencies.sh \
+ && INSTALL_CHECKDEPENDS="$INSTALL_CHECKDEPENDS" EXTRA_PACKAGES="$EXTRA_PACKAGES" /usr/local/bin/install-pkgbuild-dependencies.sh \
         "$pkgbuild" $ASSUME_INSTALLED \
  && pacman -Scc --noconfirm \
  && rm -rf /tmp/PKGBUILDs /var/cache/pacman/pkg/* /usr/share/man/*
