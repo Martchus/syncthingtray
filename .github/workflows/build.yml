@@ -311,6 +311,18 @@ jobs:
             echo "ANDROID_TARGET_SDK_VERSION=$target_sdk"
           } >> "$GITHUB_ENV"
 
+      - name: Cache Gradle dependencies
+        if: matrix.kind == 'android'
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.gradle/caches
+            ~/.gradle/wrapper
+          key: gradle-${{ matrix.target }}-${{ hashFiles('sources/syncthingtray/tray/android/build.gradle') }}
+          restore-keys: |
+            gradle-${{ matrix.target }}-
+            gradle-android-
+
       - name: Check out build dependencies
         shell: bash
         run: |
