@@ -340,6 +340,8 @@ jobs:
       - name: Build and package
         id: build
         shell: bash
+        env:
+          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
         run: |
           set -euo pipefail
           source_dir="$GITHUB_WORKSPACE/sources"
@@ -535,23 +537,26 @@ jobs:
               export ANDROID_HOME=/opt/android-sdk
               export ANDROID_SDK_ROOT="$ANDROID_HOME"
               export ANDROID_NDK_HOME="$ANDROID_HOME/ndk/$ANDROID_NDK_VERSION"
-              keytool_bin="$(command -v keytool || true)"
-              if [[ -z "$keytool_bin" ]]; then
-                keytool_bin="$(find /usr/lib/jvm -type f -name keytool -print -quit)"
-              fi
-              if [[ -z "$keytool_bin" ]]; then
-                echo "keytool is required to sign the Android APK" >&2
-                exit 1
-              fi
               keystore_path="$BUILD_DIR/android-debug.keystore"
               mkdir -p "$BUILD_DIR"
-              if [[ ! -f "$keystore_path" ]]; then
+              if [[ -n "${ANDROID_KEYSTORE_BASE64:-}" ]]; then
+                echo "$ANDROID_KEYSTORE_BASE64" | base64 -d > "$keystore_path"
+              elif [[ ! -f "$keystore_path" ]]; then
+                echo "::warning::ANDROID_KEYSTORE_BASE64 secret is not set; generating a temporary Android debug keystore. Built APKs will have different signatures across runs."
+                keytool_bin="$(command -v keytool || true)"
+                if [[ -z "$keytool_bin" ]]; then
+                  keytool_bin="$(find /usr/lib/jvm -type f -name keytool -print -quit)"
+                fi
+                if [[ -z "$keytool_bin" ]]; then
+                  echo "keytool is required to sign the Android APK" >&2
+                  exit 1
+                fi
                 "$keytool_bin" -genkeypair -noprompt \
                   -keystore "$keystore_path" \
                   -alias androiddebugkey \
                   -storepass android -keypass android \
-                  -keyalg RSA -keysize 2048 -validity 10000 \
-                  -dname "CN=Android Debug,O=Android,C=US"
+                  -keyalg RSA -keysize 4096 -validity 10000 \
+                  -dname "CN=Syncthing Tray CI Debug,O=Syncthing Tray,C=US"
               fi
               export QT_ANDROID_KEYSTORE_PATH="$keystore_path"
               export QT_ANDROID_KEYSTORE_ALIAS=androiddebugkey
