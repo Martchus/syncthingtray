@@ -35,9 +35,30 @@ images satisfy their package metadata with `pacman --assume-installed`.
 
 Uploaded archives match the release filenames and flat layout. Linux/Windows binaries include empty
 `.stsigtool.sig`/`.openssl.sig` placeholders (CI lacks release signing keys). Android archives contain only the
-signed APK (signed with a CI-generated debug keystore). CI APKs append `.ci` to the normal Android application
-ID and use the application name "Syncthing App CI" so they are co-installable with releases. Each job uploads a
-`SHA256SUMS` file. Tray bundles omit `syncthingctl` (separate CLI bundles).
+signed APK. CI APKs append `.ci` to the normal Android application ID and use the application name
+"Syncthing App CI" so they are co-installable with releases. In the main repository, CI signs the APK using a
+consistent debug keystore provided via the `ANDROID_KEYSTORE_BASE64` repository secret so that APKs can be
+installed as updates over previous CI builds without uninstalling first.
+
+Because GitHub Actions does not expose secrets to workflows triggered by pull requests from forks for security
+reasons, the workflow falls back to generating a temporary keypair on the fly (and emits a workflow warning).
+
+If you want to create a PR from your fork and want consistent signing keys for your own CI runs you can generate
+a keystore:
+
+```sh
+keytool -genkeypair -noprompt \
+  -keystore ci-debug.keystore \
+  -alias androiddebugkey \
+  -storepass android -keypass android \
+  -keyalg RSA -keysize 4096 -validity 10000 \
+  -dname "CN=Syncthing Tray CI Debug,O=Syncthing Tray,C=US"
+base64 -w0 ci-debug.keystore
+```
+
+Then add the resulting base64 string as the repository secret `ANDROID_KEYSTORE_BASE64` in your fork.
+
+Each job uploads a `SHA256SUMS` file. Tray bundles omit `syncthingctl` (separate CLI bundles).
 
 Build artifacts and checksums are uploaded as workflow artifacts with read-only repository access.
 
