@@ -42,8 +42,8 @@
         <location filename="../syncthingdiractions.cpp" line="81"/>
         <source>%1 item(s) out-of-sync</source>
         <translation>
-            <numerusform>%1 élément non synchronisé</numerusform>
-            <numerusform>%1 éléments non synchronisés</numerusform>
+            <numerusform>%1 élément hors synchronisation</numerusform>
+            <numerusform>%1 éléments hors synchronisation</numerusform>
         </translation>
     </message>
 </context>

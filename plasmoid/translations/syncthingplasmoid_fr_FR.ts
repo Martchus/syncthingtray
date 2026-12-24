@@ -58,6 +58,11 @@
         <source>Advanced config</source>
         <translation>Configuration avancée</translation>
     </message>
+    <message>
+        <location filename="../package6/contents/ui/DevicesPage.qml" line="14"/>
+        <source>device</source>
+        <translation>appareil</translation>
+    </message>
 </context>
 <context>
     <name>DirectoriesPage</name>
@@ -123,7 +128,7 @@
     <message>
         <location filename="../package6/contents/ui/DirectoriesPage.qml" line="208"/>
         <source>Show/edit ignore patterns</source>
-        <translation>Afficher/modifier les modèles d'exclusion</translation>
+        <translation>Afficher/modifier les motifs d'exclusion</translation>
     </message>
     <message>
         <location filename="../package6/contents/ui/DirectoriesPage.qml" line="190"/>
@@ -139,6 +144,11 @@
         <location filename="../package6/contents/ui/DirectoriesPage.qml" line="224"/>
         <source>Advanced config</source>
         <translation>Configuration avancée</translation>
+    </message>
+    <message>
+        <location filename="../package6/contents/ui/DirectoriesPage.qml" line="14"/>
+        <source>folder</source>
+        <translation>dossier</translation>
     </message>
 </context>
 <context>
@@ -215,6 +225,11 @@
         <location filename="../package6/contents/ui/FullRepresentation.qml" line="112"/>
         <source>Toggle filter</source>
         <translation>Basculer le filtre</translation>
+    </message>
+    <message>
+        <location filename="../package6/contents/ui/FullRepresentation.qml" line="142"/>
+        <source>Add %1</source>
+        <translation>Ajouter %1</translation>
     </message>
 </context>
 <context>

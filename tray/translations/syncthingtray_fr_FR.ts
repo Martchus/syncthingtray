@@ -108,7 +108,7 @@
     <message>
         <location filename="../gui/dirview.cpp" line="115"/>
         <source>Show/edit ignore patterns</source>
-        <translation>Afficher/modifier les modèles d&apos;exclusion</translation>
+        <translation>Afficher/modifier les motifs d&apos;exclusion</translation>
     </message>
 </context>
 <context>

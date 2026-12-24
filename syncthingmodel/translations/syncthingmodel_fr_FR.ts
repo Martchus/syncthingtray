@@ -65,7 +65,7 @@
     <message>
         <location filename="../syncthingdevicemodel.cpp" line="136"/>
         <source>Out of Sync items</source>
-        <translation>Éléments non synchronisés</translation>
+        <translation>Éléments hors synchronisation</translation>
     </message>
     <message>
         <location filename="../syncthingdevicemodel.cpp" line="142"/>
@@ -240,7 +240,7 @@
     <message>
         <location filename="../syncthingdirectorymodel.cpp" line="157"/>
         <source>Out of Sync items</source>
-        <translation>Éléments non synchronisés</translation>
+        <translation>Éléments hors synchronisation</translation>
     </message>
     <message>
         <location filename="../syncthingdirectorymodel.cpp" line="182"/>

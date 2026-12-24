@@ -110,7 +110,7 @@
     <message>
         <location filename="../quick/qml/AdvancedDirConfigPage.qml" line="23"/>
         <source>Ignore patterns</source>
-        <translation>Motifs d&apos;ignorance</translation>
+        <translation>Motifs d&apos;exclusion</translation>
     </message>
 </context>
 <context>
@@ -899,7 +899,7 @@
     <message>
         <location filename="../quick/qml/DesktopWindow.qml" line="127"/>
         <source>About</source>
-        <translation>A propos</translation>
+        <translation>À propos</translation>
     </message>
     <message>
         <location filename="../quick/qml/DesktopWindow.qml" line="133"/>
@@ -1110,7 +1110,7 @@
     <message>
         <location filename="../quick/qml/DevConfigPage.qml" line="14"/>
         <source>Introducer</source>
-        <translation>Introducer</translation>
+        <translation>Introducteur</translation>
     </message>
     <message>
         <location filename="../quick/qml/DevConfigPage.qml" line="14"/>
@@ -1575,7 +1575,7 @@
     <message>
         <location filename="../quick/qml/DirConfigPage.qml" line="15"/>
         <source>Keep initially disabled to add ignore patterns before any syncing takes place.</source>
-        <translation>Laisser initialement désactivé pour ajouter des motifs d&apos;ignorance avant toute synchronisation.</translation>
+        <translation>Laisser initialement désactivé pour ajouter des motifs d&apos;exclusion avant toute synchronisation.</translation>
     </message>
     <message>
         <location filename="../quick/qml/DirConfigPage.qml" line="27"/>
@@ -1908,7 +1908,7 @@
     <message>
         <location filename="../quick/qml/DirDelegate.qml" line="106"/>
         <source>Ignore patterns</source>
-        <translation>Motifs d&apos;ignorance</translation>
+        <translation>Motifs d&apos;exclusion</translation>
     </message>
     <message>
         <location filename="../quick/qml/DirDelegate.qml" line="111"/>
@@ -2037,7 +2037,7 @@
     <message>
         <location filename="../quick/qml/FilesPage.qml" line="170"/>
         <source>Changes to ignore patterns:</source>
-        <translation>Modifications des motifs d&apos;ignorance :</translation>
+        <translation>Modifications des motifs d&apos;exclusion :</translation>
     </message>
     <message>
         <location filename="../quick/qml/FilesPage.qml" line="185"/>
@@ -2121,7 +2121,7 @@
     <message>
         <location filename="../quick/qml/IgnorePatternPage.qml" line="9"/>
         <source>Ignore patterns of &quot;%1&quot;</source>
-        <translation>Motifs d&apos;ignorance de « %1 »</translation>
+        <translation>Motifs d&apos;exclusion de « %1 »</translation>
     </message>
     <message>
         <location filename="../quick/qml/IgnorePatternPage.qml" line="18"/>
@@ -4291,7 +4291,7 @@
     <message>
         <location filename="../misc/dbusstatusnotifier.cpp" line="49"/>
         <source>Dismiss</source>
-        <translation>Dismiss</translation>
+        <translation>Ignorer</translation>
     </message>
     <message>
         <location filename="../misc/dbusstatusnotifier.cpp" line="55"/>
@@ -5109,7 +5109,7 @@
     <message>
         <location filename="../misc/otherdialogs.cpp" line="221"/>
         <source>Manage ignore patterns (experimental)</source>
-        <translation>Gérer les motifs d&apos;ignorance (expérimental)</translation>
+        <translation>Gérer les motifs d&apos;exclusion (expérimental)</translation>
     </message>
     <message>
         <location filename="../misc/otherdialogs.cpp" line="249"/>
@@ -5129,12 +5129,12 @@
     <message>
         <location filename="../misc/otherdialogs.cpp" line="308"/>
         <source>Changes to ignore patterns:</source>
-        <translation>Modifications des motifs d&apos;ignorance :</translation>
+        <translation>Modifications des motifs d&apos;exclusion :</translation>
     </message>
     <message>
         <location filename="../misc/otherdialogs.cpp" line="356"/>
         <source>Ignore patterns of folder &quot;%1&quot;</source>
-        <translation>Motifs d&apos;ignorance du dossier « %1 »</translation>
+        <translation>Motifs d&apos;exclusion du dossier « %1 »</translation>
     </message>
     <message>
         <location filename="../misc/otherdialogs.cpp" line="409"/>
@@ -5164,7 +5164,7 @@
     <message>
         <location filename="../misc/otherdialogs.cpp" line="386"/>
         <source>Ignore patterns have been changed.</source>
-        <translation>Les motifs d&apos;ignorance ont été modifiés.</translation>
+        <translation>Les motifs d&apos;exclusion ont été modifiés.</translation>
     </message>
     <message>
         <location filename="../misc/otherdialogs.cpp" line="267"/>
@@ -5179,7 +5179,7 @@
     <message>
         <location filename="../misc/otherdialogs.cpp" line="393"/>
         <source>Unable to save ignore patterns: %1</source>
-        <translation>Impossible d&apos;enregistrer les motifs d&apos;ignorance : %1</translation>
+        <translation>Impossible d&apos;enregistrer les motifs d&apos;exclusion : %1</translation>
     </message>
 </context>
 <context>
@@ -5703,12 +5703,12 @@ Cette boîte de dialogue se ferme automatiquement lorsque le processus se termin
     <message>
         <location filename="../misc/syncthingmodels.cpp" line="259"/>
         <source>Unable to load ignore patterns: </source>
-        <translation>Impossible de charger les motifs d&apos;ignorance : </translation>
+        <translation>Impossible de charger les motifs d&apos;exclusion : </translation>
     </message>
     <message>
         <location filename="../misc/syncthingmodels.cpp" line="275"/>
         <source>Unable to save ignore patterns: </source>
-        <translation>Impossible d&apos;enregistrer les motifs d&apos;ignorance : </translation>
+        <translation>Impossible d&apos;enregistrer les motifs d&apos;exclusion : </translation>
     </message>
     <message>
         <location filename="../misc/syncthingmodels.cpp" line="348"/>
@@ -7099,7 +7099,7 @@ Cela peut se produire en raison d&apos;une incompatibilité du pilote graphique.
     <message>
         <location filename="../quick/qml/TrayView.qml" line="168"/>
         <source>Open Syncthing</source>
-        <translation>Ouvrir la synchronisation</translation>
+        <translation>Ouvrir Syncthing</translation>
     </message>
     <message>
         <location filename="../quick/qml/TrayView.qml" line="179"/>
@@ -7109,7 +7109,7 @@ Cela peut se produire en raison d&apos;une incompatibilité du pilote graphique.
     <message>
         <location filename="../quick/qml/TrayView.qml" line="190"/>
         <source>About</source>
-        <translation>A propos</translation>
+        <translation>À propos</translation>
     </message>
     <message>
         <location filename="../quick/qml/TrayView.qml" line="211"/>
