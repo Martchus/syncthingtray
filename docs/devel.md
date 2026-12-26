@@ -73,8 +73,9 @@ directives) are passed as `/d...` preprocessor definitions. The installer:
 
 Installer filenames follow the pattern `<base>-<version>-<archive_arch>_setup.exe`
 (e.g. `syncthingtray-qt5-2.1.11-i686-w64-mingw32_setup.exe`) and are uploaded as workflow artifacts alongside
-the ZIP archives. Each architecture uses its own `AppId`, so x86, x64 and ARM64 builds are installed and
-uninstalled independently.
+the ZIP archives. Each architecture uses its own `AppId` and install directory, so x86, x64 and ARM64
+builds are installed and uninstalled independently; the Qt 5 and Qt 6 builds likewise coexist and are
+listed as "Syncthing Tray (Qt 5)" and "Syncthing Tray".
 
 To compile an installer locally, install Inno Setup 6 and run, from the repository root:
 
