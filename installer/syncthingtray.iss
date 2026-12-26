@@ -57,6 +57,13 @@
 #else
   #define MyAppDisplayName MyAppName
 #endif
+; Variants that can be installed side by side also get their own directory, so
+; uninstalling one variant does not remove files the other still uses.
+#if AppSuffix != ""
+  #define MyAppDirName MyAppName + " (" + AppSuffix + ")"
+#else
+  #define MyAppDirName MyAppName
+#endif
 #define MyAppPublisher "Martchus"
 #define MyAppURL "https://martchus.github.io/syncthingtray/"
 
@@ -87,7 +94,7 @@ UninstallDisplayName={#MyAppDisplayName}
 UninstallDisplayIcon={app}\{#ExeName}
 SetupIconFile=syncthingtray.ico
 
-DefaultDirName={autopf}\{#MyAppName}
+DefaultDirName={autopf}\{#MyAppDirName}
 DefaultGroupName={#MyAppDisplayName}
 DisableProgramGroupPage=yes
 PrivilegesRequired=admin
@@ -120,16 +127,7 @@ Name: "brazilianportuguese"; MessagesFile: "compiler:Languages\BrazilianPortugue
 Name: "turkish"; MessagesFile: "compiler:Languages\Turkish.isl"
 
 [Tasks]
-Name: "startmenuicon"; Description: "{cm:CreateQuickLaunchIcon}"; GroupDescription: "{cm:AdditionalIcons}"
 Name: "desktopicon"; Description: "{cm:CreateDesktopIcon}"; GroupDescription: "{cm:AdditionalIcons}"; Flags: unchecked
-
-[InstallDelete]
-; Remove the executable of another build when switching variants in the same
-; directory, so two tray binaries never linger side by side.
-Type: files; Name: "{app}\{#ExeName}"
-#if CliExeName != ""
-Type: files; Name: "{app}\{#CliExeName}"
-#endif
 
 [Files]
 Source: "{#SourceDir}\{#ExeName}"; DestDir: "{app}"; Flags: ignoreversion
@@ -139,7 +137,7 @@ Source: "{#SourceDir}\{#CliExeName}"; DestDir: "{app}"; Flags: ignoreversion
 Source: "{#LicenseFile}"; DestDir: "{app}"; DestName: "LICENSES.md"; Flags: ignoreversion
 
 [Icons]
-Name: "{group}\{#MyAppDisplayName}"; Filename: "{app}\{#ExeName}"; Tasks: startmenuicon
+Name: "{group}\{#MyAppDisplayName}"; Filename: "{app}\{#ExeName}"
 Name: "{autodesktop}\{#MyAppDisplayName}"; Filename: "{app}\{#ExeName}"; Tasks: desktopicon
 
 [Run]
