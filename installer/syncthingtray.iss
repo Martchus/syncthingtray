@@ -69,15 +69,23 @@
 
 [Setup]
 ; Stable across versions so upgrades replace the existing installation.
-; Each architecture gets its own ID so different builds stay independently
-; installable and uninstallable.
-#if Arch64Bit == ""
-AppId={{A7C3E1F2-4B58-4D90-9C6E-2F1A8B5D7E34}
+; Architecture and variant are part of the ID because Windows keeps one
+; uninstall entry per AppId: with a shared ID the Qt 6 build would overwrite
+; the entry of an installed Qt 5 build and take over its uninstall log.
+#if AppSuffix != ""
+  #if Arch64Bit == ""
+    #define MyAppId "{{A7C3E1F2-4B58-4D90-9C6E-2F1A8B5D7E44}"
+  #else
+    #define MyAppId "{{A7C3E1F2-4B58-4D90-9C6E-2F1A8B5D7E45}"
+  #endif
 #elif Arch64Bit == "arm64"
-AppId={{A7C3E1F2-4B58-4D90-9C6E-2F1A8B5D7E36}
+  #define MyAppId "{{A7C3E1F2-4B58-4D90-9C6E-2F1A8B5D7E36}"
+#elif Arch64Bit != ""
+  #define MyAppId "{{A7C3E1F2-4B58-4D90-9C6E-2F1A8B5D7E35}"
 #else
-AppId={{A7C3E1F2-4B58-4D90-9C6E-2F1A8B5D7E35}
+  #define MyAppId "{{A7C3E1F2-4B58-4D90-9C6E-2F1A8B5D7E34}"
 #endif
+AppId={#MyAppId}
 AppName={#MyAppName}
 AppVersion={#MyAppVersion}
 AppVerName={#MyAppDisplayName} {#MyAppVersion}
@@ -141,4 +149,6 @@ Name: "{group}\{#MyAppDisplayName}"; Filename: "{app}\{#ExeName}"
 Name: "{autodesktop}\{#MyAppDisplayName}"; Filename: "{app}\{#ExeName}"; Tasks: desktopicon
 
 [Run]
-Filename: "{app}\{#ExeName}"; Description: "{cm:LaunchProgram,{#MyAppDisplayName}}"; Flags: nowait postinstall skipifsilent
+; runasoriginaluser: the tray writes its settings and autostart entry as the
+; logged-on user, so it must not inherit Setup's elevated credentials.
+Filename: "{app}\{#ExeName}"; Description: "{cm:LaunchProgram,{#MyAppDisplayName}}"; Flags: nowait postinstall skipifsilent runasoriginaluser
