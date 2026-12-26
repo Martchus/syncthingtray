@@ -62,6 +62,40 @@ Each job uploads a `SHA256SUMS` file. Tray bundles omit `syncthingctl` (separate
 
 Build artifacts and checksums are uploaded as workflow artifacts with read-only repository access.
 
+##### Windows installer artifacts
+An additional `installer` job runs on `windows-latest`, unpacks the Windows build artifact of each target,
+generates an `.ico` from the bundled PNG and compiles an Inno Setup installer via `installer/syncthingtray.iss`.
+The script is shared by all targets; the target-specific values (executable names, license file, architecture
+directives) are passed as `/d...` preprocessor definitions. The installer:
+* bundles the executable and the distribution license (`LICENSES.md`), plus the CLI wrapper for tray targets
+* creates Start Menu and optional Desktop shortcuts
+* does not add autostart entries — the application handles autostart at runtime via its settings
+
+Installer filenames follow the pattern `<base>-<version>-<archive_arch>_setup.exe`
+(e.g. `syncthingtray-qt5-2.1.11-i686-w64-mingw32_setup.exe`) and are uploaded as workflow artifacts alongside
+the ZIP archives. Each architecture and variant uses its own `AppId` and install directory, so x86, x64 and
+ARM64 builds are installed and uninstalled independently; the Qt 5 and Qt 6 builds likewise coexist and are
+listed as "Syncthing Tray (Qt 5)" and "Syncthing Tray".
+
+The installer requires admin rights and installs for all users by default, so it lands in the per-machine
+program directory with a Start Menu entry for everyone. The privilege page lets the user switch to a
+per-user installation instead, which installs to `%LOCALAPPDATA%\Programs`, writes only to `HKCU` and needs
+no elevation. Whatever the mode, the finished installer starts the tray as the invoking user, so its settings
+and autostart entry are not written with elevated credentials.
+
+To compile an installer locally, install Inno Setup 6 and run, from the repository root:
+
+```
+python installer/make-icon.py tray/resources/icons/hicolor/256x256/apps/syncthingtray.png installer/syncthingtray.ico
+ISCC /dMyAppVersion=2.1.11 /dSourceDir=C:\payload /dOutputDir=C:\out \
+     /dOutputBaseFilename=syncthingtray-setup /dExeName=syncthingtray.exe \
+     /dCliExeName=syncthingtray-cli.exe /dLicenseFile=C:\payload\syncthingtray-2.1.11-x86_64-w64-mingw32-LICENSES.md \
+     /dArchAllowed=x64compatible /dArch64Bit=x64compatible /dAppSuffix= installer/syncthingtray.iss
+```
+
+`/dArchAllowed` and `/dArch64Bit` stay empty for 32-bit builds. `/dAppSuffix=Qt 5` labels Qt 5 builds as
+"Syncthing Tray (Qt 5)" in shortcuts and the Apps list.
+
 #### Using CI images for local development
 You can download the images also for local development, e.g. to reproduce CI failures locally or to build for
 targets like Android. With `podman`, the images can be downloaded like this:
