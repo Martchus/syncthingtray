@@ -7,7 +7,8 @@
 ;   ISCC /dMyAppVersion=2.1.11 /dSourceDir=... /dOutputDir=... \
 ;        /dOutputBaseFilename=... /dExeName=syncthingtray.exe \
 ;        /dCliExeName=syncthingtray-cli.exe /dLicenseFile=... \
-;        /dArchAllowed=... /dArch64Bit=... installer\syncthingtray.iss
+;        /dArchAllowed=x64compatible /dArch64Bit=x64compatible \
+;        /dAppSuffix= installer\syncthingtray.iss
 ;
 ; The application registers its own autostart entry at runtime, so this
 ; installer deliberately creates no startup entries.
@@ -44,34 +45,50 @@
 #ifndef CliExeName
   #define CliExeName ""
 #endif
+; Distinguishes co-installable variants in shortcuts and in the Apps list.
+; Pass e.g. /dAppSuffix="Qt 5"; the installation directory stays the same.
+#ifndef AppSuffix
+  #define AppSuffix ""
+#endif
 
-; Placeholder: CI overrides via /dMyAppVersion=...
-#define MyAppVersion "0.0.0"
 #define MyAppName "Syncthing Tray"
+#if AppSuffix != ""
+  #define MyAppDisplayName MyAppName + " (" + AppSuffix + ")"
+#else
+  #define MyAppDisplayName MyAppName
+#endif
 #define MyAppPublisher "Martchus"
 #define MyAppURL "https://martchus.github.io/syncthingtray/"
 
 [Setup]
 ; Stable across versions so upgrades replace the existing installation.
+; Each architecture gets its own ID so different builds stay independently
+; installable and uninstallable.
+#if Arch64Bit == ""
 AppId={{A7C3E1F2-4B58-4D90-9C6E-2F1A8B5D7E34}
+#elif Arch64Bit == "arm64"
+AppId={{A7C3E1F2-4B58-4D90-9C6E-2F1A8B5D7E36}
+#else
+AppId={{A7C3E1F2-4B58-4D90-9C6E-2F1A8B5D7E35}
+#endif
 AppName={#MyAppName}
 AppVersion={#MyAppVersion}
-AppVerName={#MyAppName} {#MyAppVersion}
+AppVerName={#MyAppDisplayName} {#MyAppVersion}
 AppPublisher={#MyAppPublisher}
 AppPublisherURL={#MyAppURL}
 AppSupportURL={#MyAppURL}
 AppUpdatesURL={#MyAppURL}
 VersionInfoVersion={#MyAppVersion}.0
 VersionInfoCompany={#MyAppPublisher}
-VersionInfoDescription={#MyAppName} setup
-VersionInfoProductName={#MyAppName}
+VersionInfoDescription={#MyAppDisplayName} setup
+VersionInfoProductName={#MyAppDisplayName}
 
-UninstallDisplayName={#MyAppName}
+UninstallDisplayName={#MyAppDisplayName}
 UninstallDisplayIcon={app}\{#ExeName}
 SetupIconFile=syncthingtray.ico
 
 DefaultDirName={autopf}\{#MyAppName}
-DefaultGroupName={#MyAppName}
+DefaultGroupName={#MyAppDisplayName}
 DisableProgramGroupPage=yes
 PrivilegesRequired=admin
 PrivilegesRequiredOverridesAllowed=dialog
@@ -106,6 +123,14 @@ Name: "turkish"; MessagesFile: "compiler:Languages\Turkish.isl"
 Name: "startmenuicon"; Description: "{cm:CreateQuickLaunchIcon}"; GroupDescription: "{cm:AdditionalIcons}"
 Name: "desktopicon"; Description: "{cm:CreateDesktopIcon}"; GroupDescription: "{cm:AdditionalIcons}"; Flags: unchecked
 
+[InstallDelete]
+; Remove the executable of another build when switching variants in the same
+; directory, so two tray binaries never linger side by side.
+Type: files; Name: "{app}\{#ExeName}"
+#if CliExeName != ""
+Type: files; Name: "{app}\{#CliExeName}"
+#endif
+
 [Files]
 Source: "{#SourceDir}\{#ExeName}"; DestDir: "{app}"; Flags: ignoreversion
 #if CliExeName != ""
@@ -114,8 +139,8 @@ Source: "{#SourceDir}\{#CliExeName}"; DestDir: "{app}"; Flags: ignoreversion
 Source: "{#LicenseFile}"; DestDir: "{app}"; DestName: "LICENSES.md"; Flags: ignoreversion
 
 [Icons]
-Name: "{group}\{#MyAppName}"; Filename: "{app}\{#ExeName}"; Tasks: startmenuicon
-Name: "{autodesktop}\{#MyAppName}"; Filename: "{app}\{#ExeName}"; Tasks: desktopicon
+Name: "{group}\{#MyAppDisplayName}"; Filename: "{app}\{#ExeName}"; Tasks: startmenuicon
+Name: "{autodesktop}\{#MyAppDisplayName}"; Filename: "{app}\{#ExeName}"; Tasks: desktopicon
 
 [Run]
-Filename: "{app}\{#ExeName}"; Description: "{cm:LaunchProgram,{#MyAppName}}"; Flags: nowait postinstall skipifsilent
+Filename: "{app}\{#ExeName}"; Description: "{cm:LaunchProgram,{#MyAppDisplayName}}"; Flags: nowait postinstall skipifsilent

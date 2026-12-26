@@ -647,66 +647,89 @@ jobs:
       matrix:
         include:
           - target: windows-i686-qt5
-            product: syncthingtray
+            artifact: syncthingtray
+            base_name: syncthingtray-qt5
+            exe_name: syncthingtray-qt5.exe
+            cli_name: syncthingtray-qt5-cli.exe
+            app_suffix: "Qt 5"
             archive_arch: i686-w64-mingw32
             arch_allowed: ""
             arch_64bit: ""
-            base_name: syncthingtray
           - target: windows-x86_64-qt5
-            product: syncthingtray
+            artifact: syncthingtray
+            base_name: syncthingtray-qt5
+            exe_name: syncthingtray-qt5.exe
+            cli_name: syncthingtray-qt5-cli.exe
+            app_suffix: "Qt 5"
             archive_arch: x86_64-w64-mingw32
             arch_allowed: x64compatible
             arch_64bit: x64compatible
-            base_name: syncthingtray
           - target: windows-x86_64-qt6
-            product: syncthingtray
+            artifact: syncthingtray
+            base_name: syncthingtray
+            exe_name: syncthingtray.exe
+            cli_name: syncthingtray-cli.exe
+            app_suffix: ""
             archive_arch: x86_64-w64-mingw32
             arch_allowed: x64compatible
             arch_64bit: x64compatible
-            base_name: syncthingtray-qt6
           - target: windows-aarch64-qt6
-            product: syncthingtray
+            artifact: syncthingtray
+            base_name: syncthingtray
+            exe_name: syncthingtray.exe
+            cli_name: syncthingtray-cli.exe
+            app_suffix: ""
             archive_arch: aarch64-w64-mingw32
-            arch_allowed: arm64 and x64compatible
+            arch_allowed: arm64
             arch_64bit: arm64
-            base_name: syncthingtray-qt6
           - target: windows-i686-qt5
-            product: syncthingctl
+            artifact: syncthingctl
+            base_name: syncthingctl
+            exe_name: syncthingctl.exe
+            cli_name: ""
+            app_suffix: ""
             archive_arch: i686-w64-mingw32
             arch_allowed: ""
             arch_64bit: ""
-            base_name: syncthingctl
           - target: windows-x86_64-qt5
-            product: syncthingctl
+            artifact: syncthingctl
+            base_name: syncthingctl
+            exe_name: syncthingctl.exe
+            cli_name: ""
+            app_suffix: ""
             archive_arch: x86_64-w64-mingw32
             arch_allowed: x64compatible
             arch_64bit: x64compatible
-            base_name: syncthingctl
           - target: windows-x86_64-qt6
-            product: syncthingctl
+            artifact: syncthingctl
+            base_name: syncthingctl
+            exe_name: syncthingctl.exe
+            cli_name: ""
+            app_suffix: ""
             archive_arch: x86_64-w64-mingw32
             arch_allowed: x64compatible
             arch_64bit: x64compatible
-            base_name: syncthingctl
           - target: windows-aarch64-qt6
-            product: syncthingctl
-            archive_arch: aarch64-w64-mingw32
-            arch_allowed: arm64 and x64compatible
-            arch_64bit: arm64
+            artifact: syncthingctl
             base_name: syncthingctl
+            exe_name: syncthingctl.exe
+            cli_name: ""
+            app_suffix: ""
+            archive_arch: aarch64-w64-mingw32
+            arch_allowed: arm64
+            arch_64bit: arm64
 
     steps:
-      - name: Checkout
-        uses: actions/checkout@v5
+      - name: Check out repository
+        uses: actions/checkout@v7
         with:
           persist-credentials: false
 
-      - name: Download Windows artifacts
+      - name: Download Windows artifact
         uses: actions/download-artifact@v5
         with:
-          pattern: ${{ matrix.product }}-${{ matrix.target }}-*
+          name: ${{ matrix.artifact }}-${{ matrix.target }}-${{ github.sha }}
           path: artifacts
-          merge-multiple: true
 
       - name: Extract version
         id: version
@@ -723,17 +746,16 @@ jobs:
       - name: Install Inno Setup
         shell: pwsh
         run: |
-          choco install innosetup -y --version 6.3.0
-          "C:\Program Files (x86)\Inno Setup 6\ISCC.exe" /?
+          choco install innosetup --version=6.3.0 -y --no-progress
+          if (-not (Test-Path "C:\Program Files (x86)\Inno Setup 6\ISCC.exe")) {
+            Write-Error "Inno Setup compiler not found"
+            exit 1
+          }
 
-      - name: Install Pillow
+      - name: Generate installer icon
         shell: pwsh
         run: |
-          pip install Pillow
-
-      - name: Generate icon
-        shell: pwsh
-        run: |
+          pip install --disable-pip-version-check Pillow
           python installer\make-icon.py tray\resources\icons\hicolor\256x256\apps\syncthingtray.png installer\syncthingtray.ico
 
       - name: Prepare installer inputs
@@ -741,19 +763,23 @@ jobs:
         shell: pwsh
         run: |
           $version = "${{ steps.version.outputs.version }}"
-          $sourceDir = "$(Resolve-Path artifacts\${{ matrix.product }}-${{ matrix.target }}-*)"
+          $outer = Join-Path $PWD "artifacts-outer"
+          $payload = Join-Path $PWD "payload"
+          $bundle = Get-ChildItem artifacts -Filter *.zip -File
+          if (-not $bundle) { Write-Error "No bundle zip found in artifacts"; exit 1 }
+          Expand-Archive -Path $bundle.FullName -DestinationPath $outer -Force
+          $inner = Get-ChildItem $outer -Filter *.zip -File
+          if (-not $inner) { Write-Error "No executable zip found in $outer"; exit 1 }
+          Expand-Archive -Path $inner.FullName -DestinationPath $payload -Force
+          $exe = Join-Path $payload "${{ matrix.exe_name }}"
+          if (-not (Test-Path $exe)) { Write-Error "Missing $exe"; exit 1 }
+          $license = Get-ChildItem $payload -Filter *-LICENSES.md -File | Select-Object -First 1
+          if (-not $license) { Write-Error "Missing license file in $payload"; exit 1 }
           New-Item -ItemType Directory -Force -Path installer-output | Out-Null
-          $outputDir = "$(Resolve-Path installer-output)"
-          $outputBase = "${{ matrix.base_name }}-$version-${{ matrix.archive_arch }}_setup"
-          $exeName = "${{ matrix.base_name }}.exe"
-          $cliExeName = "${{ matrix.product == 'syncthingtray' && '${{ matrix.base_name }}-cli.exe' || '' }}"
-          $licenseFile = "$sourceDir\syncthingtray-$version-${{ matrix.archive_arch }}-LICENSES.md"
-          "sourceDir=$sourceDir" | Out-File -FilePath $env:GITHUB_OUTPUT -Encoding utf8 -Append
-          "outputDir=$outputDir" | Out-File -FilePath $env:GITHUB_OUTPUT -Encoding utf8 -Append
-          "outputBaseFilename=$outputBase" | Out-File -FilePath $env:GITHUB_OUTPUT -Encoding utf8 -Append
-          "exeName=$exeName" | Out-File -FilePath $env:GITHUB_OUTPUT -Encoding utf8 -Append
-          "cliExeName=$cliExeName" | Out-File -FilePath $env:GITHUB_OUTPUT -Encoding utf8 -Append
-          "licenseFile=$licenseFile" | Out-File -FilePath $env:GITHUB_OUTPUT -Encoding utf8 -Append
+          "sourceDir=$payload" | Out-File -FilePath $env:GITHUB_OUTPUT -Encoding utf8 -Append
+          "outputDir=$(Join-Path $PWD 'installer-output')" | Out-File -FilePath $env:GITHUB_OUTPUT -Encoding utf8 -Append
+          "outputBaseFilename=${{ matrix.base_name }}-$version-${{ matrix.archive_arch }}_setup" | Out-File -FilePath $env:GITHUB_OUTPUT -Encoding utf8 -Append
+          "licenseFile=$($license.FullName)" | Out-File -FilePath $env:GITHUB_OUTPUT -Encoding utf8 -Append
 
       - name: Compile installer
         shell: pwsh
@@ -763,13 +789,15 @@ jobs:
             "/dSourceDir=${{ steps.inputs.outputs.sourceDir }}",
             "/dOutputDir=${{ steps.inputs.outputs.outputDir }}",
             "/dOutputBaseFilename=${{ steps.inputs.outputs.outputBaseFilename }}",
-            "/dExeName=${{ steps.inputs.outputs.exeName }}",
-            "/dCliExeName=${{ steps.inputs.outputs.cliExeName }}",
+            "/dExeName=${{ matrix.exe_name }}",
+            "/dCliExeName=${{ matrix.cli_name }}",
             "/dLicenseFile=${{ steps.inputs.outputs.licenseFile }}",
             "/dArchAllowed=${{ matrix.arch_allowed }}",
-            "/dArch64Bit=${{ matrix.arch_64bit }}"
+            "/dArch64Bit=${{ matrix.arch_64bit }}",
+            "/dAppSuffix=${{ matrix.app_suffix }}"
           )
-          & "C:\Program Files (x86)\Inno Setup 6\ISCC.exe" $defines installer\syncthingtray.iss
+          & "C:\Program Files (x86)\Inno Setup 6\ISCC.exe" @defines installer\syncthingtray.iss
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
       - name: Upload installer artifact
         uses: actions/upload-artifact@v7
