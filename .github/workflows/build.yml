@@ -682,42 +682,6 @@ jobs:
             archive_arch: aarch64-w64-mingw32
             arch_allowed: arm64
             arch_64bit: arm64
-          - target: windows-i686-qt5
-            artifact: syncthingctl
-            base_name: syncthingctl
-            exe_name: syncthingctl.exe
-            cli_name: ""
-            app_suffix: ""
-            archive_arch: i686-w64-mingw32
-            arch_allowed: ""
-            arch_64bit: ""
-          - target: windows-x86_64-qt5
-            artifact: syncthingctl
-            base_name: syncthingctl
-            exe_name: syncthingctl.exe
-            cli_name: ""
-            app_suffix: ""
-            archive_arch: x86_64-w64-mingw32
-            arch_allowed: x64compatible
-            arch_64bit: x64compatible
-          - target: windows-x86_64-qt6
-            artifact: syncthingctl
-            base_name: syncthingctl
-            exe_name: syncthingctl.exe
-            cli_name: ""
-            app_suffix: ""
-            archive_arch: x86_64-w64-mingw32
-            arch_allowed: x64compatible
-            arch_64bit: x64compatible
-          - target: windows-aarch64-qt6
-            artifact: syncthingctl
-            base_name: syncthingctl
-            exe_name: syncthingctl.exe
-            cli_name: ""
-            app_suffix: ""
-            archive_arch: aarch64-w64-mingw32
-            arch_allowed: arm64
-            arch_64bit: arm64
 
     steps:
       - name: Check out repository
