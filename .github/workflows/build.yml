@@ -707,14 +707,25 @@ jobs:
           $version = "$major.$minor.$patch"
           "version=$version" | Out-File -FilePath $env:GITHUB_OUTPUT -Encoding utf8 -Append
 
-      - name: Install Inno Setup
+      - name: Set up Inno Setup
         shell: pwsh
         run: |
-          choco install innosetup --version=6.3.0 -y --no-progress
-          if (-not (Test-Path "C:\Program Files (x86)\Inno Setup 6\ISCC.exe")) {
-            Write-Error "Inno Setup compiler not found"
-            exit 1
+          # Hosted runners already ship Inno Setup, so only install it when it is
+          # missing; pinning a version fails when a newer one is preinstalled.
+          $iscc = Get-Command ISCC.exe -ErrorAction SilentlyContinue
+          if (-not $iscc) {
+            $iscc = Get-ChildItem "C:\Program Files (x86)\Inno Setup *\ISCC.exe" -ErrorAction SilentlyContinue |
+              Sort-Object FullName -Descending | Select-Object -First 1
           }
+          if (-not $iscc) {
+            choco install innosetup -y --no-progress
+            $iscc = Get-ChildItem "C:\Program Files (x86)\Inno Setup *\ISCC.exe" |
+              Sort-Object FullName -Descending | Select-Object -First 1
+          }
+          if (-not $iscc) { Write-Error "Inno Setup compiler not found"; exit 1 }
+          $path = if ($iscc -is [System.Management.Automation.CommandInfo]) { $iscc.Source } else { $iscc.FullName }
+          "ISCC=$path" | Out-File -FilePath $env:GITHUB_ENV -Encoding utf8 -Append
+          & $path /? | Select-Object -First 1
 
       - name: Generate installer icon
         shell: pwsh
@@ -760,7 +771,7 @@ jobs:
             "/dArch64Bit=${{ matrix.arch_64bit }}",
             "/dAppSuffix=${{ matrix.app_suffix }}"
           )
-          & "C:\Program Files (x86)\Inno Setup 6\ISCC.exe" @defines installer\syncthingtray.iss
+          & $env:ISCC @defines installer\syncthingtray.iss
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
       - name: Upload installer artifact
