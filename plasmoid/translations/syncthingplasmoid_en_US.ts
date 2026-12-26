@@ -388,26 +388,31 @@
     <name>RecentChangesPage</name>
     <message>
         <location filename="../package5/contents/ui/RecentChangesPage.qml" line="117"/>
-        <location filename="../package6/contents/ui/RecentChangesPage.qml" line="127"/>
+        <location filename="../package6/contents/ui/RecentChangesPage.qml" line="135"/>
         <source>Copy path</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../package5/contents/ui/RecentChangesPage.qml" line="122"/>
-        <location filename="../package6/contents/ui/RecentChangesPage.qml" line="132"/>
+        <location filename="../package6/contents/ui/RecentChangesPage.qml" line="140"/>
         <source>Copy device ID</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../package5/contents/ui/RecentChangesPage.qml" line="127"/>
-        <location filename="../package6/contents/ui/RecentChangesPage.qml" line="137"/>
+        <location filename="../package6/contents/ui/RecentChangesPage.qml" line="145"/>
         <source>Copy folder ID</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../package5/contents/ui/RecentChangesPage.qml" line="112"/>
-        <location filename="../package6/contents/ui/RecentChangesPage.qml" line="122"/>
+        <location filename="../package6/contents/ui/RecentChangesPage.qml" line="125"/>
         <source>Open item</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../package6/contents/ui/RecentChangesPage.qml" line="130"/>
+        <source>Open containing folder</source>
         <translation type="unfinished"></translation>
     </message>
 </context>

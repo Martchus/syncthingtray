@@ -460,27 +460,32 @@
     <name>RecentChangesPage</name>
     <message>
         <location filename="../package5/contents/ui/RecentChangesPage.qml" line="112"/>
-        <location filename="../package6/contents/ui/RecentChangesPage.qml" line="122"/>
+        <location filename="../package6/contents/ui/RecentChangesPage.qml" line="125"/>
         <source>Open item</source>
         <translation>打开项目</translation>
     </message>
     <message>
         <location filename="../package5/contents/ui/RecentChangesPage.qml" line="117"/>
-        <location filename="../package6/contents/ui/RecentChangesPage.qml" line="127"/>
+        <location filename="../package6/contents/ui/RecentChangesPage.qml" line="135"/>
         <source>Copy path</source>
         <translation>复制路径</translation>
     </message>
     <message>
         <location filename="../package5/contents/ui/RecentChangesPage.qml" line="122"/>
-        <location filename="../package6/contents/ui/RecentChangesPage.qml" line="132"/>
+        <location filename="../package6/contents/ui/RecentChangesPage.qml" line="140"/>
         <source>Copy device ID</source>
         <translation>复制设备 ID</translation>
     </message>
     <message>
         <location filename="../package5/contents/ui/RecentChangesPage.qml" line="127"/>
-        <location filename="../package6/contents/ui/RecentChangesPage.qml" line="137"/>
+        <location filename="../package6/contents/ui/RecentChangesPage.qml" line="145"/>
         <source>Copy folder ID</source>
         <translation>复制文件夹 ID</translation>
+    </message>
+    <message>
+        <location filename="../package6/contents/ui/RecentChangesPage.qml" line="130"/>
+        <source>Open containing folder</source>
+        <translation>打开所在文件夹</translation>
     </message>
 </context>
 <context>

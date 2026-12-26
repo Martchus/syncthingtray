@@ -221,20 +221,20 @@
     </message>
     <message>
         <location filename="../gui/traywidget.ui" line="99"/>
-        <location filename="../gui/traywidget.cpp" line="534"/>
+        <location filename="../gui/traywidget.cpp" line="538"/>
         <source>About</source>
         <translation>Sobre</translation>
     </message>
     <message>
         <location filename="../gui/traywidget.ui" line="58"/>
-        <location filename="../gui/traywidget.cpp" line="683"/>
+        <location filename="../gui/traywidget.cpp" line="687"/>
         <source>Connect</source>
         <translation>Conectar</translation>
     </message>
     <message>
         <location filename="../gui/traywidget.ui" line="72"/>
-        <location filename="../gui/traywidget.cpp" line="1198"/>
-        <location filename="../gui/traywidget.cpp" line="1254"/>
+        <location filename="../gui/traywidget.cpp" line="1207"/>
+        <location filename="../gui/traywidget.cpp" line="1263"/>
         <source>Start</source>
         <translation>Iniciar</translation>
     </message>
@@ -375,113 +375,118 @@ Para ver &lt;i&gt;todas&lt;/i&gt; as notificações, confira o log</translation>
         <translation>Sair do Syncthing Tray</translation>
     </message>
     <message>
-        <location filename="../gui/traywidget.cpp" line="647"/>
+        <location filename="../gui/traywidget.cpp" line="651"/>
         <source>Do you really want to restart Syncthing?</source>
         <translation>Deseja realmente reiniciar o Syncthing?</translation>
     </message>
     <message>
-        <location filename="../gui/traywidget.cpp" line="676"/>
+        <location filename="../gui/traywidget.cpp" line="680"/>
         <source>Connecting …</source>
         <translation>Conectando…</translation>
     </message>
     <message>
-        <location filename="../gui/traywidget.cpp" line="677"/>
+        <location filename="../gui/traywidget.cpp" line="681"/>
         <source>Establishing connection to Syncthing …</source>
         <translation>Estabelecendo conexão com o Syncthing…</translation>
     </message>
     <message>
-        <location filename="../gui/traywidget.cpp" line="684"/>
+        <location filename="../gui/traywidget.cpp" line="688"/>
         <source>Not connected to Syncthing, click to connect</source>
         <translation>Não conectado ao Syncthing, clique para conectar</translation>
     </message>
     <message>
-        <location filename="../gui/traywidget.cpp" line="690"/>
+        <location filename="../gui/traywidget.cpp" line="694"/>
         <source>Unable to establish connection to Syncthing.</source>
         <translation>Não foi possível estabelecer conexão com o Syncthing.</translation>
     </message>
     <message>
-        <location filename="../gui/traywidget.cpp" line="699"/>
+        <location filename="../gui/traywidget.cpp" line="703"/>
         <source>Syncthing is force-paused, click to resume</source>
         <translation>O Syncthing está em pausa forçada, clique para retomar</translation>
     </message>
     <message>
-        <location filename="../gui/traywidget.cpp" line="703"/>
+        <location filename="../gui/traywidget.cpp" line="707"/>
         <source>Pause</source>
         <translation>Pausar</translation>
     </message>
     <message>
-        <location filename="../gui/traywidget.cpp" line="704"/>
+        <location filename="../gui/traywidget.cpp" line="708"/>
         <source>Syncthing is running, click to pause all devices, discovery and relaying</source>
         <translation>O Syncthing está em execução, clique para pausar todos os dispositivos, a descoberta e a retransmissão</translation>
     </message>
     <message>
-        <location filename="../gui/traywidget.cpp" line="1502"/>
+        <location filename="../gui/traywidget.cpp" line="1039"/>
+        <source>Open containing folder</source>
+        <translation>Abrir pasta que contém</translation>
+    </message>
+    <message>
+        <location filename="../gui/traywidget.cpp" line="1511"/>
         <source>Failed to initialize graphics backend for the modern UI. You can try to select a different graphics backend in the appearance settings or switch back to the traditional UI.</source>
         <translation>Falha ao inicializar o back-end gráfico da interface moderna. Você pode tentar selecionar outro back-end gráfico nas configurações de aparência ou voltar para a interface tradicional.</translation>
     </message>
     <message>
-        <location filename="../gui/traywidget.cpp" line="698"/>
+        <location filename="../gui/traywidget.cpp" line="702"/>
         <source>Continue</source>
         <translation>Continuar</translation>
     </message>
     <message>
-        <location filename="../gui/traywidget.cpp" line="854"/>
+        <location filename="../gui/traywidget.cpp" line="858"/>
         <source>The specified connection configuration &lt;em&gt;%1&lt;/em&gt; is not defined and hence ignored.</source>
         <translation>A configuração de conexão especificada &lt;em&gt;%1&lt;/em&gt; não está definida e, por isso, foi ignorada.</translation>
     </message>
     <message>
-        <location filename="../gui/traywidget.cpp" line="1504"/>
+        <location filename="../gui/traywidget.cpp" line="1513"/>
         <source>Appearance settings</source>
         <translation>Configurações de aparência</translation>
     </message>
     <message>
-        <location filename="../gui/traywidget.cpp" line="1506"/>
+        <location filename="../gui/traywidget.cpp" line="1515"/>
         <source>Restart with traditional UI</source>
         <translation>Reiniciar com a interface tradicional</translation>
     </message>
     <message>
-        <location filename="../gui/traywidget.cpp" line="948"/>
+        <location filename="../gui/traywidget.cpp" line="952"/>
         <source>The folder &quot;%1&quot; does not exist on the local machine.</source>
         <translation>A pasta &quot;%1&quot; não existe na máquina local.</translation>
     </message>
     <message>
-        <location filename="../gui/traywidget.cpp" line="959"/>
+        <location filename="../gui/traywidget.cpp" line="963"/>
         <source>The containing folder &quot;%1&quot; does not exist on the local machine.</source>
         <translation>A pasta &quot;%1&quot;, que contém o item, não existe na máquina local.</translation>
     </message>
     <message>
-        <location filename="../gui/traywidget.cpp" line="1028"/>
+        <location filename="../gui/traywidget.cpp" line="1033"/>
         <source>Open item</source>
         <translation>Abrir item</translation>
     </message>
     <message>
-        <location filename="../gui/traywidget.cpp" line="1034"/>
+        <location filename="../gui/traywidget.cpp" line="1043"/>
         <source>Copy path</source>
         <translation>Copiar caminho</translation>
     </message>
     <message>
-        <location filename="../gui/traywidget.cpp" line="1038"/>
+        <location filename="../gui/traywidget.cpp" line="1047"/>
         <source>Copy device ID</source>
         <translation>Copiar ID do dispositivo</translation>
     </message>
     <message>
-        <location filename="../gui/traywidget.cpp" line="1041"/>
+        <location filename="../gui/traywidget.cpp" line="1050"/>
         <source>Copy folder ID</source>
         <translation>Copiar ID da pasta</translation>
     </message>
     <message>
-        <location filename="../gui/traywidget.cpp" line="1194"/>
-        <location filename="../gui/traywidget.cpp" line="1248"/>
+        <location filename="../gui/traywidget.cpp" line="1203"/>
+        <location filename="../gui/traywidget.cpp" line="1257"/>
         <source>Stop</source>
         <translation>Parar</translation>
     </message>
     <message>
-        <location filename="../gui/traywidget.cpp" line="1195"/>
+        <location filename="../gui/traywidget.cpp" line="1204"/>
         <source>Stop Syncthing instance launched via tray icon</source>
         <translation>Parar a instância do Syncthing iniciada pelo ícone da bandeja</translation>
     </message>
     <message>
-        <location filename="../gui/traywidget.cpp" line="1199"/>
+        <location filename="../gui/traywidget.cpp" line="1208"/>
         <source>Start Syncthing with the built-in launcher configured in the settings</source>
         <translation>Iniciar o Syncthing com o inicializador integrado definido nas configurações</translation>
     </message>

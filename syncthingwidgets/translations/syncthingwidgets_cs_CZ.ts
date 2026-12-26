@@ -690,16 +690,21 @@
     </message>
     <message>
         <location filename="../quick/qml/ChangesListView.qml" line="103"/>
+        <source>Open containing folder</source>
+        <translation>Otevřít obsahující složku</translation>
+    </message>
+    <message>
+        <location filename="../quick/qml/ChangesListView.qml" line="108"/>
         <source>Copy path</source>
         <translation>Zkopírovat cestu</translation>
     </message>
     <message>
-        <location filename="../quick/qml/ChangesListView.qml" line="108"/>
+        <location filename="../quick/qml/ChangesListView.qml" line="113"/>
         <source>Copy device</source>
         <translation>Zkopírovat zařízení</translation>
     </message>
     <message>
-        <location filename="../quick/qml/ChangesListView.qml" line="113"/>
+        <location filename="../quick/qml/ChangesListView.qml" line="118"/>
         <source>Copy folder</source>
         <translation>Zkopírovat složku</translation>
     </message>
@@ -3152,34 +3157,34 @@
     </message>
     <message>
         <location filename="../quick/app.cpp" line="1527"/>
-        <location filename="../misc/syncthingmodels.cpp" line="366"/>
+        <location filename="../misc/syncthingmodels.cpp" line="389"/>
         <source>Debugging needs to be enabled under advanced GUI settings first.</source>
         <translation>Nejprve je nutné povolit ladění v pokročilých nastaveních GUI.</translation>
     </message>
     <message>
         <location filename="../quick/app.cpp" line="1534"/>
-        <location filename="../misc/syncthingmodels.cpp" line="371"/>
+        <location filename="../misc/syncthingmodels.cpp" line="394"/>
         <source>No destination or file or directory specified/configured.</source>
         <translation>Nebyl zadán/nakonfigurován žádný cíl, soubor ani adresář.</translation>
     </message>
     <message>
-        <location filename="../misc/syncthingmodels.cpp" line="394"/>
+        <location filename="../misc/syncthingmodels.cpp" line="417"/>
         <source>Unable to open output file under &quot;%1&quot;: %2</source>
         <translation>Nelze otevřít výstupní soubor v &quot;%1&quot;: %2</translation>
     </message>
     <message>
-        <location filename="../misc/syncthingmodels.cpp" line="412"/>
+        <location filename="../misc/syncthingmodels.cpp" line="435"/>
         <source>Unable to write bundle: %1</source>
         <translation>Nelze zapsat balíček: %1</translation>
     </message>
     <message>
-        <location filename="../misc/syncthingmodels.cpp" line="415"/>
+        <location filename="../misc/syncthingmodels.cpp" line="438"/>
         <source>Unable to download bundle: %1</source>
         <translation>Nelze stáhnout balíček: %1</translation>
     </message>
     <message>
         <location filename="../quick/app.cpp" line="1544"/>
-        <location filename="../misc/syncthingmodels.cpp" line="377"/>
+        <location filename="../misc/syncthingmodels.cpp" line="400"/>
         <source>Support bundle saved</source>
         <translation>Balíček podpory byl uložen</translation>
     </message>
@@ -5648,63 +5653,64 @@ Tento dialog se automaticky zavře, jakmile se proces konečně ukončí.</trans
 <context>
     <name>QtGui::SyncthingModels</name>
     <message>
-        <location filename="../misc/syncthingmodels.cpp" line="94"/>
+        <location filename="../misc/syncthingmodels.cpp" line="95"/>
         <source>Triggered override of &quot;%1&quot;</source>
         <translation>Spuštěno přepsání &quot;%1&quot;</translation>
     </message>
     <message>
-        <location filename="../misc/syncthingmodels.cpp" line="96"/>
+        <location filename="../misc/syncthingmodels.cpp" line="97"/>
         <source>Triggered revert of &quot;%1&quot;</source>
         <translation>Spuštěno vrácení &quot;%1&quot;</translation>
     </message>
     <message>
-        <location filename="../misc/syncthingmodels.cpp" line="119"/>
-        <location filename="../misc/syncthingmodels.cpp" line="127"/>
+        <location filename="../misc/syncthingmodels.cpp" line="120"/>
+        <location filename="../misc/syncthingmodels.cpp" line="128"/>
+        <location filename="../misc/syncthingmodels.cpp" line="150"/>
         <source>Unable to open &quot;%1&quot;</source>
         <translation>Nelze otevřít &quot;%1&quot;</translation>
     </message>
     <message>
-        <location filename="../misc/syncthingmodels.cpp" line="198"/>
+        <location filename="../misc/syncthingmodels.cpp" line="221"/>
         <source>Unable to find configuration file of local Syncthing instance under its default location.</source>
         <translation>Nelze najít konfigurační soubor místní instance Syncthing ve výchozím umístění.</translation>
     </message>
     <message>
-        <location filename="../misc/syncthingmodels.cpp" line="216"/>
+        <location filename="../misc/syncthingmodels.cpp" line="239"/>
         <source>Scanning is not supported.</source>
         <translation>Prohledávání není podporováno.</translation>
     </message>
     <message>
-        <location filename="../misc/syncthingmodels.cpp" line="142"/>
+        <location filename="../misc/syncthingmodels.cpp" line="165"/>
         <source>Copied value</source>
         <translation>Hodnota zkopírována</translation>
     </message>
     <message>
-        <location filename="../misc/syncthingmodels.cpp" line="146"/>
+        <location filename="../misc/syncthingmodels.cpp" line="169"/>
         <source>Unable to copy value</source>
         <translation>Hodnotu nelze zkopírovat</translation>
     </message>
     <message>
-        <location filename="../misc/syncthingmodels.cpp" line="154"/>
+        <location filename="../misc/syncthingmodels.cpp" line="177"/>
         <source>Unable to copy &quot;%1&quot;</source>
         <translation>Nelze zkopírovat &quot;%1&quot;</translation>
     </message>
     <message>
-        <location filename="../misc/syncthingmodels.cpp" line="259"/>
+        <location filename="../misc/syncthingmodels.cpp" line="282"/>
         <source>Unable to load ignore patterns: </source>
         <translation>Nelze načíst vzory ignorování: </translation>
     </message>
     <message>
-        <location filename="../misc/syncthingmodels.cpp" line="275"/>
+        <location filename="../misc/syncthingmodels.cpp" line="298"/>
         <source>Unable to save ignore patterns: </source>
         <translation>Nelze uložit vzory ignorování: </translation>
     </message>
     <message>
-        <location filename="../misc/syncthingmodels.cpp" line="348"/>
+        <location filename="../misc/syncthingmodels.cpp" line="371"/>
         <source>Unable to resolve URL &quot;%1&quot;.</source>
         <translation>Nelze přeložit adresu URL &quot;%1&quot;.</translation>
     </message>
     <message>
-        <location filename="../misc/syncthingmodels.cpp" line="442"/>
+        <location filename="../misc/syncthingmodels.cpp" line="465"/>
         <source>Another config change is still pending.</source>
         <translation>Další změna konfigurace stále čeká na vyřízení.</translation>
     </message>

@@ -1117,16 +1117,21 @@
     </message>
     <message>
         <location filename="../quick/qml/ChangesListView.qml" line="103"/>
+        <source>Open containing folder</source>
+        <translation>Öffne beinhaltenden Ordner</translation>
+    </message>
+    <message>
+        <location filename="../quick/qml/ChangesListView.qml" line="108"/>
         <source>Copy path</source>
         <translation>Pfad kopieren</translation>
     </message>
     <message>
-        <location filename="../quick/qml/ChangesListView.qml" line="108"/>
+        <location filename="../quick/qml/ChangesListView.qml" line="113"/>
         <source>Copy device</source>
         <translation>Gerät kopieren</translation>
     </message>
     <message>
-        <location filename="../quick/qml/ChangesListView.qml" line="113"/>
+        <location filename="../quick/qml/ChangesListView.qml" line="118"/>
         <source>Copy folder</source>
         <translation>Ordner kopieren</translation>
     </message>
@@ -3885,34 +3890,34 @@
     </message>
     <message>
         <location filename="../quick/app.cpp" line="1527"/>
-        <location filename="../misc/syncthingmodels.cpp" line="366"/>
+        <location filename="../misc/syncthingmodels.cpp" line="389"/>
         <source>Debugging needs to be enabled under advanced GUI settings first.</source>
         <translation>&quot;Debugging&quot; muss erst in den erweiterten GUI-Einstellungen aktiviert werden.</translation>
     </message>
     <message>
         <location filename="../quick/app.cpp" line="1534"/>
-        <location filename="../misc/syncthingmodels.cpp" line="371"/>
+        <location filename="../misc/syncthingmodels.cpp" line="394"/>
         <source>No destination or file or directory specified/configured.</source>
         <translation>Kein Ziel ausgewählt/konfiguriert.</translation>
     </message>
     <message>
-        <location filename="../misc/syncthingmodels.cpp" line="394"/>
+        <location filename="../misc/syncthingmodels.cpp" line="417"/>
         <source>Unable to open output file under &quot;%1&quot;: %2</source>
         <translation>Konnte Ausgabedatei nicht unter &quot;%1&quot; öffnen: %2</translation>
     </message>
     <message>
-        <location filename="../misc/syncthingmodels.cpp" line="412"/>
+        <location filename="../misc/syncthingmodels.cpp" line="435"/>
         <source>Unable to write bundle: %1</source>
         <translation>Konnte Support-Bundle nicht speichern: %1</translation>
     </message>
     <message>
-        <location filename="../misc/syncthingmodels.cpp" line="415"/>
+        <location filename="../misc/syncthingmodels.cpp" line="438"/>
         <source>Unable to download bundle: %1</source>
         <translation>Konnte Support-Bundle nicht laden: %1</translation>
     </message>
     <message>
         <location filename="../quick/app.cpp" line="1544"/>
-        <location filename="../misc/syncthingmodels.cpp" line="377"/>
+        <location filename="../misc/syncthingmodels.cpp" line="400"/>
         <source>Support bundle saved</source>
         <translation>Support-Bundle wurde erstellt</translation>
     </message>
@@ -6535,63 +6540,64 @@ Dieser Dialog schließt sich automatisch, wenn der Prozess beendet wird.</transl
 <context>
     <name>QtGui::SyncthingModels</name>
     <message>
-        <location filename="../misc/syncthingmodels.cpp" line="94"/>
+        <location filename="../misc/syncthingmodels.cpp" line="95"/>
         <source>Triggered override of &quot;%1&quot;</source>
         <translation>&quot;%1&quot; wird überschrieben</translation>
     </message>
     <message>
-        <location filename="../misc/syncthingmodels.cpp" line="96"/>
+        <location filename="../misc/syncthingmodels.cpp" line="97"/>
         <source>Triggered revert of &quot;%1&quot;</source>
         <translation>&quot;%1&quot; wird zurückgesetzt</translation>
     </message>
     <message>
-        <location filename="../misc/syncthingmodels.cpp" line="119"/>
-        <location filename="../misc/syncthingmodels.cpp" line="127"/>
+        <location filename="../misc/syncthingmodels.cpp" line="120"/>
+        <location filename="../misc/syncthingmodels.cpp" line="128"/>
+        <location filename="../misc/syncthingmodels.cpp" line="150"/>
         <source>Unable to open &quot;%1&quot;</source>
         <translation>Kann &quot;%1&quot; nicht öffnen</translation>
     </message>
     <message>
-        <location filename="../misc/syncthingmodels.cpp" line="198"/>
+        <location filename="../misc/syncthingmodels.cpp" line="221"/>
         <source>Unable to find configuration file of local Syncthing instance under its default location.</source>
         <translation>Die Konfigurationsdatei der lokalen Syncthing-Instanz konnte am Standardspeicherort nicht gefunden werden.</translation>
     </message>
     <message>
-        <location filename="../misc/syncthingmodels.cpp" line="216"/>
+        <location filename="../misc/syncthingmodels.cpp" line="239"/>
         <source>Scanning is not supported.</source>
         <translation>Scannen wird nicht unterstützt.</translation>
     </message>
     <message>
-        <location filename="../misc/syncthingmodels.cpp" line="142"/>
+        <location filename="../misc/syncthingmodels.cpp" line="165"/>
         <source>Copied value</source>
         <translation>Wert kopiert</translation>
     </message>
     <message>
-        <location filename="../misc/syncthingmodels.cpp" line="146"/>
+        <location filename="../misc/syncthingmodels.cpp" line="169"/>
         <source>Unable to copy value</source>
         <translation>Wert konnte nicht kopiert werden</translation>
     </message>
     <message>
-        <location filename="../misc/syncthingmodels.cpp" line="154"/>
+        <location filename="../misc/syncthingmodels.cpp" line="177"/>
         <source>Unable to copy &quot;%1&quot;</source>
         <translation>&quot;%1&quot; konnte nicht kopiert werden</translation>
     </message>
     <message>
-        <location filename="../misc/syncthingmodels.cpp" line="259"/>
+        <location filename="../misc/syncthingmodels.cpp" line="282"/>
         <source>Unable to load ignore patterns: </source>
         <translation>Konnte Ignoriermuster nicht laden: </translation>
     </message>
     <message>
-        <location filename="../misc/syncthingmodels.cpp" line="275"/>
+        <location filename="../misc/syncthingmodels.cpp" line="298"/>
         <source>Unable to save ignore patterns: </source>
         <translation>Konnte Ignoriermuster nicht speichern: </translation>
     </message>
     <message>
-        <location filename="../misc/syncthingmodels.cpp" line="348"/>
+        <location filename="../misc/syncthingmodels.cpp" line="371"/>
         <source>Unable to resolve URL &quot;%1&quot;.</source>
         <translation>Konnte URL &quot;%1&quot; nicht auflösen: </translation>
     </message>
     <message>
-        <location filename="../misc/syncthingmodels.cpp" line="442"/>
+        <location filename="../misc/syncthingmodels.cpp" line="465"/>
         <source>Another config change is still pending.</source>
         <translation>Eine andere Änderung ist noch im Gange.</translation>
     </message>
