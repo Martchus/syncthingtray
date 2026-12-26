@@ -738,14 +738,13 @@ jobs:
         shell: pwsh
         run: |
           $version = "${{ steps.version.outputs.version }}"
-          $outer = Join-Path $PWD "artifacts-outer"
           $payload = Join-Path $PWD "payload"
-          $bundle = Get-ChildItem artifacts -Filter *.zip -File
-          if (-not $bundle) { Write-Error "No bundle zip found in artifacts"; exit 1 }
-          Expand-Archive -Path $bundle.FullName -DestinationPath $outer -Force
-          $inner = Get-ChildItem $outer -Filter *.zip -File
-          if (-not $inner) { Write-Error "No executable zip found in $outer"; exit 1 }
-          Expand-Archive -Path $inner.FullName -DestinationPath $payload -Force
+          # download-artifact unpacks the artifact archive, so the release ZIP
+          # (*.exe.zip, holding the binaries directly) sits in artifacts/.
+          $bundle = Get-ChildItem artifacts -Filter *.exe.zip -File |
+            Select-Object -First 1
+          if (-not $bundle) { Write-Error "No release zip found in artifacts"; exit 1 }
+          Expand-Archive -Path $bundle.FullName -DestinationPath $payload -Force
           $exe = Join-Path $payload "${{ matrix.exe_name }}"
           if (-not (Test-Path $exe)) { Write-Error "Missing $exe"; exit 1 }
           $license = Get-ChildItem $payload -Filter *-LICENSES.md -File | Select-Object -First 1
