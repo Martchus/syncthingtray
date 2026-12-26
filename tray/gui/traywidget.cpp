@@ -278,6 +278,10 @@ TrayWidget::TrayWidget(TrayMenu *parent)
     connect(m_ui->downloadsTreeView, &DownloadView::openDir, this, &TrayWidget::openDir);
     connect(m_ui->downloadsTreeView, &DownloadView::openItemDir, this, &TrayWidget::openItemDir);
     connect(m_ui->recentChangesTreeView, &QTreeView::customContextMenuRequested, this, &TrayWidget::showRecentChangesContextMenu);
+    connect(&m_models, &SyncthingModels::error, this, [this](const QString &errorMessage, const QString &details) {
+        QMessageBox::warning(this, QCoreApplication::applicationName(),
+            details.isEmpty() ? errorMessage : (errorMessage % QStringLiteral("\n\n") % details));
+    });
     connect(m_ui->tabWidget, &QTabWidget::currentChanged, this, &TrayWidget::handleCurrentTabChanged);
     connect(scanAllButton, &QPushButton::clicked, m_data.connection(), &SyncthingConnection::rescanAllDirs);
     connect(viewIdButton, &QPushButton::clicked, this, &TrayWidget::showOwnDeviceId);
@@ -1019,16 +1023,21 @@ void TrayWidget::showRecentChangesContextMenu(const QPoint &position)
         };
     };
     auto menu = QMenu(this);
-    if (auto index = indexes.front(); index.data(SyncthingRecentChangesModel::Action).toString() != QLatin1String("deleted")) {
-        if (const auto fullPath = m_data.connection()->fullPath(
-                index.data(SyncthingRecentChangesModel::DirectoryId).toString(), index.data(SyncthingRecentChangesModel::Path).toString());
-            !fullPath.isEmpty()) {
+    const auto &index = indexes.front();
+    const auto dirId = index.data(SyncthingRecentChangesModel::DirectoryId).toString();
+    const auto relPath = index.data(SyncthingRecentChangesModel::Path).toString();
+    if (index.data(SyncthingRecentChangesModel::Action).toString() != QLatin1String("deleted")) {
+        if (const auto fullPath = m_data.connection()->fullPath(dirId, relPath); !fullPath.isEmpty()) {
             connect(menu.addAction(QIcon::fromTheme(QStringLiteral("document-open-symbolic"),
                                        QIcon(QStringLiteral(":/icons/hicolor/scalable/actions/document-open.svg"))),
                         tr("Open item")),
                 &QAction::triggered, this, std::bind(&openLocalFileOrDir, fullPath));
         }
     }
+    connect(menu.addAction(QIcon::fromTheme(QStringLiteral("folder-open-symbolic"),
+                               QIcon(QStringLiteral(":/icons/hicolor/scalable/places/folder-open.svg"))),
+                tr("Open containing folder")),
+        &QAction::triggered, this, [this, dirId, relPath] { m_models.openContainingFolder(dirId, relPath); });
     connect(menu.addAction(
                 QIcon::fromTheme(QStringLiteral("edit-copy-symbolic"), QIcon(QStringLiteral(":/icons/hicolor/scalable/actions/edit-copy.svg"))),
                 tr("Copy path")),

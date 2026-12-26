@@ -100,6 +100,11 @@ CustomListView {
                     onTriggered: SyncthingModels.openPath(SyncthingData.connection.fullPath(modelData.directoryId, modelData.path))
                 },
                 Action {
+                    text: qsTr("Open containing folder")
+                    icon.source: QuickUI.faUrlBase + "folder-open-o"
+                    onTriggered: SyncthingModels.openContainingFolder(modelData.directoryId, modelData.path)
+                },
+                Action {
                     text: qsTr("Copy path")
                     icon.source: QuickUI.faUrlBase + "files-o"
                     onTriggered: SyncthingModels.copyText(SyncthingData.connection.fullPath(modelData.directoryId, modelData.path))

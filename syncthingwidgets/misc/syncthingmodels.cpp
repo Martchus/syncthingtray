@@ -9,6 +9,7 @@
 #include <QClipboard>
 #include <QDesktopServices>
 #include <QFile>
+#include <QFileInfo>
 #include <QGuiApplication>
 #include <QImage>
 #include <QNetworkReply>
@@ -126,6 +127,28 @@ bool SyncthingModels::openPath(const QString &dirId, const QString &relativePath
     if (fullPath.isEmpty()) {
         emit error(tr("Unable to open \"%1\"").arg(relativePath));
     } else if (openPath(fullPath)) {
+        return true;
+    }
+    return false;
+}
+
+/*!
+ * \brief Opens the folder containing the specified \a path in the default file manager.
+ */
+bool SyncthingModels::openContainingFolder(const QString &path)
+{
+    return openPath(QFileInfo(path).dir().path());
+}
+
+/*!
+ * \brief Opens the folder containing the relative path within the directory specified by \a dirId in the default file manager.
+ */
+bool SyncthingModels::openContainingFolder(const QString &dirId, const QString &relativePath)
+{
+    const auto fullPath = m_connection.fullPath(dirId, relativePath);
+    if (fullPath.isEmpty()) {
+        emit error(tr("Unable to open \"%1\"").arg(relativePath));
+    } else if (openContainingFolder(fullPath)) {
         return true;
     }
     return false;

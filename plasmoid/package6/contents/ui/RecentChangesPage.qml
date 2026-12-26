@@ -99,6 +99,9 @@ Item {
                 function openPath() {
                     plasmoid.models.openPath(directoryId, path)
                 }
+                function openContainingFolder() {
+                    plasmoid.models.openContainingFolder(directoryId, path)
+                }
                 function copyPath() {
                     plasmoid.models.copyPath(directoryId, path)
                 }
@@ -122,6 +125,11 @@ Item {
                     text: qsTr("Open item")
                     icon: "document-open-symbolic"
                     onClicked: recentChangesView.currentItem.openPath()
+                }
+                PlasmaExtras.MenuItem {
+                    text: qsTr("Open containing folder")
+                    icon: "folder-open-symbolic"
+                    onClicked: recentChangesView.currentItem.openContainingFolder()
                 }
                 PlasmaExtras.MenuItem {
                     text: qsTr("Copy path")
