@@ -2845,7 +2845,7 @@
 <context>
     <name>QtGui</name>
     <message>
-        <location filename="../webview/webviewdialog.cpp" line="337"/>
+        <location filename="../webview/webviewdialog.cpp" line="339"/>
         <source>Unable to open Syncthing UI via &quot;%1&quot;: %2</source>
         <translation>无法通过 “%1” 打开 Syncthing 界面: %2</translation>
     </message>
@@ -2895,7 +2895,7 @@
         <translation>无法确定系统是否正在使用电池供电。</translation>
     </message>
     <message>
-        <location filename="../settings/settingsdialog.cpp" line="2242"/>
+        <location filename="../settings/settingsdialog.cpp" line="2244"/>
         <source>Unable to restart via &quot;%1&quot;: %2</source>
         <translation>无法通过 “%1” 重新启动： %2</translation>
     </message>
@@ -5680,37 +5680,37 @@ You can try to select a different graphics backend in the appearance settings or
 <context>
     <name>QtGui::SettingsDialog</name>
     <message>
-        <location filename="../settings/settingsdialog.cpp" line="2292"/>
+        <location filename="../settings/settingsdialog.cpp" line="2294"/>
         <source>Tray</source>
         <translation>托盘</translation>
     </message>
     <message>
-        <location filename="../settings/settingsdialog.cpp" line="2302"/>
+        <location filename="../settings/settingsdialog.cpp" line="2304"/>
         <source>Web view</source>
         <translation>网页视图</translation>
     </message>
     <message>
-        <location filename="../settings/settingsdialog.cpp" line="2309"/>
+        <location filename="../settings/settingsdialog.cpp" line="2311"/>
         <source>Startup</source>
         <translation>启动</translation>
     </message>
     <message>
-        <location filename="../settings/settingsdialog.cpp" line="2311"/>
+        <location filename="../settings/settingsdialog.cpp" line="2313"/>
         <source>additional tool</source>
         <translation>附加工具</translation>
     </message>
     <message>
-        <location filename="../settings/settingsdialog.cpp" line="2311"/>
+        <location filename="../settings/settingsdialog.cpp" line="2313"/>
         <source>Extra launcher</source>
         <translation>额外启动器</translation>
     </message>
     <message>
-        <location filename="../settings/settingsdialog.cpp" line="2352"/>
+        <location filename="../settings/settingsdialog.cpp" line="2354"/>
         <source>Settings</source>
         <translation>设置</translation>
     </message>
     <message>
-        <location filename="../settings/settingsdialog.cpp" line="2358"/>
+        <location filename="../settings/settingsdialog.cpp" line="2360"/>
         <source>Start wizard</source>
         <translation>开始向导</translation>
     </message>
@@ -7300,122 +7300,122 @@ The Web UI will be opened in the default web browser instead.</source>
 <context>
     <name>TrayView</name>
     <message>
-        <location filename="../quick/qml/TrayView.qml" line="45"/>
+        <location filename="../quick/qml/TrayView.qml" line="49"/>
         <source>Connect to Syncthing</source>
         <translation>连接到 Syncthing</translation>
     </message>
     <message>
-        <location filename="../quick/qml/TrayView.qml" line="55"/>
+        <location filename="../quick/qml/TrayView.qml" line="59"/>
         <source>Connecting …</source>
         <translation>连接中 …</translation>
     </message>
     <message>
-        <location filename="../quick/qml/TrayView.qml" line="65"/>
+        <location filename="../quick/qml/TrayView.qml" line="69"/>
         <source>Resume</source>
         <translation>恢复</translation>
     </message>
     <message>
-        <location filename="../quick/qml/TrayView.qml" line="75"/>
+        <location filename="../quick/qml/TrayView.qml" line="79"/>
         <source>Pause</source>
         <translation>暂停</translation>
     </message>
     <message>
-        <location filename="../quick/qml/TrayView.qml" line="102"/>
+        <location filename="../quick/qml/TrayView.qml" line="110"/>
         <source>Stop</source>
         <translation>停止</translation>
     </message>
     <message>
-        <location filename="../quick/qml/TrayView.qml" line="111"/>
+        <location filename="../quick/qml/TrayView.qml" line="119"/>
         <source>Start</source>
         <translation>启动</translation>
     </message>
     <message>
-        <location filename="../quick/qml/TrayView.qml" line="120"/>
+        <location filename="../quick/qml/TrayView.qml" line="128"/>
         <source>Shutdown</source>
         <translation>关闭</translation>
     </message>
     <message>
-        <location filename="../quick/qml/TrayView.qml" line="140"/>
+        <location filename="../quick/qml/TrayView.qml" line="148"/>
         <source>Show notifications/errors</source>
         <translation>显示通知/错误</translation>
     </message>
     <message>
-        <location filename="../quick/qml/TrayView.qml" line="153"/>
+        <location filename="../quick/qml/TrayView.qml" line="161"/>
         <source>Show notifications</source>
         <translation>显示通知</translation>
     </message>
     <message>
-        <location filename="../quick/qml/TrayView.qml" line="157"/>
+        <location filename="../quick/qml/TrayView.qml" line="165"/>
         <source>Dismiss notifications</source>
         <translation>关闭通知</translation>
     </message>
     <message>
-        <location filename="../quick/qml/TrayView.qml" line="168"/>
+        <location filename="../quick/qml/TrayView.qml" line="176"/>
         <source>Open Syncthing</source>
         <translation>打开同步工具</translation>
     </message>
     <message>
-        <location filename="../quick/qml/TrayView.qml" line="179"/>
+        <location filename="../quick/qml/TrayView.qml" line="187"/>
         <source>Settings</source>
         <translation>设置</translation>
     </message>
     <message>
-        <location filename="../quick/qml/TrayView.qml" line="190"/>
+        <location filename="../quick/qml/TrayView.qml" line="198"/>
         <source>About</source>
         <translation>关于</translation>
     </message>
     <message>
-        <location filename="../quick/qml/TrayView.qml" line="211"/>
+        <location filename="../quick/qml/TrayView.qml" line="223"/>
         <source>Global state</source>
         <translation>全局状态</translation>
     </message>
     <message>
-        <location filename="../quick/qml/TrayView.qml" line="228"/>
+        <location filename="../quick/qml/TrayView.qml" line="240"/>
         <source>Local state</source>
         <translation>本地状态</translation>
     </message>
     <message>
-        <location filename="../quick/qml/TrayView.qml" line="308"/>
+        <location filename="../quick/qml/TrayView.qml" line="321"/>
         <source>Folders</source>
         <translation>文件夹</translation>
     </message>
     <message>
-        <location filename="../quick/qml/TrayView.qml" line="316"/>
+        <location filename="../quick/qml/TrayView.qml" line="329"/>
         <source>Devices</source>
         <translation>设备</translation>
     </message>
     <message>
-        <location filename="../quick/qml/TrayView.qml" line="323"/>
+        <location filename="../quick/qml/TrayView.qml" line="336"/>
         <source>Recent changes</source>
         <translation>最近的更改</translation>
     </message>
     <message>
-        <location filename="../quick/qml/TrayView.qml" line="336"/>
+        <location filename="../quick/qml/TrayView.qml" line="349"/>
         <source>Add folder</source>
         <translation>添加文件夹</translation>
     </message>
     <message>
-        <location filename="../quick/qml/TrayView.qml" line="343"/>
+        <location filename="../quick/qml/TrayView.qml" line="356"/>
         <source>Add device</source>
         <translation>添加设备</translation>
     </message>
     <message>
-        <location filename="../quick/qml/TrayView.qml" line="349"/>
+        <location filename="../quick/qml/TrayView.qml" line="362"/>
         <source>Rescan all</source>
         <translation>全部重新扫描</translation>
     </message>
     <message>
-        <location filename="../quick/qml/TrayView.qml" line="355"/>
+        <location filename="../quick/qml/TrayView.qml" line="368"/>
         <source>Show ID</source>
         <translation>显示 ID</translation>
     </message>
     <message>
-        <location filename="../quick/qml/TrayView.qml" line="361"/>
+        <location filename="../quick/qml/TrayView.qml" line="374"/>
         <source>Show logs</source>
         <translation>显示日志</translation>
     </message>
     <message>
-        <location filename="../quick/qml/TrayView.qml" line="367"/>
+        <location filename="../quick/qml/TrayView.qml" line="380"/>
         <source>Filter</source>
         <translation>过滤</translation>
     </message>

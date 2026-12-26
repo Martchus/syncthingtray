@@ -2838,7 +2838,7 @@
 <context>
     <name>QtGui</name>
     <message>
-        <location filename="../webview/webviewdialog.cpp" line="337"/>
+        <location filename="../webview/webviewdialog.cpp" line="339"/>
         <source>Unable to open Syncthing UI via &quot;%1&quot;: %2</source>
         <translation>Impossible d&apos;ouvrir l&apos;interface Syncthing via « %1 » : %2</translation>
     </message>
@@ -2888,7 +2888,7 @@
         <translation>Impossible de déterminer si le système fonctionne sur batterie.</translation>
     </message>
     <message>
-        <location filename="../settings/settingsdialog.cpp" line="2242"/>
+        <location filename="../settings/settingsdialog.cpp" line="2244"/>
         <source>Unable to restart via &quot;%1&quot;: %2</source>
         <translation>Impossible de redémarrer via « %1 » : %2</translation>
     </message>
@@ -5446,37 +5446,37 @@ Vous pouvez essayer de sélectionner un backend graphique différent dans les pa
 <context>
     <name>QtGui::SettingsDialog</name>
     <message>
-        <location filename="../settings/settingsdialog.cpp" line="2292"/>
+        <location filename="../settings/settingsdialog.cpp" line="2294"/>
         <source>Tray</source>
         <translation>Barre</translation>
     </message>
     <message>
-        <location filename="../settings/settingsdialog.cpp" line="2302"/>
+        <location filename="../settings/settingsdialog.cpp" line="2304"/>
         <source>Web view</source>
         <translation>Vue web</translation>
     </message>
     <message>
-        <location filename="../settings/settingsdialog.cpp" line="2309"/>
+        <location filename="../settings/settingsdialog.cpp" line="2311"/>
         <source>Startup</source>
         <translation>Démarrage</translation>
     </message>
     <message>
-        <location filename="../settings/settingsdialog.cpp" line="2311"/>
+        <location filename="../settings/settingsdialog.cpp" line="2313"/>
         <source>additional tool</source>
         <translation>outil supplémentaire</translation>
     </message>
     <message>
-        <location filename="../settings/settingsdialog.cpp" line="2311"/>
+        <location filename="../settings/settingsdialog.cpp" line="2313"/>
         <source>Extra launcher</source>
         <translation>Lanceur supplémentaire</translation>
     </message>
     <message>
-        <location filename="../settings/settingsdialog.cpp" line="2352"/>
+        <location filename="../settings/settingsdialog.cpp" line="2354"/>
         <source>Settings</source>
         <translation>Paramètres</translation>
     </message>
     <message>
-        <location filename="../settings/settingsdialog.cpp" line="2358"/>
+        <location filename="../settings/settingsdialog.cpp" line="2360"/>
         <source>Start wizard</source>
         <translation>Démarrer l&apos;assistant</translation>
     </message>
@@ -7047,122 +7047,122 @@ Cela peut se produire en raison d&apos;une incompatibilité du pilote graphique.
 <context>
     <name>TrayView</name>
     <message>
-        <location filename="../quick/qml/TrayView.qml" line="45"/>
+        <location filename="../quick/qml/TrayView.qml" line="49"/>
         <source>Connect to Syncthing</source>
         <translation>Se connecter à Syncthing</translation>
     </message>
     <message>
-        <location filename="../quick/qml/TrayView.qml" line="55"/>
+        <location filename="../quick/qml/TrayView.qml" line="59"/>
         <source>Connecting …</source>
         <translation>Connexion en cours…</translation>
     </message>
     <message>
-        <location filename="../quick/qml/TrayView.qml" line="65"/>
+        <location filename="../quick/qml/TrayView.qml" line="69"/>
         <source>Resume</source>
         <translation>Reprendre</translation>
     </message>
     <message>
-        <location filename="../quick/qml/TrayView.qml" line="75"/>
+        <location filename="../quick/qml/TrayView.qml" line="79"/>
         <source>Pause</source>
         <translation>Pause</translation>
     </message>
     <message>
-        <location filename="../quick/qml/TrayView.qml" line="102"/>
+        <location filename="../quick/qml/TrayView.qml" line="110"/>
         <source>Stop</source>
         <translation>Arrêter</translation>
     </message>
     <message>
-        <location filename="../quick/qml/TrayView.qml" line="111"/>
+        <location filename="../quick/qml/TrayView.qml" line="119"/>
         <source>Start</source>
         <translation>Démarrer</translation>
     </message>
     <message>
-        <location filename="../quick/qml/TrayView.qml" line="120"/>
+        <location filename="../quick/qml/TrayView.qml" line="128"/>
         <source>Shutdown</source>
         <translation>Arrêter</translation>
     </message>
     <message>
-        <location filename="../quick/qml/TrayView.qml" line="140"/>
+        <location filename="../quick/qml/TrayView.qml" line="148"/>
         <source>Show notifications/errors</source>
         <translation>Afficher les notifications/erreurs</translation>
     </message>
     <message>
-        <location filename="../quick/qml/TrayView.qml" line="153"/>
+        <location filename="../quick/qml/TrayView.qml" line="161"/>
         <source>Show notifications</source>
         <translation>Afficher les notifications</translation>
     </message>
     <message>
-        <location filename="../quick/qml/TrayView.qml" line="157"/>
+        <location filename="../quick/qml/TrayView.qml" line="165"/>
         <source>Dismiss notifications</source>
         <translation>Ignorer les notifications</translation>
     </message>
     <message>
-        <location filename="../quick/qml/TrayView.qml" line="168"/>
+        <location filename="../quick/qml/TrayView.qml" line="176"/>
         <source>Open Syncthing</source>
         <translation>Ouvrir Syncthing</translation>
     </message>
     <message>
-        <location filename="../quick/qml/TrayView.qml" line="179"/>
+        <location filename="../quick/qml/TrayView.qml" line="187"/>
         <source>Settings</source>
         <translation>Paramètres</translation>
     </message>
     <message>
-        <location filename="../quick/qml/TrayView.qml" line="190"/>
+        <location filename="../quick/qml/TrayView.qml" line="198"/>
         <source>About</source>
         <translation>À propos</translation>
     </message>
     <message>
-        <location filename="../quick/qml/TrayView.qml" line="211"/>
+        <location filename="../quick/qml/TrayView.qml" line="223"/>
         <source>Global state</source>
         <translation>État global</translation>
     </message>
     <message>
-        <location filename="../quick/qml/TrayView.qml" line="228"/>
+        <location filename="../quick/qml/TrayView.qml" line="240"/>
         <source>Local state</source>
         <translation>État local</translation>
     </message>
     <message>
-        <location filename="../quick/qml/TrayView.qml" line="308"/>
+        <location filename="../quick/qml/TrayView.qml" line="321"/>
         <source>Folders</source>
         <translation>Dossiers</translation>
     </message>
     <message>
-        <location filename="../quick/qml/TrayView.qml" line="316"/>
+        <location filename="../quick/qml/TrayView.qml" line="329"/>
         <source>Devices</source>
         <translation>Appareils</translation>
     </message>
     <message>
-        <location filename="../quick/qml/TrayView.qml" line="323"/>
+        <location filename="../quick/qml/TrayView.qml" line="336"/>
         <source>Recent changes</source>
         <translation>Modifications récentes</translation>
     </message>
     <message>
-        <location filename="../quick/qml/TrayView.qml" line="336"/>
+        <location filename="../quick/qml/TrayView.qml" line="349"/>
         <source>Add folder</source>
         <translation>Ajouter un dossier</translation>
     </message>
     <message>
-        <location filename="../quick/qml/TrayView.qml" line="343"/>
+        <location filename="../quick/qml/TrayView.qml" line="356"/>
         <source>Add device</source>
         <translation>Ajouter un appareil</translation>
     </message>
     <message>
-        <location filename="../quick/qml/TrayView.qml" line="349"/>
+        <location filename="../quick/qml/TrayView.qml" line="362"/>
         <source>Rescan all</source>
         <translation>Tout réanalyser</translation>
     </message>
     <message>
-        <location filename="../quick/qml/TrayView.qml" line="355"/>
+        <location filename="../quick/qml/TrayView.qml" line="368"/>
         <source>Show ID</source>
         <translation>Afficher l&apos;ID</translation>
     </message>
     <message>
-        <location filename="../quick/qml/TrayView.qml" line="361"/>
+        <location filename="../quick/qml/TrayView.qml" line="374"/>
         <source>Show logs</source>
         <translation>Afficher les journaux</translation>
     </message>
     <message>
-        <location filename="../quick/qml/TrayView.qml" line="367"/>
+        <location filename="../quick/qml/TrayView.qml" line="380"/>
         <source>Filter</source>
         <translation>Filtrer</translation>
     </message>
