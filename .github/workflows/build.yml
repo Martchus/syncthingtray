@@ -360,7 +360,7 @@ jobs:
           mkdir -p "$bundle_dir"
           cd "$cmake_source"
 
-          version_file="$source_dir/syncthingtray/cmake/metadata.cmake"
+          version_file="$source_dir/syncthingtray/CMakeLists.txt"
           major="$(sed -n 's/^set(META_VERSION_MAJOR[[:space:]]\{1,\}\([0-9]\{1,\}\)).*/\1/p' "$version_file" | head -n 1)"
           minor="$(sed -n 's/^set(META_VERSION_MINOR[[:space:]]\{1,\}\([0-9]\{1,\}\)).*/\1/p' "$version_file" | head -n 1)"
           patch="$(sed -n 's/^set(META_VERSION_PATCH[[:space:]]\{1,\}\([0-9]\{1,\}\)).*/\1/p' "$version_file" | head -n 1)"
@@ -531,9 +531,20 @@ jobs:
               )
               # Ship the icon the build system generated from the PNG source next
               # to the ZIP (not inside it) so the installer job can reuse it.
-              build_icon="$(find "$BUILD_DIR" -type f -name '*.ico' -print -quit)"
+              build_icon="$(find "$BUILD_DIR" "$cmake_source" -type f -name '*.ico' -print -quit)"
               if [[ -n "$build_icon" ]]; then
                 cp "$build_icon" "$artifacts_dir/${base_name}-${version}-${ARCHIVE_ARCH}.ico"
+              fi
+              if [[ "$BUILD_PRODUCT" == syncthingtray ]]; then
+                # The Inno Setup script is configured during this build; ship it
+                # next to the ZIP so the installer job can compile it on Windows
+                # without re-configuring the project or duplicating meta-data.
+                setup_script="$(find "$BUILD_DIR" "$cmake_source" -type f -path '*/installer/syncthingtray.iss' -print -quit)"
+                if [[ -z "$setup_script" ]]; then
+                  echo "No configured Inno Setup script found for $BUILD_PRESET" >&2
+                  exit 1
+                fi
+                cp "$setup_script" "$artifacts_dir/${base_name}-${version}-${ARCHIVE_ARCH}.iss"
               fi
               ;;
             android)
@@ -666,10 +677,41 @@ jobs:
           path: artifacts
 
       - name: Build installer
-        # Deriving the target-specific values from the artifact and invoking the
-        # Inno Setup compiler both live in installer/BuildInstaller.cmake, so the
-        # same command can be run locally.
-        run: cmake -DARTIFACTS_DIR=artifacts -DBUILD_DIR=build -P installer/BuildInstaller.cmake
+        # The Inno Setup script was configured during the Linux cross build and
+        # shipped as part of the build artifact next to the icon, so this job
+        # only extracts the payload and runs the compiler. All meta-data comes
+        # from CMake; the defines passed here are pure paths.
+        env:
+          MSYS_NO_PATHCONV: '1'
+          MSYS2_ARG_CONV_EXCL: '*'
+        shell: bash
+        run: |
+          set -euo pipefail
+          # ISCC resolves relative paths against the script's directory, so pass
+          # absolute Windows-style paths (forward slashes are accepted).
+          workspace="$(pwd -W)"
+          setup_script="$(find "$workspace/artifacts" -type f -name '*.iss' -print -quit)"
+          if [[ -z "$setup_script" ]]; then
+            echo "No configured Inno Setup script found in the build artifact" >&2
+            exit 1
+          fi
+          payload_dir="$workspace/build/payload"
+          installer_dir="$workspace/build/installer"
+          mkdir -p "$payload_dir" "$installer_dir"
+          # The bsdtar of the host system can extract ZIP archives; use it so no
+          # additional tooling is needed on the runner.
+          "/c/Windows/System32/tar.exe" -xf "$(find "$workspace/artifacts" -type f -name '*.exe.zip' -print -quit)" -C "$payload_dir"
+          iscc_args=(
+            /dSourceDir="$payload_dir"
+            /dOutputDir="$installer_dir"
+            /dLicenseFile="$workspace/LICENSES-windows-distribution.md"
+          )
+          setup_icon="$(find "$workspace/artifacts" -type f -name '*.ico' -print -quit)"
+          if [[ -n "$setup_icon" ]]; then
+            iscc_args+=(/dIconFile="$setup_icon")
+          fi
+          iscc_args+=("$setup_script")
+          "/c/Program Files (x86)/Inno Setup 6/ISCC.exe" "${iscc_args[@]}"
 
       - name: Upload installer artifact
         uses: actions/upload-artifact@v7
