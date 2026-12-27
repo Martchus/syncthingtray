@@ -20,7 +20,6 @@ jobs:
     runs-on: ubuntu-latest
     outputs:
       images_changed: ${{ steps.filter.outputs.changed }}
-      installer_relevant: ${{ steps.installer.outputs.relevant }}
       image_repository: ${{ steps.filter.outputs.image_repository }}
     steps:
       - name: Check out repository
@@ -85,34 +84,6 @@ jobs:
             echo "changed=true" >> "$GITHUB_OUTPUT"
           else
             echo "changed=false" >> "$GITHUB_OUTPUT"
-          fi
-
-      # The installer job is only worth running when something it packages or
-      # embeds changed; for unrelated pull requests it would just add CI time.
-      - name: Check whether installer inputs changed
-        id: installer
-        shell: bash
-        env:
-          EVENT_NAME: ${{ github.event_name }}
-          PR_BASE_SHA: ${{ github.event.pull_request.base.sha }}
-          PR_HEAD_SHA: ${{ github.event.pull_request.head.sha }}
-        run: |
-          set -euo pipefail
-          if [[ "$EVENT_NAME" != pull_request ]]; then
-            echo "relevant=true" >> "$GITHUB_OUTPUT"
-            exit 0
-          fi
-          for sha in "$PR_BASE_SHA" "$PR_HEAD_SHA"; do
-            if ! git cat-file -e "${sha}^{commit}" 2>/dev/null; then
-              git fetch --no-tags --prune --depth=1 origin "$sha" 2>/dev/null || true
-            fi
-          done
-          if git diff --name-only "$PR_BASE_SHA" "$PR_HEAD_SHA" -- \
-            installer .github/workflows/build.yml cmake/metadata.cmake \
-            tray/resources/icons | grep -q .; then
-            echo "relevant=true" >> "$GITHUB_OUTPUT"
-          else
-            echo "relevant=false" >> "$GITHUB_OUTPUT"
           fi
 
   images:
@@ -673,10 +644,9 @@ jobs:
 
   installer:
     needs: [build, changes]
-    # Only run when something the installer depends on changed: the installer
-    # itself, the icon source, the metadata it embeds or this workflow. Running
-    # it for every pull request would only add time to unrelated changes.
-    if: ${{ always() && needs.build.result == 'success' && needs.changes.outputs.installer_relevant == 'true' }}
+    # Compiling the installers is cheap next to the build itself, so they are
+    # produced for every run and can be installed straight from a pull request.
+    if: ${{ always() && needs.build.result == 'success' }}
     runs-on: windows-latest
     timeout-minutes: 60
     strategy:
@@ -738,16 +708,32 @@ jobs:
         # metadata and invoking the Inno Setup compiler all live in
         # installer/BuildInstaller.cmake, so the same steps can be run locally.
         shell: pwsh
+        env:
+          BASE_NAME: ${{ matrix.base_name }}
+          ARCHIVE_ARCH: ${{ matrix.archive_arch }}
+          EXE_NAME: ${{ matrix.exe_name }}
+          CLI_NAME: ${{ matrix.cli_name }}
+          APP_SUFFIX: ${{ matrix.app_suffix }}
+          ARCH_ALLOWED: ${{ matrix.arch_allowed }}
+          ARCH_64_BIT: ${{ matrix.arch_64bit }}
+        # The values are passed as separate array elements: an unquoted
+        # "-DEXE_NAME=foo.exe" loses its extension to PowerShell's argument
+        # parsing, which left the compiler with a payload file that does not
+        # exist.
         run: |
-          cmake -DARTIFACTS_DIR=artifacts -DBUILD_DIR=build `
-            -DBASE_NAME=${{ matrix.base_name }} `
-            -DARCHIVE_ARCH=${{ matrix.archive_arch }} `
-            -DEXE_NAME=${{ matrix.exe_name }} `
-            -DCLI_EXE_NAME=${{ matrix.cli_name }} `
-            -DAPP_SUFFIX="${{ matrix.app_suffix }}" `
-            -DARCH_ALLOWED=${{ matrix.arch_allowed }} `
-            -DARCH_64_BIT=${{ matrix.arch_64bit }} `
-            -P installer/BuildInstaller.cmake
+          $arguments = @(
+            "-DARTIFACTS_DIR=artifacts"
+            "-DBUILD_DIR=build"
+            "-DBASE_NAME=$env:BASE_NAME"
+            "-DARCHIVE_ARCH=$env:ARCHIVE_ARCH"
+            "-DEXE_NAME=$env:EXE_NAME"
+            "-DCLI_EXE_NAME=$env:CLI_NAME"
+            "-DAPP_SUFFIX=$env:APP_SUFFIX"
+            "-DARCH_ALLOWED=$env:ARCH_ALLOWED"
+            "-DARCH_64_BIT=$env:ARCH_64_BIT"
+            "-P", "installer/BuildInstaller.cmake"
+          )
+          cmake @arguments
 
       - name: Upload installer artifact
         uses: actions/upload-artifact@v7

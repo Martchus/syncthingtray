@@ -49,6 +49,21 @@ if (NOT license_count EQUAL 1)
             "BuildInstaller.cmake: expected one LICENSES.md in ${payload_dir}, found ${license_count}")
 endif ()
 
+# Check that the payload actually holds the executables the script will
+# reference; otherwise the compiler only reports a missing source file without
+# saying which name it expected.
+foreach (executable IN ITEMS EXE_NAME CLI_EXE_NAME)
+    if (NOT DEFINED ${executable} OR "${${executable}}" STREQUAL "")
+        continue ()
+    endif ()
+    if (NOT EXISTS "${payload_dir}/${${executable}}")
+        file(GLOB payload_files RELATIVE "${payload_dir}" "${payload_dir}/*")
+        message(FATAL_ERROR
+                "BuildInstaller.cmake: ${executable}=${${executable}} is not in the extracted payload; "
+                "it contains: ${payload_files}")
+    endif ()
+endforeach ()
+
 file(GLOB_RECURSE icons "${ARTIFACTS_DIR}/*.ico")
 list(LENGTH icons icon_count)
 if (NOT icon_count EQUAL 1)
