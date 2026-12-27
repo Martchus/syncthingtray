@@ -18,6 +18,15 @@ foreach (required IN ITEMS ARTIFACTS_DIR BUILD_DIR BASE_NAME ARCHIVE_ARCH EXE_NA
     endif ()
 endforeach ()
 
+# Inno Setup resolves relative paths in the script against the script's own
+# location, not the caller's working directory, so everything handed to it is
+# made absolute here. In script mode there is no binary directory, so relative
+# paths are resolved against the invocation directory, which is what a local
+# run expects.
+get_filename_component(_base_dir "${CMAKE_BINARY_DIR}" ABSOLUTE)
+get_filename_component(ARTIFACTS_DIR "${ARTIFACTS_DIR}" ABSOLUTE BASE_DIR "${_base_dir}")
+get_filename_component(BUILD_DIR "${BUILD_DIR}" ABSOLUTE BASE_DIR "${_base_dir}")
+
 set(payload_dir "${BUILD_DIR}/payload")
 set(output_dir "${BUILD_DIR}/installer")
 file(MAKE_DIRECTORY "${payload_dir}" "${output_dir}")
