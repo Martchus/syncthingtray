@@ -685,25 +685,25 @@ jobs:
       matrix:
         include:
           - target: windows-i686-qt5
-            artifact: syncthingtray
+            product: syncthingtray
             base_name: syncthingtray-qt5
             exe_name: syncthingtray-qt5.exe
             cli_name: syncthingtray-qt5-cli.exe
-            app_suffix: "Qt 5"
+            app_suffix: Qt 5
             archive_arch: i686-w64-mingw32
             arch_allowed: ""
             arch_64bit: ""
           - target: windows-x86_64-qt5
-            artifact: syncthingtray
+            product: syncthingtray
             base_name: syncthingtray-qt5
             exe_name: syncthingtray-qt5.exe
             cli_name: syncthingtray-qt5-cli.exe
-            app_suffix: "Qt 5"
+            app_suffix: Qt 5
             archive_arch: x86_64-w64-mingw32
             arch_allowed: x64compatible
             arch_64bit: x64compatible
           - target: windows-x86_64-qt6
-            artifact: syncthingtray
+            product: syncthingtray
             base_name: syncthingtray
             exe_name: syncthingtray.exe
             cli_name: syncthingtray-cli.exe
@@ -712,7 +712,7 @@ jobs:
             arch_allowed: x64compatible
             arch_64bit: x64compatible
           - target: windows-aarch64-qt6
-            artifact: syncthingtray
+            product: syncthingtray
             base_name: syncthingtray
             exe_name: syncthingtray.exe
             cli_name: syncthingtray-cli.exe
@@ -730,91 +730,30 @@ jobs:
       - name: Download Windows artifact
         uses: actions/download-artifact@v5
         with:
-          name: ${{ matrix.artifact }}-${{ matrix.target }}-${{ github.sha }}
+          name: ${{ matrix.product }}-${{ matrix.target }}-${{ github.sha }}
           path: artifacts
 
-      - name: Set up Inno Setup
+      - name: Build installer
+        # Extracting the artifact, generating the script from the project
+        # metadata and invoking the Inno Setup compiler all live in
+        # installer/BuildInstaller.cmake, so the same steps can be run locally.
         shell: pwsh
         run: |
-          # Hosted runners already ship Inno Setup, so only install it when it is
-          # missing; pinning a version fails when a newer one is preinstalled.
-          $iscc = Get-Command ISCC.exe -ErrorAction SilentlyContinue
-          if (-not $iscc) {
-            $iscc = Get-ChildItem "C:\Program Files (x86)\Inno Setup *\ISCC.exe" -ErrorAction SilentlyContinue |
-              Sort-Object FullName -Descending | Select-Object -First 1
-          }
-          if (-not $iscc) {
-            choco install innosetup -y --no-progress
-            $iscc = Get-ChildItem "C:\Program Files (x86)\Inno Setup *\ISCC.exe" |
-              Sort-Object FullName -Descending | Select-Object -First 1
-          }
-          if (-not $iscc) { Write-Error "Inno Setup compiler not found"; exit 1 }
-          $path = if ($iscc -is [System.Management.Automation.CommandInfo]) { $iscc.Source } else { $iscc.FullName }
-          "ISCC=$path" | Out-File -FilePath $env:GITHUB_ENV -Encoding utf8 -Append
-          & $path /? | Select-Object -First 1
-
-      - name: Prepare installer inputs
-        id: inputs
-        shell: pwsh
-        run: |
-          $payload = Join-Path $PWD "payload"
-          # download-artifact unpacks the artifact archive, so the release ZIP
-          # (*.exe.zip, holding the binaries directly) sits in artifacts/.
-          $bundle = Get-ChildItem artifacts -Filter *.exe.zip -File |
-            Select-Object -First 1
-          if (-not $bundle) { Write-Error "No release zip found in artifacts"; exit 1 }
-          Expand-Archive -Path $bundle.FullName -DestinationPath $payload -Force
-          $exe = Join-Path $payload "${{ matrix.exe_name }}"
-          if (-not (Test-Path $exe)) { Write-Error "Missing $exe"; exit 1 }
-          $license = Get-ChildItem $payload -Filter *-LICENSES.md -File | Select-Object -First 1
-          if (-not $license) { Write-Error "Missing license file in $payload"; exit 1 }
-          # The build system generated this icon from the PNG source for the
-          # executable; the installer embeds the same file.
-          $icon = Get-ChildItem artifacts -Filter *.ico -File -Recurse |
-            Select-Object -First 1
-          if (-not $icon) { Write-Error "No generated .ico in artifacts"; exit 1 }
-          # The archive is named <base>-<version>-<arch>.exe.zip, so the version
-          # comes from the build rather than from parsing CMakeLists.txt again.
-          $base = $bundle.BaseName -replace '\.exe$',''
-          New-Item -ItemType Directory -Force -Path build | Out-Null
-          New-Item -ItemType Directory -Force -Path installer-output | Out-Null
-          "archiveBase=$base" | Out-File -FilePath $env:GITHUB_OUTPUT -Encoding utf8 -Append
-          "sourceDir=$payload" | Out-File -FilePath $env:GITHUB_OUTPUT -Encoding utf8 -Append
-          "outputDir=$(Join-Path $PWD 'installer-output')" | Out-File -FilePath $env:GITHUB_OUTPUT -Encoding utf8 -Append
-          "outputBaseFilename=${base}_setup" | Out-File -FilePath $env:GITHUB_OUTPUT -Encoding utf8 -Append
-          "licenseFile=$($license.FullName)" | Out-File -FilePath $env:GITHUB_OUTPUT -Encoding utf8 -Append
-          "iconFile=$($icon.FullName)" | Out-File -FilePath $env:GITHUB_OUTPUT -Encoding utf8 -Append
-
-      - name: Generate installer script
-        shell: pwsh
-        run: |
-          # Substitutes the project metadata from cmake/metadata.cmake into the
-          # installer template, so the installer and the build share one source.
-          cmake -DOUTPUT_DIR="$PWD\build" -P installer\GenerateSetupScript.cmake
-
-      - name: Compile installer
-        shell: pwsh
-        run: |
-          $defines = @(
-            "/dSourceDir=${{ steps.inputs.outputs.sourceDir }}",
-            "/dOutputDir=${{ steps.inputs.outputs.outputDir }}",
-            "/dOutputBaseFilename=${{ steps.inputs.outputs.outputBaseFilename }}",
-            "/dExeName=${{ matrix.exe_name }}",
-            "/dCliExeName=${{ matrix.cli_name }}",
-            "/dLicenseFile=${{ steps.inputs.outputs.licenseFile }}",
-            "/dIconFile=${{ steps.inputs.outputs.iconFile }}",
-            "/dArchAllowed=${{ matrix.arch_allowed }}",
-            "/dArch64Bit=${{ matrix.arch_64bit }}",
-            "/dAppSuffix=${{ matrix.app_suffix }}"
-          )
-          & $env:ISCC @defines build\syncthingtray.iss
-          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          cmake -DARTIFACTS_DIR=artifacts -DBUILD_DIR=build `
+            -DBASE_NAME=${{ matrix.base_name }} `
+            -DARCHIVE_ARCH=${{ matrix.archive_arch }} `
+            -DEXE_NAME=${{ matrix.exe_name }} `
+            -DCLI_EXE_NAME=${{ matrix.cli_name }} `
+            -DAPP_SUFFIX="${{ matrix.app_suffix }}" `
+            -DARCH_ALLOWED=${{ matrix.arch_allowed }} `
+            -DARCH_64_BIT=${{ matrix.arch_64bit }} `
+            -P installer/BuildInstaller.cmake
 
       - name: Upload installer artifact
         uses: actions/upload-artifact@v7
         with:
-          name: ${{ steps.inputs.outputs.archiveBase }}_setup
-          path: installer-output/*
+          name: ${{ matrix.base_name }}-${{ matrix.archive_arch }}_setup
+          path: build/installer/*.exe
           if-no-files-found: error
           compression-level: 0
           retention-days: 30

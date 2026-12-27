@@ -114,7 +114,11 @@ SetupIconFile={#IconFile}
 DefaultDirName={autopf}\{#MyAppDirName}
 DefaultGroupName={#MyAppDisplayName}
 DisableProgramGroupPage=yes
-PrivilegesRequired=admin
+; Per-user by default: Syncthing Tray updates itself, and an installation in a
+; shared program directory would need elevation for every update. The privilege
+; page still offers a system-wide installation, which is documented as requiring
+; a manual update step.
+PrivilegesRequired=lowest
 PrivilegesRequiredOverridesAllowed=dialog
 ArchitecturesAllowed={#ArchAllowed}
 ArchitecturesInstallIn64BitMode={#Arch64Bit}
