@@ -4,6 +4,7 @@ import QtQuick.Controls.Material
 import QtQuick.Dialogs
 import Qt.labs.qmlmodels
 
+import QtUtilities
 import Main
 
 DelegateChooser {
