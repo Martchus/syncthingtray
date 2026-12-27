@@ -643,54 +643,16 @@ jobs:
           retention-days: 30
 
   installer:
-    needs: [build, changes]
-    # Compiling the installers is cheap next to the build itself, so they are
-    # produced for every run and can be installed straight from a pull request.
-    if: ${{ always() && needs.build.result == 'success' }}
+    needs: build
+    # Dependencies are allowed to be skipped (e.g. the images job when nothing
+    # changed), so this job must not inherit that skip; same guard as "build".
+    if: ${{ !cancelled() && needs.build.result == 'success' }}
     runs-on: windows-latest
-    timeout-minutes: 60
     strategy:
       fail-fast: false
-      max-parallel: 4
       matrix:
-        include:
-          - target: windows-i686-qt5
-            product: syncthingtray
-            base_name: syncthingtray-qt5
-            exe_name: syncthingtray-qt5.exe
-            cli_name: syncthingtray-qt5-cli.exe
-            app_suffix: Qt 5
-            archive_arch: i686-w64-mingw32
-            arch_allowed: ""
-            arch_64bit: ""
-          - target: windows-x86_64-qt5
-            product: syncthingtray
-            base_name: syncthingtray-qt5
-            exe_name: syncthingtray-qt5.exe
-            cli_name: syncthingtray-qt5-cli.exe
-            app_suffix: Qt 5
-            archive_arch: x86_64-w64-mingw32
-            arch_allowed: x64compatible
-            arch_64bit: x64compatible
-          - target: windows-x86_64-qt6
-            product: syncthingtray
-            base_name: syncthingtray
-            exe_name: syncthingtray.exe
-            cli_name: syncthingtray-cli.exe
-            app_suffix: ""
-            archive_arch: x86_64-w64-mingw32
-            arch_allowed: x64compatible
-            arch_64bit: x64compatible
-          - target: windows-aarch64-qt6
-            product: syncthingtray
-            base_name: syncthingtray
-            exe_name: syncthingtray.exe
-            cli_name: syncthingtray-cli.exe
-            app_suffix: ""
-            archive_arch: aarch64-w64-mingw32
-            arch_allowed: arm64
-            arch_64bit: arm64
-
+        # The Windows tray bundles built by the "build" job above.
+        target: [windows-i686-qt5, windows-x86_64-qt5, windows-x86_64-qt6, windows-aarch64-qt6]
     steps:
       - name: Check out repository
         uses: actions/checkout@v7
@@ -700,45 +662,19 @@ jobs:
       - name: Download Windows artifact
         uses: actions/download-artifact@v5
         with:
-          name: ${{ matrix.product }}-${{ matrix.target }}-${{ github.sha }}
+          name: syncthingtray-${{ matrix.target }}-${{ github.sha }}
           path: artifacts
 
       - name: Build installer
-        # Extracting the artifact, generating the script from the project
-        # metadata and invoking the Inno Setup compiler all live in
-        # installer/BuildInstaller.cmake, so the same steps can be run locally.
-        shell: pwsh
-        env:
-          BASE_NAME: ${{ matrix.base_name }}
-          ARCHIVE_ARCH: ${{ matrix.archive_arch }}
-          EXE_NAME: ${{ matrix.exe_name }}
-          CLI_NAME: ${{ matrix.cli_name }}
-          APP_SUFFIX: ${{ matrix.app_suffix }}
-          ARCH_ALLOWED: ${{ matrix.arch_allowed }}
-          ARCH_64_BIT: ${{ matrix.arch_64bit }}
-        # The values are passed as separate array elements: an unquoted
-        # "-DEXE_NAME=foo.exe" loses its extension to PowerShell's argument
-        # parsing, which left the compiler with a payload file that does not
-        # exist.
-        run: |
-          $arguments = @(
-            "-DARTIFACTS_DIR=artifacts"
-            "-DBUILD_DIR=build"
-            "-DBASE_NAME=$env:BASE_NAME"
-            "-DARCHIVE_ARCH=$env:ARCHIVE_ARCH"
-            "-DEXE_NAME=$env:EXE_NAME"
-            "-DCLI_EXE_NAME=$env:CLI_NAME"
-            "-DAPP_SUFFIX=$env:APP_SUFFIX"
-            "-DARCH_ALLOWED=$env:ARCH_ALLOWED"
-            "-DARCH_64_BIT=$env:ARCH_64_BIT"
-            "-P", "installer/BuildInstaller.cmake"
-          )
-          cmake @arguments
+        # Deriving the target-specific values from the artifact and invoking the
+        # Inno Setup compiler both live in installer/BuildInstaller.cmake, so the
+        # same command can be run locally.
+        run: cmake -DARTIFACTS_DIR=artifacts -DBUILD_DIR=build -P installer/BuildInstaller.cmake
 
       - name: Upload installer artifact
         uses: actions/upload-artifact@v7
         with:
-          name: ${{ matrix.base_name }}-${{ matrix.archive_arch }}_setup
+          name: syncthingtray-${{ matrix.target }}-setup
           path: build/installer/*.exe
           if-no-files-found: error
           compression-level: 0

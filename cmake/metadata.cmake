@@ -1,7 +1,7 @@
 # Project metadata that has to stay consistent across every consumer: the CMake
 # build, the Windows installer script and the CI packaging. This file is the
 # only place these values are defined, so it is included both by the top-level
-# CMakeLists.txt and by installer/GenerateSetupScript.cmake, which runs in
+# CMakeLists.txt and by installer/BuildInstaller.cmake, which runs in
 # script mode (`cmake -P`) without configuring a build tree.
 
 set(META_PROJECT_NAME syncthingtray)

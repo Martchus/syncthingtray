@@ -63,8 +63,16 @@ Each job uploads a `SHA256SUMS` file. Tray bundles omit `syncthingctl` (separate
 Build artifacts and checksums are uploaded as workflow artifacts with read-only repository access.
 
 ##### Windows installer artifacts
-The workflow can additionally build Inno Setup installers for the Windows targets. See
-[Windows installer](installer.md) for what the installer does and how to build it locally.
+The workflow also compiles an Inno Setup installer for each Windows tray bundle, uploaded as its own artifact
+next to the ZIP. `installer/BuildInstaller.cmake` derives everything it needs from the ZIP name and can be run
+locally against a downloaded artifact:
+
+```sh
+cmake -DARTIFACTS_DIR=<artifact dir> -DBUILD_DIR=<build dir> -P installer/BuildInstaller.cmake
+```
+
+Only the Inno Setup compiler (`ISCC.exe`) is Windows-only; everything else runs on any host.
+
 #### Using CI images for local development
 You can download the images also for local development, e.g. to reproduce CI failures locally or to build for
 targets like Android. With `podman`, the images can be downloaded like this:
