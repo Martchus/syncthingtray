@@ -360,7 +360,7 @@ jobs:
           mkdir -p "$bundle_dir"
           cd "$cmake_source"
 
-          version_file="$source_dir/syncthingtray/CMakeLists.txt"
+          version_file="$source_dir/syncthingtray/cmake/metadata.cmake"
           major="$(sed -n 's/^set(META_VERSION_MAJOR[[:space:]]\{1,\}\([0-9]\{1,\}\)).*/\1/p' "$version_file" | head -n 1)"
           minor="$(sed -n 's/^set(META_VERSION_MINOR[[:space:]]\{1,\}\([0-9]\{1,\}\)).*/\1/p' "$version_file" | head -n 1)"
           patch="$(sed -n 's/^set(META_VERSION_PATCH[[:space:]]\{1,\}\([0-9]\{1,\}\)).*/\1/p' "$version_file" | head -n 1)"
