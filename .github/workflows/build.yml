@@ -20,6 +20,7 @@ jobs:
     runs-on: ubuntu-latest
     outputs:
       images_changed: ${{ steps.filter.outputs.changed }}
+      installer_relevant: ${{ steps.installer.outputs.relevant }}
       image_repository: ${{ steps.filter.outputs.image_repository }}
     steps:
       - name: Check out repository
@@ -84,6 +85,34 @@ jobs:
             echo "changed=true" >> "$GITHUB_OUTPUT"
           else
             echo "changed=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      # The installer job is only worth running when something it packages or
+      # embeds changed; for unrelated pull requests it would just add CI time.
+      - name: Check whether installer inputs changed
+        id: installer
+        shell: bash
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          PR_BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          PR_HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          set -euo pipefail
+          if [[ "$EVENT_NAME" != pull_request ]]; then
+            echo "relevant=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          for sha in "$PR_BASE_SHA" "$PR_HEAD_SHA"; do
+            if ! git cat-file -e "${sha}^{commit}" 2>/dev/null; then
+              git fetch --no-tags --prune --depth=1 origin "$sha" 2>/dev/null || true
+            fi
+          done
+          if git diff --name-only "$PR_BASE_SHA" "$PR_HEAD_SHA" -- \
+            installer .github/workflows/build.yml cmake/metadata.cmake \
+            tray/resources/icons | grep -q .; then
+            echo "relevant=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "relevant=false" >> "$GITHUB_OUTPUT"
           fi
 
   images:
@@ -529,6 +558,12 @@ jobs:
                 cd "$bundle_dir"
                 zip -qr "$artifacts_dir/$archive_name" "${zip_files[@]}"
               )
+              # Ship the icon the build system generated from the PNG source next
+              # to the ZIP (not inside it) so the installer job can reuse it.
+              build_icon="$(find "$BUILD_DIR" -type f -name '*.ico' -print -quit)"
+              if [[ -n "$build_icon" ]]; then
+                cp "$build_icon" "$artifacts_dir/${base_name}-${version}-${ARCHIVE_ARCH}.ico"
+              fi
               ;;
             android)
               set +u
@@ -637,8 +672,11 @@ jobs:
           retention-days: 30
 
   installer:
-    needs: [build]
-    if: ${{ always() && needs.build.result == 'success' }}
+    needs: [build, changes]
+    # Only run when something the installer depends on changed: the installer
+    # itself, the icon source, the metadata it embeds or this workflow. Running
+    # it for every pull request would only add time to unrelated changes.
+    if: ${{ always() && needs.build.result == 'success' && needs.changes.outputs.installer_relevant == 'true' }}
     runs-on: windows-latest
     timeout-minutes: 60
     strategy:
@@ -715,12 +753,6 @@ jobs:
           "ISCC=$path" | Out-File -FilePath $env:GITHUB_ENV -Encoding utf8 -Append
           & $path /? | Select-Object -First 1
 
-      - name: Generate installer icon
-        shell: pwsh
-        run: |
-          pip install --disable-pip-version-check Pillow
-          python installer\make-icon.py tray\resources\icons\hicolor\256x256\apps\syncthingtray.png installer\syncthingtray.ico
-
       - name: Prepare installer inputs
         id: inputs
         shell: pwsh
@@ -736,6 +768,11 @@ jobs:
           if (-not (Test-Path $exe)) { Write-Error "Missing $exe"; exit 1 }
           $license = Get-ChildItem $payload -Filter *-LICENSES.md -File | Select-Object -First 1
           if (-not $license) { Write-Error "Missing license file in $payload"; exit 1 }
+          # The build system generated this icon from the PNG source for the
+          # executable; the installer embeds the same file.
+          $icon = Get-ChildItem artifacts -Filter *.ico -File -Recurse |
+            Select-Object -First 1
+          if (-not $icon) { Write-Error "No generated .ico in artifacts"; exit 1 }
           # The archive is named <base>-<version>-<arch>.exe.zip, so the version
           # comes from the build rather than from parsing CMakeLists.txt again.
           $base = $bundle.BaseName -replace '\.exe$',''
@@ -746,6 +783,7 @@ jobs:
           "outputDir=$(Join-Path $PWD 'installer-output')" | Out-File -FilePath $env:GITHUB_OUTPUT -Encoding utf8 -Append
           "outputBaseFilename=${base}_setup" | Out-File -FilePath $env:GITHUB_OUTPUT -Encoding utf8 -Append
           "licenseFile=$($license.FullName)" | Out-File -FilePath $env:GITHUB_OUTPUT -Encoding utf8 -Append
+          "iconFile=$($icon.FullName)" | Out-File -FilePath $env:GITHUB_OUTPUT -Encoding utf8 -Append
 
       - name: Generate installer script
         shell: pwsh
@@ -764,6 +802,7 @@ jobs:
             "/dExeName=${{ matrix.exe_name }}",
             "/dCliExeName=${{ matrix.cli_name }}",
             "/dLicenseFile=${{ steps.inputs.outputs.licenseFile }}",
+            "/dIconFile=${{ steps.inputs.outputs.iconFile }}",
             "/dArchAllowed=${{ matrix.arch_allowed }}",
             "/dArch64Bit=${{ matrix.arch_64bit }}",
             "/dAppSuffix=${{ matrix.app_suffix }}"
