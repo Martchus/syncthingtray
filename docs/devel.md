@@ -64,9 +64,11 @@ Build artifacts and checksums are uploaded as workflow artifacts with read-only 
 
 ##### Windows installer artifacts
 An additional `installer` job runs on `windows-latest`, unpacks the Windows build artifact of each target,
-generates an `.ico` from the bundled PNG and compiles an Inno Setup installer via `installer/syncthingtray.iss`.
-The script is shared by all targets; the target-specific values (executable names, license file, architecture
-directives) are passed as `/d...` preprocessor definitions. The installer:
+generates an `.ico` from the bundled PNG and compiles an Inno Setup installer from the script generated out of
+`installer/syncthingtray.iss.in`. The template is shared by all targets; the application name, version, publisher
+and URL are filled in from `cmake/metadata.cmake` by `installer/GenerateSetupScript.cmake`, and the
+build-specific inputs (executable names, license file, architecture directives) are passed as `/d...`
+preprocessor definitions. The installer:
 * bundles the executable and the distribution license (`LICENSES.md`), plus the CLI wrapper for tray targets
 * creates Start Menu and optional Desktop shortcuts
 * does not add autostart entries — the application handles autostart at runtime via its settings
@@ -86,11 +88,12 @@ and autostart entry are not written with elevated credentials.
 To compile an installer locally, install Inno Setup 6 and run, from the repository root:
 
 ```
+cmake -DOUTPUT_DIR=build -P installer/GenerateSetupScript.cmake
 python installer/make-icon.py tray/resources/icons/hicolor/256x256/apps/syncthingtray.png installer/syncthingtray.ico
-ISCC /dMyAppVersion=2.1.11 /dSourceDir=C:\payload /dOutputDir=C:\out \
+ISCC /dSourceDir=C:\payload /dOutputDir=C:\out \
      /dOutputBaseFilename=syncthingtray-setup /dExeName=syncthingtray.exe \
      /dCliExeName=syncthingtray-cli.exe /dLicenseFile=C:\payload\syncthingtray-2.1.11-x86_64-w64-mingw32-LICENSES.md \
-     /dArchAllowed=x64compatible /dArch64Bit=x64compatible /dAppSuffix= installer/syncthingtray.iss
+     /dArchAllowed=x64compatible /dArch64Bit=x64compatible /dAppSuffix= build/syncthingtray.iss
 ```
 
 `/dArchAllowed` and `/dArch64Bit` stay empty for 32-bit builds. `/dAppSuffix=Qt 5` labels Qt 5 builds as

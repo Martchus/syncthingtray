@@ -695,18 +695,6 @@ jobs:
           name: ${{ matrix.artifact }}-${{ matrix.target }}-${{ github.sha }}
           path: artifacts
 
-      - name: Extract version
-        id: version
-        shell: pwsh
-        run: |
-          $cmake = Get-Content CMakeLists.txt -Raw
-          $major = [regex]::Match($cmake, '(?m)^set\(META_VERSION_MAJOR\s+(\d+)\)').Groups[1].Value
-          $minor = [regex]::Match($cmake, '(?m)^set\(META_VERSION_MINOR\s+(\d+)\)').Groups[1].Value
-          $patch = [regex]::Match($cmake, '(?m)^set\(META_VERSION_PATCH\s+(\d+)\)').Groups[1].Value
-          if (-not $major -or -not $minor -or -not $patch) { Write-Error "Version not found in CMakeLists.txt"; exit 1 }
-          $version = "$major.$minor.$patch"
-          "version=$version" | Out-File -FilePath $env:GITHUB_OUTPUT -Encoding utf8 -Append
-
       - name: Set up Inno Setup
         shell: pwsh
         run: |
@@ -737,7 +725,6 @@ jobs:
         id: inputs
         shell: pwsh
         run: |
-          $version = "${{ steps.version.outputs.version }}"
           $payload = Join-Path $PWD "payload"
           # download-artifact unpacks the artifact archive, so the release ZIP
           # (*.exe.zip, holding the binaries directly) sits in artifacts/.
@@ -749,17 +736,28 @@ jobs:
           if (-not (Test-Path $exe)) { Write-Error "Missing $exe"; exit 1 }
           $license = Get-ChildItem $payload -Filter *-LICENSES.md -File | Select-Object -First 1
           if (-not $license) { Write-Error "Missing license file in $payload"; exit 1 }
+          # The archive is named <base>-<version>-<arch>.exe.zip, so the version
+          # comes from the build rather than from parsing CMakeLists.txt again.
+          $base = $bundle.BaseName -replace '\.exe$',''
+          New-Item -ItemType Directory -Force -Path build | Out-Null
           New-Item -ItemType Directory -Force -Path installer-output | Out-Null
+          "archiveBase=$base" | Out-File -FilePath $env:GITHUB_OUTPUT -Encoding utf8 -Append
           "sourceDir=$payload" | Out-File -FilePath $env:GITHUB_OUTPUT -Encoding utf8 -Append
           "outputDir=$(Join-Path $PWD 'installer-output')" | Out-File -FilePath $env:GITHUB_OUTPUT -Encoding utf8 -Append
-          "outputBaseFilename=${{ matrix.base_name }}-$version-${{ matrix.archive_arch }}_setup" | Out-File -FilePath $env:GITHUB_OUTPUT -Encoding utf8 -Append
+          "outputBaseFilename=${base}_setup" | Out-File -FilePath $env:GITHUB_OUTPUT -Encoding utf8 -Append
           "licenseFile=$($license.FullName)" | Out-File -FilePath $env:GITHUB_OUTPUT -Encoding utf8 -Append
+
+      - name: Generate installer script
+        shell: pwsh
+        run: |
+          # Substitutes the project metadata from cmake/metadata.cmake into the
+          # installer template, so the installer and the build share one source.
+          cmake -DOUTPUT_DIR="$PWD\build" -P installer\GenerateSetupScript.cmake
 
       - name: Compile installer
         shell: pwsh
         run: |
           $defines = @(
-            "/dMyAppVersion=${{ steps.version.outputs.version }}",
             "/dSourceDir=${{ steps.inputs.outputs.sourceDir }}",
             "/dOutputDir=${{ steps.inputs.outputs.outputDir }}",
             "/dOutputBaseFilename=${{ steps.inputs.outputs.outputBaseFilename }}",
@@ -770,13 +768,13 @@ jobs:
             "/dArch64Bit=${{ matrix.arch_64bit }}",
             "/dAppSuffix=${{ matrix.app_suffix }}"
           )
-          & $env:ISCC @defines installer\syncthingtray.iss
+          & $env:ISCC @defines build\syncthingtray.iss
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
       - name: Upload installer artifact
         uses: actions/upload-artifact@v7
         with:
-          name: ${{ matrix.base_name }}-${{ steps.version.outputs.version }}-${{ matrix.archive_arch }}_setup
+          name: ${{ steps.inputs.outputs.archiveBase }}_setup
           path: installer-output/*
           if-no-files-found: error
           compression-level: 0

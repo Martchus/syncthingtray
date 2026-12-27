@@ -1,22 +1,23 @@
 ; Inno Setup script for Syncthing Tray Windows releases.
 ;
+; This file is generated from installer/syncthingtray.iss.in by
+; installer/GenerateSetupScript.cmake. The application name, version, publisher
+; and URL below come from cmake/metadata.cmake, which is the only place they
+; are defined; do not edit them here.
+;
 ; One script covers all Windows release targets. The CI installer job compiles
 ; it once per target and passes the target-specific values as preprocessor
 ; definitions, the same pattern as soredake/mpv2winget's build_mpv.iss:
 ;
-;   ISCC /dMyAppVersion=2.1.11 /dSourceDir=... /dOutputDir=... \
-;        /dOutputBaseFilename=... /dExeName=syncthingtray.exe \
-;        /dCliExeName=syncthingtray-cli.exe /dLicenseFile=... \
-;        /dArchAllowed=x64compatible /dArch64Bit=x64compatible \
-;        /dAppSuffix= installer\syncthingtray.iss
+;   cmake -DOUTPUT_DIR=<build dir> -P installer/GenerateSetupScript.cmake
+;   ISCC /dSourceDir=... /dOutputDir=... /dOutputBaseFilename=... \
+;        /dExeName=syncthingtray.exe /dCliExeName=syncthingtray-cli.exe \
+;        /dLicenseFile=... /dArchAllowed=x64compatible \
+;        /dArch64Bit=x64compatible /dAppSuffix= <build dir>\syncthingtray.iss
 ;
 ; The application registers its own autostart entry at runtime, so this
 ; installer deliberately creates no startup entries.
 
-#ifndef MyAppVersion
-  #error "MyAppVersion must be defined, e.g. ISCC /dMyAppVersion=2.1.11"
-#endif
-; MyAppVersion is supplied by CI via /dMyAppVersion=...
 #ifndef SourceDir
   #error "SourceDir must point at the directory holding the release binaries"
 #endif
@@ -51,7 +52,8 @@
   #define AppSuffix ""
 #endif
 
-#define MyAppName "Syncthing Tray"
+#define MyAppName "@META_APP_NAME@"
+#define MyAppVersion "@META_APP_VERSION@"
 #if AppSuffix != ""
   #define MyAppDisplayName MyAppName + " (" + AppSuffix + ")"
 #else
@@ -64,8 +66,8 @@
 #else
   #define MyAppDirName MyAppName
 #endif
-#define MyAppPublisher "Martchus"
-#define MyAppURL "https://martchus.github.io/syncthingtray/"
+#define MyAppPublisher "@META_APP_AUTHOR@"
+#define MyAppURL "@META_APP_URL@"
 
 [Setup]
 ; Stable across versions so upgrades replace the existing installation.
@@ -100,7 +102,7 @@ VersionInfoProductName={#MyAppDisplayName}
 
 UninstallDisplayName={#MyAppDisplayName}
 UninstallDisplayIcon={app}\{#ExeName}
-SetupIconFile=syncthingtray.ico
+SetupIconFile=@SETUP_ICON_FILE@
 
 DefaultDirName={autopf}\{#MyAppDirName}
 DefaultGroupName={#MyAppDisplayName}
