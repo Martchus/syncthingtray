@@ -1,4 +1,6 @@
+#ifndef QT_UTILITIES_GUI_QTQUICK
 #define QT_UTILITIES_GUI_QTQUICK
+#endif
 
 #include "./quickui.h"
 #include "./helpers.h"
