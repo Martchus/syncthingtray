@@ -297,9 +297,11 @@ endif ()
 # create desktop file using previously defined meta data
 add_desktop_file()
 
-# add the Intel Setup installer target on Windows
+# add the Inno Setup installer target on Windows; the path is relative to this
+# file because this project can also be built as a sub-project, in which case
+# PROJECT_SOURCE_DIR points elsewhere
 if (WIN32)
-    add_subdirectory("${PROJECT_SOURCE_DIR}/installer" "${CMAKE_BINARY_DIR}/installer")
+    add_subdirectory("${CMAKE_CURRENT_SOURCE_DIR}/../installer" "${CMAKE_BINARY_DIR}/installer")
 endif ()
 
 # configure macOS bundle
