@@ -23,6 +23,10 @@ QtObject {
         }
     }
 
+    function baseColor(palette): color {
+        return winUI && QuickUI.darkmodeEnabled ? Qt.lighter(palette.window, 1.25) : palette.base;
+    }
+
     function fallbackIconName(n) {
         // returns an icon name for styles not supporting icon.source
         return kdeUnion ? n : "";

@@ -2,6 +2,6 @@ import QtQuick
 
 Rectangle {
     id: background
-    color: background.pageWindow.theming.baseColor(background.pageWindow.palette)
+    color: Utils.baseColor(background.pageWindow.palette)
     required property PageWindow pageWindow
 }
