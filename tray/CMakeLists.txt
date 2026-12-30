@@ -302,6 +302,13 @@ endif ()
 # create desktop file using previously defined meta data
 add_desktop_file()
 
+# add the Inno Setup installer target on Windows; the path is relative to this
+# file because this project can also be built as a sub-project, in which case
+# PROJECT_SOURCE_DIR points elsewhere
+if (WIN32)
+    add_subdirectory("${CMAKE_CURRENT_SOURCE_DIR}/../installer" "${CMAKE_BINARY_DIR}/installer")
+endif ()
+
 # configure macOS bundle
 if (APPLE)
     set_target_properties(${META_TARGET_NAME} PROPERTIES MACOSX_BUNDLE_INFO_PLIST

@@ -62,6 +62,21 @@ Each job uploads a `SHA256SUMS` file. Tray bundles omit `syncthingctl` (separate
 
 Build artifacts and checksums are uploaded as workflow artifacts with read-only repository access.
 
+##### Windows installer artifacts
+The Windows tray bundles are additionally packaged as an Inno Setup installer. `installer/syncthingtray.iss.in` is a
+template that is configured by `installer/CMakeLists.txt` during the regular project configuration, so the
+application name, version, publisher, project URL, target architecture and offered languages all come from the CMake
+build. In a native Windows build with the Inno Setup compiler installed, the build system accordingly provides an
+`installer` target:
+
+```sh
+cmake --build <build dir> --target installer
+```
+
+Without the compiler, the configuration still generates `syncthingtray.iss` in the build directory. The CI workflow
+uses exactly that: the `build` job ships the script next to the ZIP, and the `installer` job on Windows extracts the
+payload and compiles it with `ISCC.exe`, uploading the setup executable as its own artifact.
+
 #### Using CI images for local development
 You can download the images also for local development, e.g. to reproduce CI failures locally or to build for
 targets like Android. With `podman`, the images can be downloaded like this:
