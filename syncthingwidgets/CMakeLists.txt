@@ -267,9 +267,6 @@ endif ()
 find_package(${PACKAGE_NAMESPACE_PREFIX}qtutilities${CONFIGURATION_PACKAGE_SUFFIX_QTUTILITIES}
              ${REQUIRED_QTUTILITIES_VERSION} REQUIRED)
 use_qt_utilities()
-find_package(${PACKAGE_NAMESPACE_PREFIX}qtquickutilities${CONFIGURATION_PACKAGE_SUFFIX_QTUTILITIES}
-             ${REQUIRED_QTUTILITIES_VERSION} REQUIRED)
-use_qt_quick_utilities()
 
 # find backend libraries
 find_package(syncthingconnector ${META_APP_VERSION} REQUIRED)
@@ -343,6 +340,9 @@ include(BasicConfig)
 include(QtGuiConfig)
 include(QtLinkage)
 if (QUICK_GUI)
+    find_package(${PACKAGE_NAMESPACE_PREFIX}qtquickutilities${CONFIGURATION_PACKAGE_SUFFIX_QTUTILITIES}
+                 ${REQUIRED_QTUTILITIES_VERSION} REQUIRED)
+    use_qt_quick_utilities()
     find_package(${PACKAGE_NAMESPACE_PREFIX}qtquickforkawesome${CONFIGURATION_PACKAGE_SUFFIX_QTFORKAWESOME} 0.1.0 REQUIRED)
     use_qt_quick_fork_awesome()
     use_standard_filesystem()

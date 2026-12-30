@@ -49,6 +49,7 @@
 #include <syncthingconnector/utils.h>
 
 #include <qtquickforkawesome/imageprovider.h>
+#include <qtquickutilities/utils.h>
 
 #include <qtutilities/misc/desktoputils.h>
 #include <qtutilities/settingsdialog/qtsettings.h>
@@ -99,6 +100,7 @@ QuickUI::QuickUI(QGuiApplication *app, QtUtilities::QtSettings &qtSettings, QQml
     , m_darkPalette(app ? QT_UTILITIES_IS_PALETTE_DARK(app->palette()) : false)
     , m_syncthingIconsVisible(true)
 {
+    QtUtilities::initQuick();
 #ifdef SYNCTHINGWIDGETS_ALLOW_QQC_STYLE_OVERRIDE
     if (const auto style = qEnvironmentVariable(PROJECT_VARNAME_UPPER "_QT_QUICK_CONTROLS_STYLE"); !style.isEmpty()) {
         if (Settings::values().isPlasmoid) {
