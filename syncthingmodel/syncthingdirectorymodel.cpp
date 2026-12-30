@@ -490,8 +490,7 @@ void SyncthingDirectoryModel::dirStatusChanged(const SyncthingDir &dir, int inde
     // update detail rows
     if (newLastRow >= 0) {
         if (m_singleColumnMode) {
-            static const QVector<int> modelRolesDetail(
-                { Qt::DisplayRole, Qt::EditRole, Qt::ToolTipRole, DirectoryDetailTooltip, DirectoryDetail });
+            static const QVector<int> modelRolesDetail({ Qt::DisplayRole, Qt::EditRole, Qt::ToolTipRole, DirectoryDetailTooltip, DirectoryDetail });
             emit dataChanged(this->index(0, 0, modelIndex1), this->index(newLastRow, 0, modelIndex1), modelRolesDetail);
         } else {
             static const QVector<int> modelRoles3({ Qt::DisplayRole, Qt::EditRole, Qt::ToolTipRole, DirectoryDetailTooltip });

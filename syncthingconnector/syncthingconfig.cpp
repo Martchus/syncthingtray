@@ -43,12 +43,12 @@ QString SyncthingConfig::locateConfigFile(const QString &fileName)
     // check usual standard locations
     static const QString casings[] = { QStringLiteral("syncthing/"), QStringLiteral("Syncthing/") };
     static const QStandardPaths::StandardLocation locations[] = {
-        QStandardPaths::GenericConfigLocation,  // Windows, Linux/Unix systems before v1.27.0 (commit b5082f6af8b0a70afd3bc42977dad26920e72b68)
+        QStandardPaths::GenericConfigLocation, // Windows, Linux/Unix systems before v1.27.0 (commit b5082f6af8b0a70afd3bc42977dad26920e72b68)
 #if QT_VERSION >= QT_VERSION_CHECK(6, 7, 0)
-        QStandardPaths::GenericStateLocation,   // Linux/Unix systems as of v1.27.0 (commit b5082f6af8b0a70afd3bc42977dad26920e72b68)
+        QStandardPaths::GenericStateLocation, // Linux/Unix systems as of v1.27.0 (commit b5082f6af8b0a70afd3bc42977dad26920e72b68)
 #endif
-        QStandardPaths::GenericDataLocation,    // macOS
-        QStandardPaths::RuntimeLocation,        // macOS
+        QStandardPaths::GenericDataLocation, // macOS
+        QStandardPaths::RuntimeLocation, // macOS
     };
     for (const auto location : locations) {
         for (const auto &casing : casings) {

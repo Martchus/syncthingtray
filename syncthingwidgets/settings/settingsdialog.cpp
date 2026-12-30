@@ -2232,8 +2232,7 @@ SettingsDialog::SettingsDialog(QWidget *parent)
 void SettingsDialog::replaceProcess(const QString &program)
 {
     auto *const process = new Data::SyncthingProcess();
-    QObject::connect(process,
-        static_cast<void (Data::SyncthingProcess::*)(int, QProcess::ExitStatus)>(&Data::SyncthingProcess::finished), process,
+    QObject::connect(process, static_cast<void (Data::SyncthingProcess::*)(int, QProcess::ExitStatus)>(&Data::SyncthingProcess::finished), process,
         &QObject::deleteLater);
     QObject::connect(process, &Data::SyncthingProcess::errorOccurred, process, [process] {
         auto messageBox = QMessageBox();

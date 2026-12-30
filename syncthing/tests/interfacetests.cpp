@@ -318,7 +318,6 @@ gACrHJpVPGnex+8fyo/y94wOi9y40tkItuNou136Z9DdfypZI4R/vNf0tA==
     CPPUNIT_ASSERT_EQUAL_MESSAGE("manipulated message", "incorrect signature"s, LibSyncthing::verify(key, signature, message));
 }
 
-
 /*!
  * \brief Tests signature verification using OpenSSL compatible signatures (ECDSA and ML-DSA-87).
  */

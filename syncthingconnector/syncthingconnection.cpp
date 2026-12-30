@@ -860,7 +860,8 @@ SyncthingDir *SyncthingConnection::findDirInfoByPath(const QString &path, QStrin
         }
         return nullptr;
     };
-    if (auto *const dir = findDir(QDir::cleanPath(path), [](const QString &dirPath) { return dirPath.isEmpty() ? QString() : QDir::cleanPath(dirPath); })) {
+    if (auto *const dir
+        = findDir(QDir::cleanPath(path), [](const QString &dirPath) { return dirPath.isEmpty() ? QString() : QDir::cleanPath(dirPath); })) {
         return dir;
     }
     if (const auto canonicalPath = QFileInfo(path).canonicalFilePath(); !canonicalPath.isEmpty()) {

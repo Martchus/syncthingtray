@@ -279,8 +279,8 @@ TrayWidget::TrayWidget(TrayMenu *parent)
     connect(m_ui->downloadsTreeView, &DownloadView::openItemDir, this, &TrayWidget::openItemDir);
     connect(m_ui->recentChangesTreeView, &QTreeView::customContextMenuRequested, this, &TrayWidget::showRecentChangesContextMenu);
     connect(&m_models, &SyncthingModels::error, this, [this](const QString &errorMessage, const QString &details) {
-        QMessageBox::warning(this, QCoreApplication::applicationName(),
-            details.isEmpty() ? errorMessage : (errorMessage % QStringLiteral("\n\n") % details));
+        QMessageBox::warning(
+            this, QCoreApplication::applicationName(), details.isEmpty() ? errorMessage : (errorMessage % QStringLiteral("\n\n") % details));
     });
     connect(m_ui->tabWidget, &QTabWidget::currentChanged, this, &TrayWidget::handleCurrentTabChanged);
     connect(scanAllButton, &QPushButton::clicked, m_data.connection(), &SyncthingConnection::rescanAllDirs);
@@ -443,7 +443,6 @@ void TrayWidget::startSystemMove()
     }
 }
 #endif
-
 
 void TrayWidget::showSettingsDialog()
 {
@@ -1034,8 +1033,8 @@ void TrayWidget::showRecentChangesContextMenu(const QPoint &position)
                 &QAction::triggered, this, std::bind(&openLocalFileOrDir, fullPath));
         }
     }
-    connect(menu.addAction(QIcon::fromTheme(QStringLiteral("folder-open-symbolic"),
-                               QIcon(QStringLiteral(":/icons/hicolor/scalable/places/folder-open.svg"))),
+    connect(menu.addAction(
+                QIcon::fromTheme(QStringLiteral("folder-open-symbolic"), QIcon(QStringLiteral(":/icons/hicolor/scalable/places/folder-open.svg"))),
                 tr("Open containing folder")),
         &QAction::triggered, this, [this, dirId, relPath] { m_models.openContainingFolder(dirId, relPath); });
     connect(menu.addAction(
@@ -1510,8 +1509,8 @@ void TrayWidget::handleSceneGraphError(QQuickWindow::SceneGraphError error, cons
     auto messageBox = QMessageBox(QMessageBox::Critical, QCoreApplication::applicationName(),
         tr("Failed to initialize graphics backend for the modern UI. "
            "You can try to select a different graphics backend in the appearance settings or switch back to the traditional UI."));
-    connect(messageBox.addButton(tr("Appearance settings"), QMessageBox::AcceptRole), &QPushButton::clicked, this,
-        &TrayWidget::showAppearanceSettings);
+    connect(
+        messageBox.addButton(tr("Appearance settings"), QMessageBox::AcceptRole), &QPushButton::clicked, this, &TrayWidget::showAppearanceSettings);
     connect(messageBox.addButton(tr("Restart with traditional UI"), QMessageBox::AcceptRole), &QPushButton::clicked, this, [] {
         Settings::values().appearance.style = static_cast<int>(TrayWidget::Style::Traditional);
         Settings::save();

@@ -3,7 +3,9 @@ cmake_minimum_required(VERSION 3.17.0 FATAL_ERROR)
 # metadata
 set(META_PROJECT_TYPE application)
 set(META_APP_NAME "Syncthing Tray")
-set(META_APP_NAME_QUICK_GUI "Syncthing App" CACHE STRING "application name for the Qt Quick GUI")
+set(META_APP_NAME_QUICK_GUI
+    "Syncthing App"
+    CACHE STRING "application name for the Qt Quick GUI")
 set(META_GUI_OPTIONAL ON)
 if (QUICK_GUI)
     set(META_QT_VERSION 6.9.0)
@@ -44,9 +46,12 @@ set(WIDGETS_UI_FILES gui/traywidget.ui)
 set(META_HAS_QUICK_GUI ON)
 
 set(TS_FILES
-    translations/${META_PROJECT_NAME}_zh_CN.ts translations/${META_PROJECT_NAME}_cs_CZ.ts
-    translations/${META_PROJECT_NAME}_de_DE.ts translations/${META_PROJECT_NAME}_ru_RU.ts
-    translations/${META_PROJECT_NAME}_fr_FR.ts translations/${META_PROJECT_NAME}_pt_BR.ts
+    translations/${META_PROJECT_NAME}_zh_CN.ts
+    translations/${META_PROJECT_NAME}_cs_CZ.ts
+    translations/${META_PROJECT_NAME}_de_DE.ts
+    translations/${META_PROJECT_NAME}_ru_RU.ts
+    translations/${META_PROJECT_NAME}_fr_FR.ts
+    translations/${META_PROJECT_NAME}_pt_BR.ts
     translations/${META_PROJECT_NAME}_en_US.ts)
 
 set(ICON_FILES resources/icons/hicolor/scalable/apps/${META_PROJECT_NAME}.svg)
@@ -306,7 +311,9 @@ endif ()
 # configure creating an Android package using androiddeployqt
 if (ANDROID)
     set(ANDROID_PACKAGE_SOURCE_DIR "${CMAKE_CURRENT_SOURCE_DIR}/android")
-    set(SYNCTHINGTRAY_ANDROID_TARGET_SDK_VERSION 37 CACHE STRING "Android target SDK version")
+    set(SYNCTHINGTRAY_ANDROID_TARGET_SDK_VERSION
+        37
+        CACHE STRING "Android target SDK version")
     set_target_properties(
         ${META_TARGET_NAME}
         PROPERTIES QT_ANDROID_PACKAGE_NAME "${META_PROJECT_RDNS}"

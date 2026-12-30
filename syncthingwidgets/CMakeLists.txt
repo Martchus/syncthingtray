@@ -175,13 +175,8 @@ set(QML_MAIN_FILES_DESKTOP
 set(QML_MAIN_FILES_APP_CONTROL quick/qml/AppControl.qml)
 set(QML_MAIN_SOURCE_FILES quick/quickicon.h quick/quickicon.cpp)
 set(QML_SINGLETON_FILES quick/qml/Utils.qml)
-list(
-    APPEND
-    EXCLUDED_FILES
-    ${QML_MAIN_FILES}
-    ${QML_MAIN_FILES_DESKTOP}
-    ${QML_MAIN_FILES_APP_CONTROL}
-    ${QML_MAIN_SOURCE_FILES})
+list(APPEND EXCLUDED_FILES ${QML_MAIN_FILES} ${QML_MAIN_FILES_DESKTOP} ${QML_MAIN_FILES_APP_CONTROL}
+     ${QML_MAIN_SOURCE_FILES})
 if (ANDROID)
     list(APPEND QML_HEADER_FILES quick/android.h)
     list(APPEND QML_SRC_FILES quick/android.cpp)
@@ -194,9 +189,12 @@ if (QUICK_GUI_APP_CONTROL)
 endif ()
 
 set(TS_FILES
-    translations/${META_PROJECT_NAME}_zh_CN.ts translations/${META_PROJECT_NAME}_cs_CZ.ts
-    translations/${META_PROJECT_NAME}_de_DE.ts translations/${META_PROJECT_NAME}_ru_RU.ts
-    translations/${META_PROJECT_NAME}_fr_FR.ts translations/${META_PROJECT_NAME}_pt_BR.ts
+    translations/${META_PROJECT_NAME}_zh_CN.ts
+    translations/${META_PROJECT_NAME}_cs_CZ.ts
+    translations/${META_PROJECT_NAME}_de_DE.ts
+    translations/${META_PROJECT_NAME}_ru_RU.ts
+    translations/${META_PROJECT_NAME}_fr_FR.ts
+    translations/${META_PROJECT_NAME}_pt_BR.ts
     translations/${META_PROJECT_NAME}_en_US.ts)
 
 set(REQUIRED_ICONS

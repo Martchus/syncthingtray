@@ -116,9 +116,9 @@ void DirectoryErrorsDialog::removeNonEmptyDirs()
     }
 
     const QString title(tr("Remove non-empty directories for folder \"%1\"").arg(dir->displayName()));
-    auto warningBox = QMessageBox(QMessageBox::Warning, title,
-        printDirectories(tr("Do you really want to remove the following directories:"), m_nonEmptyDirs),
-        QMessageBox::YesToAll | QMessageBox::NoToAll, this);
+    auto warningBox
+        = QMessageBox(QMessageBox::Warning, title, printDirectories(tr("Do you really want to remove the following directories:"), m_nonEmptyDirs),
+            QMessageBox::YesToAll | QMessageBox::NoToAll, this);
     warningBox.setDefaultButton(QMessageBox::NoToAll);
     warningBox.setTextFormat(Qt::RichText);
     if (warningBox.exec() != QMessageBox::YesToAll) {
@@ -142,9 +142,8 @@ void DirectoryErrorsDialog::removeNonEmptyDirs()
         (ok ? removedDirs : failedDirs) << dirPath;
     }
     if (!failedDirs.isEmpty()) {
-        auto criticalBox = QMessageBox(QMessageBox::Critical, title,
-            printDirectories(tr("Unable to remove the following dirs:"), failedDirs),
-            QMessageBox::Ok, this);
+        auto criticalBox = QMessageBox(
+            QMessageBox::Critical, title, printDirectories(tr("Unable to remove the following dirs:"), failedDirs), QMessageBox::Ok, this);
         criticalBox.setTextFormat(Qt::RichText);
         criticalBox.exec();
     }
