@@ -269,6 +269,9 @@ endif ()
 find_package(${PACKAGE_NAMESPACE_PREFIX}qtutilities${CONFIGURATION_PACKAGE_SUFFIX_QTUTILITIES}
              ${REQUIRED_QTUTILITIES_VERSION} REQUIRED)
 use_qt_utilities()
+find_package(${PACKAGE_NAMESPACE_PREFIX}qtquickutilities${CONFIGURATION_PACKAGE_SUFFIX_QTUTILITIES}
+             ${REQUIRED_QTUTILITIES_VERSION} REQUIRED)
+use_qt_quick_utilities()
 
 # find backend libraries
 find_package(syncthingconnector ${META_APP_VERSION} REQUIRED)
